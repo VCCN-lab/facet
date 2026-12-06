@@ -25,11 +25,11 @@ AU detection with four detectors, and the analyses you run on their output.
 High-level functions
 ~~~~~~~~~~~~~~~~~~~~
 
+.. module:: facet.au_detection.api
+
 Use these functions to run detection on a video or on images in one call,
 with an optional output file for the results. ``analyze_temporal_dynamics``
 runs the temporal analysis of a set of results in one call.
-
-.. module:: facet.au_detection.api
 
 .. autosummary::
    :toctree: generated/
