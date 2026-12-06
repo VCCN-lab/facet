@@ -1,0 +1,6 @@
+﻿facet.au\_detection.landmarks.compute\_active\_inactive\_ratio
+==============================================================
+
+.. currentmodule:: facet.au_detection.landmarks
+
+.. autofunction:: compute_active_inactive_ratio

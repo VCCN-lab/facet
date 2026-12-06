@@ -1,0 +1,6 @@
+﻿facet.au\_detection.displacement\_analysis.compute\_displacement\_matrices
+==========================================================================
+
+.. currentmodule:: facet.au_detection.displacement_analysis
+
+.. autofunction:: compute_displacement_matrices

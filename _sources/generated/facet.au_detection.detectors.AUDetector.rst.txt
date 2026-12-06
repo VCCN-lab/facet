@@ -1,0 +1,33 @@
+﻿facet.au\_detection.detectors.AUDetector
+========================================
+
+.. currentmodule:: facet.au_detection.detectors
+
+.. autoclass:: AUDetector
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~AUDetector.__init__
+      ~AUDetector.detect
+      ~AUDetector.detect_batch
+      ~AUDetector.detect_video
+      ~AUDetector.get_available_aus
+      ~AUDetector.initialize
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~AUDetector.config
+   
+   

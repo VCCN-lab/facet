@@ -1,0 +1,6 @@
+﻿facet.data.stimuli.download\_record
+===================================
+
+.. currentmodule:: facet.data.stimuli
+
+.. autofunction:: download_record

@@ -1,0 +1,33 @@
+﻿facet.au\_detection.config.DetectorConfig
+=========================================
+
+.. currentmodule:: facet.au_detection.config
+
+.. autoclass:: DetectorConfig
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~DetectorConfig.__init__
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~DetectorConfig.batch_size
+      ~DetectorConfig.device
+      ~DetectorConfig.intensity_threshold
+      ~DetectorConfig.num_workers
+      ~DetectorConfig.model_name
+      ~DetectorConfig.extra_params
+   
+   

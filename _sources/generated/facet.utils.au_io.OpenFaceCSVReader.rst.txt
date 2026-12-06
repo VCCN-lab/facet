@@ -1,0 +1,28 @@
+﻿facet.utils.au\_io.OpenFaceCSVReader
+====================================
+
+.. currentmodule:: facet.utils.au_io
+
+.. autoclass:: OpenFaceCSVReader
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~OpenFaceCSVReader.__init__
+      ~OpenFaceCSVReader.get_au_intensities
+      ~OpenFaceCSVReader.get_au_presence
+      ~OpenFaceCSVReader.get_frame_data
+      ~OpenFaceCSVReader.get_head_pose
+      ~OpenFaceCSVReader.get_landmarks_2d
+      ~OpenFaceCSVReader.get_landmarks_3d
+   
+   
+
+   
+   
+   

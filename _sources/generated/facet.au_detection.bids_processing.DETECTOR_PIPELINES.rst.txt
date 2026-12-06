@@ -1,0 +1,6 @@
+﻿facet.au\_detection.bids\_processing.DETECTOR\_PIPELINES
+========================================================
+
+.. currentmodule:: facet.au_detection.bids_processing
+
+.. autodata:: DETECTOR_PIPELINES

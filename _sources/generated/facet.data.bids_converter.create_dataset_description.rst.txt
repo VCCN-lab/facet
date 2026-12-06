@@ -1,0 +1,6 @@
+﻿facet.data.bids\_converter.create\_dataset\_description
+=======================================================
+
+.. currentmodule:: facet.data.bids_converter
+
+.. autofunction:: create_dataset_description

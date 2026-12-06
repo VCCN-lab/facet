@@ -1,0 +1,24 @@
+﻿facet.utils.video\_utils.BatchVideoProcessor
+============================================
+
+.. currentmodule:: facet.utils.video_utils
+
+.. autoclass:: BatchVideoProcessor
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BatchVideoProcessor.__init__
+      ~BatchVideoProcessor.get_video_list
+      ~BatchVideoProcessor.process_videos
+   
+   
+
+   
+   
+   

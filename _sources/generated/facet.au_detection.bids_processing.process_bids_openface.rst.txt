@@ -1,0 +1,6 @@
+﻿facet.au\_detection.bids\_processing.process\_bids\_openface
+============================================================
+
+.. currentmodule:: facet.au_detection.bids_processing
+
+.. autofunction:: process_bids_openface

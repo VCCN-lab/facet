@@ -1,0 +1,6 @@
+﻿facet.au\_detection.landmarks.compute\_peak\_frame\_displacement
+================================================================
+
+.. currentmodule:: facet.au_detection.landmarks
+
+.. autofunction:: compute_peak_frame_displacement

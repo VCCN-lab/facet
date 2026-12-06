@@ -1,0 +1,6 @@
+﻿facet.au\_detection.landmarks.compute\_within\_face\_displacement
+=================================================================
+
+.. currentmodule:: facet.au_detection.landmarks
+
+.. autofunction:: compute_within_face_displacement

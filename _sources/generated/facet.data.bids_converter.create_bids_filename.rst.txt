@@ -1,0 +1,6 @@
+﻿facet.data.bids\_converter.create\_bids\_filename
+=================================================
+
+.. currentmodule:: facet.data.bids_converter
+
+.. autofunction:: create_bids_filename

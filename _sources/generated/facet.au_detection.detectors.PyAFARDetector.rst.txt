@@ -1,0 +1,33 @@
+﻿facet.au\_detection.detectors.PyAFARDetector
+============================================
+
+.. currentmodule:: facet.au_detection.detectors
+
+.. autoclass:: PyAFARDetector
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~PyAFARDetector.__init__
+      ~PyAFARDetector.detect
+      ~PyAFARDetector.detect_batch
+      ~PyAFARDetector.detect_video
+      ~PyAFARDetector.get_available_aus
+      ~PyAFARDetector.initialize
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~PyAFARDetector.config
+   
+   

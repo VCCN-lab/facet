@@ -1,0 +1,6 @@
+﻿facet.data.bids\_converter.create\_sidecar\_json
+================================================
+
+.. currentmodule:: facet.data.bids_converter
+
+.. autofunction:: create_sidecar_json

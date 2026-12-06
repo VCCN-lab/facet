@@ -1,0 +1,6 @@
+﻿facet.au\_detection.api.reports\_intensity
+==========================================
+
+.. currentmodule:: facet.au_detection.api
+
+.. autofunction:: reports_intensity

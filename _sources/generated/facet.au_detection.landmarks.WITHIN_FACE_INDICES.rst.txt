@@ -1,0 +1,6 @@
+﻿facet.au\_detection.landmarks.WITHIN\_FACE\_INDICES
+===================================================
+
+.. currentmodule:: facet.au_detection.landmarks
+
+.. autodata:: WITHIN_FACE_INDICES

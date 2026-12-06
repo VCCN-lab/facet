@@ -1,0 +1,6 @@
+﻿facet.data.stimuli.ZENODO\_RECORD\_ID
+=====================================
+
+.. currentmodule:: facet.data.stimuli
+
+.. autodata:: ZENODO_RECORD_ID

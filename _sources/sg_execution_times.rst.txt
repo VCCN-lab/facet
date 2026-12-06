@@ -1,0 +1,106 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**00:00.000** total execution time for 24 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_basic_detection.py` (``../../examples/cli/plot_cli_basic_detection.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_batch_processing.py` (``../../examples/cli/plot_cli_batch_processing.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_compare.py` (``../../examples/cli/plot_cli_compare.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_dataset.py` (``../../examples/cli/plot_cli_dataset.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_displacement.py` (``../../examples/cli/plot_cli_displacement.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_metrics.py` (``../../examples/cli/plot_cli_metrics.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_openface2_extraction.py` (``../../examples/cli/plot_cli_openface2_extraction.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_openface3_extraction.py` (``../../examples/cli/plot_cli_openface3_extraction.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_pyafar_extraction.py` (``../../examples/cli/plot_cli_pyafar_extraction.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_pyfeat_extraction.py` (``../../examples/cli/plot_cli_pyfeat_extraction.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_temporal.py` (``../../examples/cli/plot_cli_temporal.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_visualization.py` (``../../examples/cli/plot_cli_visualization.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_au_metrics.py` (``../../examples/python/plot_au_metrics.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_basic_au_detection.py` (``../../examples/python/plot_basic_au_detection.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_batch_processing.py` (``../../examples/python/plot_batch_processing.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_cross_detector_comparison.py` (``../../examples/python/plot_cross_detector_comparison.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_displacement_analysis.py` (``../../examples/python/plot_displacement_analysis.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_download_and_convert.py` (``../../examples/python/plot_download_and_convert.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_openface2_au_extraction.py` (``../../examples/python/plot_openface2_au_extraction.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_openface3_au_extraction.py` (``../../examples/python/plot_openface3_au_extraction.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_pyafar_au_extraction.py` (``../../examples/python/plot_pyafar_au_extraction.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_pyfeat_au_extraction.py` (``../../examples/python/plot_pyfeat_au_extraction.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_temporal_dynamics.py` (``../../examples/python/plot_temporal_dynamics.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_visualization.py` (``../../examples/python/plot_visualization.py``)
+     - 00:00.000
+     - 0.0

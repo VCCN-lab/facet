@@ -1,0 +1,6 @@
+﻿facet.data.bids\_converter.parse\_filename
+==========================================
+
+.. currentmodule:: facet.data.bids_converter
+
+.. autofunction:: parse_filename

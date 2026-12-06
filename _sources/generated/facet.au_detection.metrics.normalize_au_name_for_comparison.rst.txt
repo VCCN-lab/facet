@@ -1,0 +1,6 @@
+﻿facet.au\_detection.metrics.normalize\_au\_name\_for\_comparison
+================================================================
+
+.. currentmodule:: facet.au_detection.metrics
+
+.. autofunction:: normalize_au_name_for_comparison

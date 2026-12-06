@@ -1,0 +1,1092 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>facet.au_detection.visualization &mdash; facet 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=d2d258e8" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom_rtd.css?v=7190ed69" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=d9985058"></script>
+      <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            facet
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#requirements">Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#pinned-dependencies">Pinned dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#changing-the-pins">Changing the pins</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#source-installation">Source installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#optional-dependencies">Optional dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#installation-check">Installation check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#software-containers">Software containers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../containers.html">Container images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#image-variants">Image variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#image-builds">Image builds</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#single-image-builds">Single-image builds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#sif-image-builds">SIF image builds</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#container-runs">Container runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#detector-installation-in-a-container">Detector installation in a container</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#installation-and-commit">Installation and commit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#detectors-under-apptainer">Detectors under Apptainer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#host-detector-installations">Host detector installations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#openface-2-x">OpenFace 2.x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#py-feat-weights">py-feat weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#openface-3-0-and-pyafar">OpenFace 3.0 and PyAFAR</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#container-environment">Container environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#quick-start">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#core-concepts">Core concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#guide-pages">Guide pages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/data.html">Stimuli and datasets</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/data.html#publication-stimuli">Publication stimuli</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/data.html#dataset-creation-and-conversion">Dataset creation and conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/detection.html">AU detection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/detection.html#first-detection">First detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/detection.html#detector-classes">Detector classes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/detection.html#bids-datasets">BIDS datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/detection.html#video-directories">Video directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/detection.html#missing-values">Missing values</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/temporal.html">Temporal analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#analyzer">Analyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#activations">Activations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#gaps-and-truncated-activations">Gaps and truncated activations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#patterns">Patterns</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#command-line-output">Command-line output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#cross-correlation">Cross-correlation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#synchrony">Synchrony</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/landmarks.html">Landmark analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#per-frame-landmarks">Per-frame landmarks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#pose-correction">Pose correction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#au-landmark-ratio">AU landmark ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#regional-displacement">Regional displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#dataset-displacement-analysis">Dataset displacement analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#gpu-computation">GPU computation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/comparison.html">Cross-detector comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/comparison.html#detector-agreement">Detector agreement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/comparison.html#representational-dissimilarity-matrices">Representational dissimilarity matrices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/metrics.html">Detection metrics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/metrics.html#scores">Scores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/metrics.html#undefined-scores">Undefined scores</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/visualization.html">Visualization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/visualization.html#detector-output-figures">Detector output figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/visualization.html#dataset-au-figures">Dataset AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/visualization.html#saving-figures">Saving figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/visualization.html#annotated-frames-and-videos">Annotated frames and videos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/utilities.html">Utilities</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#openface-csv-output">OpenFace CSV output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#afar-mat-output">AFAR MAT output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#result-files">Result files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#frame-extraction">Frame extraction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#batch-video-processing">Batch video processing</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#examples-by-topic">Examples by topic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Detectors</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/overview.html">Detectors overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#detector-comparison">Detector comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#au-coverage">AU coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#id2">Detector selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#installation-per-detector">Installation per detector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#further-detector-classes">Further detector classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#detector-licenses">Detector licenses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/openface2.html">OpenFace 2.x</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#configuration">Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../detectors/openface2.html#output-switches">Output switches</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/openface3.html">OpenFace 3.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/pyfeat.html">py-feat</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/pyafar.html">PyAFAR</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../auto_examples/index.html">Examples gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#data">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#detector-images">Detector images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#python-examples">Python examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#command-line-examples">Command-line examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/python/index.html">Python examples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_download_and_convert.html">Data: publication stimuli and BIDS datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_basic_au_detection.html">Detection: single video and images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_batch_processing.html">Detection: batch processing and performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_openface2_au_extraction.html">OpenFace 2.x: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_openface3_au_extraction.html">OpenFace 3.0: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_pyfeat_au_extraction.html">py-feat: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_pyafar_au_extraction.html">PyAFAR: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_temporal_dynamics.html">Analysis: temporal dynamics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_displacement_analysis.html">Analysis: landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_cross_detector_comparison.html">Analysis: cross-detector comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_au_metrics.html">Analysis: ground-truth scoring</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_visualization.html">Visualization: AU figures</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/cli/index.html">Command-line examples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_dataset.html">Command line: publication stimuli and BIDS datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_basic_detection.html">Command line: single video and images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_batch_processing.html">Command line: batch processing and performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_openface2_extraction.html">Command line: OpenFace 2.x AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_openface3_extraction.html">Command line: OpenFace 3.0 AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_pyfeat_extraction.html">Command line: py-feat AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_pyafar_extraction.html">Command line: PyAFAR AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_temporal.html">Command line: temporal dynamics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_displacement.html">Command line: landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_compare.html">Command line: cross-detector comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_metrics.html">Command line: ground-truth scoring</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_visualization.html">Command line: AU figures</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_ref.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection"><code class="xref py py-mod docutils literal notranslate"><span class="pre">facet.au_detection</span></code>: AU detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#high-level-functions">High-level functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.api.detect_aus_from_video.html">facet.au_detection.api.detect_aus_from_video</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.api.detect_aus_from_images.html">facet.au_detection.api.detect_aus_from_images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.api.analyze_temporal_dynamics.html">facet.au_detection.api.analyze_temporal_dynamics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.api.reports_intensity.html">facet.au_detection.api.reports_intensity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.detectors">Detectors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.AUDetector.html">facet.au_detection.detectors.AUDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.OpenFace2Detector.html">facet.au_detection.detectors.OpenFace2Detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.OpenFace3Detector.html">facet.au_detection.detectors.OpenFace3Detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.PyAFARDetector.html">facet.au_detection.detectors.PyAFARDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.PyFeatDetector.html">facet.au_detection.detectors.PyFeatDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.AFARMatlabDetector.html">facet.au_detection.detectors.AFARMatlabDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.AUResult.html">facet.au_detection.detectors.AUResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.create_openface_detector.html">facet.au_detection.detectors.create_openface_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.EnsembleDetector.html">facet.au_detection.detectors.EnsembleDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.presence_from_intensity.html">facet.au_detection.detectors.presence_from_intensity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.config">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.STANDARD_AU_SETS.html">facet.au_detection.config.STANDARD_AU_SETS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.DetectorConfig.html">facet.au_detection.config.DetectorConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.PYAFAR_INTENSITY_AUS.html">facet.au_detection.config.PYAFAR_INTENSITY_AUS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.AU_NAMES.html">facet.au_detection.config.AU_NAMES</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.LANDMARK_REGIONS.html">facet.au_detection.config.LANDMARK_REGIONS</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.temporal">Temporal analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.TemporalAUAnalyzer.html">facet.au_detection.temporal.TemporalAUAnalyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.OnsetOffsetResult.html">facet.au_detection.temporal.OnsetOffsetResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.CorrelationResult.html">facet.au_detection.temporal.CorrelationResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.TemporalPattern.html">facet.au_detection.temporal.TemporalPattern</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.landmarks">Landmark analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.LandmarkAnalyzer.html">facet.au_detection.landmarks.LandmarkAnalyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.inverse_affine_transform.html">facet.au_detection.landmarks.inverse_affine_transform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.compute_pose_corrected_displacement.html">facet.au_detection.landmarks.compute_pose_corrected_displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.compute_active_inactive_ratio.html">facet.au_detection.landmarks.compute_active_inactive_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.LandmarkRegionAnalyzer.html">facet.au_detection.landmarks.LandmarkRegionAnalyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.compute_within_face_displacement.html">facet.au_detection.landmarks.compute_within_face_displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.compute_peak_frame_displacement.html">facet.au_detection.landmarks.compute_peak_frame_displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.DisplacementResult.html">facet.au_detection.landmarks.DisplacementResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.AsymmetryMetrics.html">facet.au_detection.landmarks.AsymmetryMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.AU_LANDMARK_MAPPING.html">facet.au_detection.landmarks.AU_LANDMARK_MAPPING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.FACIAL_REGIONS.html">facet.au_detection.landmarks.FACIAL_REGIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.WITHIN_FACE_INDICES.html">facet.au_detection.landmarks.WITHIN_FACE_INDICES</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.metrics">Metrics and detector comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.DetectorComparison.html">facet.au_detection.metrics.DetectorComparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.AUMetrics.html">facet.au_detection.metrics.AUMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.normalize_au_name_for_comparison.html">facet.au_detection.metrics.normalize_au_name_for_comparison</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.bids_processing">BIDS and directory processing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.process_bids_openface.html">facet.au_detection.bids_processing.process_bids_openface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.process_video_directory.html">facet.au_detection.bids_processing.process_video_directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.discover_video_files.html">facet.au_detection.bids_processing.discover_video_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.generate_directory_output_filename.html">facet.au_detection.bids_processing.generate_directory_output_filename</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.create_output_sidecar.html">facet.au_detection.bids_processing.create_output_sidecar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.au_results_to_dataframe.html">facet.au_detection.bids_processing.au_results_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.write_au_tsv.html">facet.au_detection.bids_processing.write_au_tsv</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.discover_bids_videos.html">facet.au_detection.bids_processing.discover_bids_videos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.rescale_intensities.html">facet.au_detection.bids_processing.rescale_intensities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.landmarks_to_dataframe.html">facet.au_detection.bids_processing.landmarks_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.landmarks_3d_to_dataframe.html">facet.au_detection.bids_processing.landmarks_3d_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.head_pose_to_dataframe.html">facet.au_detection.bids_processing.head_pose_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.pose_6dof_to_dataframe.html">facet.au_detection.bids_processing.pose_6dof_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.emotions_to_dataframe.html">facet.au_detection.bids_processing.emotions_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.DETECTOR_VERSIONS.html">facet.au_detection.bids_processing.DETECTOR_VERSIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.DETECTOR_PIPELINES.html">facet.au_detection.bids_processing.DETECTOR_PIPELINES</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.displacement_analysis">Displacement analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_displacement_matrices.html">facet.au_detection.displacement_analysis.compute_displacement_matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html">facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.animation_label.html">facet.au_detection.displacement_analysis.animation_label</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives.html">facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.visualization">Visualization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.visualization.AUVisualizer.html">facet.au_detection.visualization.AUVisualizer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#module-facet.data"><code class="xref py py-mod docutils literal notranslate"><span class="pre">facet.data</span></code>: Data handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.bids_converter">BIDS integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.convert_to_bids.html">facet.data.bids_converter.convert_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.convert_directory_to_bids.html">facet.data.bids_converter.convert_directory_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.create_bids_project.html">facet.data.bids_converter.create_bids_project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.BIDSConverter.html">facet.data.bids_converter.BIDSConverter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.is_bids_directory.html">facet.data.bids_converter.is_bids_directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.parse_filename.html">facet.data.bids_converter.parse_filename</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.create_bids_filename.html">facet.data.bids_converter.create_bids_filename</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.create_dataset_description.html">facet.data.bids_converter.create_dataset_description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.create_participants_file.html">facet.data.bids_converter.create_participants_file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.create_sidecar_json.html">facet.data.bids_converter.create_sidecar_json</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.video_frame_rate.html">facet.data.bids_converter.video_frame_rate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.FILENAME_PARSERS.html">facet.data.bids_converter.FILENAME_PARSERS</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.stimuli">Stimuli downloads</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.stimuli.download_publication_stimuli.html">facet.data.stimuli.download_publication_stimuli</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.stimuli.download_record.html">facet.data.stimuli.download_record</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.stimuli.ZENODO_RECORD_ID.html">facet.data.stimuli.ZENODO_RECORD_ID</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.au_plots">AU coverage figures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.au_plots.plot_au_distribution.html">facet.data.au_plots.plot_au_distribution</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.au_plots.plot_au_frequency_scatter.html">facet.data.au_plots.plot_au_frequency_scatter</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#module-facet.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">facet.utils</span></code>: Utility functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.utils.au_io">I/O utilities</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.OpenFaceCSVReader.html">facet.utils.au_io.OpenFaceCSVReader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.AFARMatReader.html">facet.utils.au_io.AFARMatReader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.AUResultWriter.html">facet.utils.au_io.AUResultWriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.format_for_path.html">facet.utils.au_io.format_for_path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.SUFFIX_FORMATS.html">facet.utils.au_io.SUFFIX_FORMATS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.nan_to_none.html">facet.utils.au_io.nan_to_none</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.normalize_au_name.html">facet.utils.au_io.normalize_au_name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.create_au_mat_files.html">facet.utils.au_io.create_au_mat_files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.utils.video_utils">Video processing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.video_utils.VideoFrameExtractor.html">facet.utils.video_utils.VideoFrameExtractor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.video_utils.VideoWriter.html">facet.utils.video_utils.VideoWriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.video_utils.BatchVideoProcessor.html">facet.utils.video_utils.BatchVideoProcessor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.video_utils.extract_frames_to_temp.html">facet.utils.video_utils.extract_frames_to_temp</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">Command line reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#global-options">Global options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-commands">commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#detection">Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#single-video">Single video</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#images">Images</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#bids-dataset">BIDS dataset</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#video-directory">Video directory</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#datasets">Datasets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#publication-stimuli-download">Publication stimuli download</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#dataset-creation">Dataset creation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#dataset-conversion">Dataset conversion</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#analyses">Analyses</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#landmark-displacement">Landmark displacement</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#temporal-dynamics">Temporal dynamics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#detector-comparison">Detector comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#ground-truth-metrics">Ground-truth metrics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#setup">Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#development-workflow">Development workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#tests">Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#documentation">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#pull-requests">Pull requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#example-gallery">Example gallery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Release history</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-unreleased">Version 0.1.0 (unreleased)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#detection">Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#missing-values">Missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#temporal-analysis">Temporal analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#metrics-and-comparison">Metrics and comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#pipeline-api-and-command-line">Pipeline, API and command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#analysis">Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#outputs">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#containers">Containers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">facet</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">facet.au_detection.visualization</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for facet.au_detection.visualization</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Plot AU timeseries, heatmaps, cross-correlations and landmark displacement.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.figure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Figure</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.detectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">AUResult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AU_NAMES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.bids_processing</span><span class="w"> </span><span class="kn">import</span> <span class="n">LANDMARK_UNITS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.temporal</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporalAUAnalyzer</span>
+
+<span class="c1"># Largest number of time labels the AU heatmap writes on its x-axis</span>
+<span class="n">_MAX_TIME_LABELS</span> <span class="o">=</span> <span class="mi">15</span>
+
+
+<div class="viewcode-block" id="AUVisualizer">
+<a class="viewcode-back" href="../../../generated/facet.au_detection.visualization.AUVisualizer.html#facet.au_detection.visualization.AUVisualizer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AUVisualizer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Matplotlib figures of AU detection and analysis results.</span>
+
+<span class="sd">    The plotting methods return a Figure and write nothing;</span>
+<span class="sd">    :meth:`overlay_au_on_face` returns an annotated image array.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="AUVisualizer.__init__">
+<a class="viewcode-back" href="../../../generated/facet.au_detection.visualization.AUVisualizer.html#facet.au_detection.visualization.AUVisualizer.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;seaborn-v0_8-darkgrid&quot;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Apply a Matplotlib style for the figures that follow.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        style : str, optional</span>
+<span class="sd">            Matplotlib style name, applied globally with ``plt.style.use``</span>
+<span class="sd">            (default ``&quot;seaborn-v0_8-darkgrid&quot;``).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">style</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_au_heatmap</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">au_activations</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+        <span class="n">time_axis</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">figsize</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+        <span class="n">cmap</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;YlOrRd&quot;</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Figure</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot AU activations as a heatmap, one row per AU.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        au_activations : dict of int to np.ndarray</span>
+<span class="sd">            AU ID mapped to its activation per frame; every array must have</span>
+<span class="sd">            the same length.</span>
+<span class="sd">        time_axis : np.ndarray or None, optional</span>
+<span class="sd">            Time in seconds of each frame, one value per column. The x-axis</span>
+<span class="sd">            labels every k-th column with its time, k the smallest step that</span>
+<span class="sd">            keeps the labels at 15 or fewer. None titles the axis &quot;Frame&quot;</span>
+<span class="sd">            and shows no tick labels.</span>
+<span class="sd">        figsize : tuple of (int, int), optional</span>
+<span class="sd">            Figure size in inches (default ``(12, 6)``).</span>
+<span class="sd">        cmap : str, optional</span>
+<span class="sd">            Colormap name (default ``&quot;YlOrRd&quot;``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        matplotlib.figure.Figure</span>
+<span class="sd">            The heatmap, rows sorted by AU ID.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``time_axis`` holds a number of values other than the number</span>
+<span class="sd">            of frames, naming both.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">au_ids</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">au_activations</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="n">n_aus</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">au_ids</span><span class="p">)</span>
+        <span class="n">n_frames</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">au_activations</span><span class="p">[</span><span class="n">au_ids</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+
+        <span class="n">matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_aus</span><span class="p">,</span> <span class="n">n_frames</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">au_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">au_ids</span><span class="p">):</span>
+            <span class="n">matrix</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">au_activations</span><span class="p">[</span><span class="n">au_id</span><span class="p">]</span>
+
+        <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span>
+
+        <span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span>
+            <span class="n">matrix</span><span class="p">,</span>
+            <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+            <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span>
+            <span class="n">cbar_kws</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Activation&quot;</span><span class="p">},</span>
+            <span class="n">yticklabels</span><span class="o">=</span><span class="p">[</span><span class="n">AU_NAMES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">au</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;AU</span><span class="si">{</span><span class="n">au</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">au</span> <span class="ow">in</span> <span class="n">au_ids</span><span class="p">],</span>
+            <span class="n">xticklabels</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">time_axis</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_label_columns_with_time</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">time_axis</span><span class="p">,</span> <span class="n">n_frames</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Frame&quot;</span><span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Action Unit&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;AU Activation Heatmap&quot;</span><span class="p">)</span>
+
+        <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">fig</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_au_intensities</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">results</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">AUResult</span><span class="p">],</span> <span class="n">au_list</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">figsize</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Figure</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot each AU&#39;s intensity over the frames, one panel per AU.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        results : list of AUResult</span>
+<span class="sd">            Per-frame results, plotted in list order.</span>
+<span class="sd">        au_list : list of int or None, optional</span>
+<span class="sd">            AU IDs to plot. None plots every AU with an intensity in any</span>
+<span class="sd">            frame. A frame without an intensity for the AU, or with a NaN</span>
+<span class="sd">            one, is plotted as NaN, a gap in the line.</span>
+<span class="sd">        figsize : tuple of (int, int), optional</span>
+<span class="sd">            Figure size in inches (default ``(12, 8)``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        matplotlib.figure.Figure</span>
+<span class="sd">            One panel per AU. Each y-axis runs from slightly below 0 to 10% above</span>
+<span class="sd">            that AU&#39;s largest intensity.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">au_list</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">all_aus</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+                <span class="n">all_aus</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">au_intensity</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+            <span class="n">au_list</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">all_aus</span><span class="p">))</span>
+
+        <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">au_list</span><span class="p">),</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">au_list</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">axes</span> <span class="o">=</span> <span class="p">[</span><span class="n">axes</span><span class="p">]</span>
+
+        <span class="n">frames</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">au_id</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">au_list</span><span class="p">):</span>
+            <span class="n">intensities</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">au_intensity</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">au_id</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">intensities</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">intensities</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Intensity&quot;</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">*</span><span class="n">_intensity_limits</span><span class="p">(</span><span class="n">intensities</span><span class="p">))</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+            <span class="n">au_name</span> <span class="o">=</span> <span class="n">AU_NAMES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">au_id</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;AU</span><span class="si">{</span><span class="n">au_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">au_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+
+        <span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Frame&quot;</span><span class="p">)</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">&quot;AU Intensities Over Time&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.995</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+
+        <span class="k">return</span> <span class="n">fig</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">overlay_au_on_face</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">au_result</span><span class="p">:</span> <span class="n">AUResult</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Draw AU labels or landmarks onto a copy of an image.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        image : np.ndarray</span>
+<span class="sd">            Image of shape (H, W, 3).</span>
+<span class="sd">        au_result : AUResult</span>
+<span class="sd">            Result for the frame shown in ``image``.</span>
+<span class="sd">        style : {&quot;text&quot;, &quot;landmarks&quot;}, optional</span>
+<span class="sd">            ``&quot;text&quot;`` writes ``AU&lt;id&gt;: &lt;intensity&gt;`` for each AU whose</span>
+<span class="sd">            presence meets ``threshold``, or ``AU&lt;id&gt;: presence &lt;presence&gt;``</span>
+<span class="sd">            for such an AU without an intensity in the result;</span>
+<span class="sd">            ``&quot;landmarks&quot;`` draws each landmark as a dot (default ``&quot;text&quot;``).</span>
+<span class="sd">            Landmarks are drawn at their pixel position. A result whose</span>
+<span class="sd">            ``metadata[&quot;detector&quot;]`` reports landmarks in normalized image</span>
+<span class="sd">            coordinates, PyAFAR&#39;s, has each landmark ``(x, y)`` drawn at</span>
+<span class="sd">            ``(x * width, y * height)`` of ``image``.</span>
+<span class="sd">        threshold : float, optional</span>
+<span class="sd">            Presence value an AU must reach to be labeled (default 0.5).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        np.ndarray</span>
+<span class="sd">            The annotated copy; ``image`` itself is unchanged.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``style`` is neither ``&quot;text&quot;`` nor ``&quot;landmarks&quot;``, or if</span>
+<span class="sd">            ``style`` is ``&quot;landmarks&quot;`` and ``au_result`` carries no landmarks.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">style</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="s2">&quot;landmarks&quot;</span><span class="p">}:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Overlay style </span><span class="si">{</span><span class="n">style</span><span class="si">!r}</span><span class="s2"> is not implemented. Use &#39;text&#39; or &#39;landmarks&#39;.&quot;</span><span class="p">)</span>
+
+        <span class="n">overlay</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">style</span> <span class="o">==</span> <span class="s2">&quot;landmarks&quot;</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_draw_landmarks</span><span class="p">(</span><span class="n">overlay</span><span class="p">,</span> <span class="n">au_result</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_draw_au_labels</span><span class="p">(</span><span class="n">overlay</span><span class="p">,</span> <span class="n">au_result</span><span class="p">,</span> <span class="n">threshold</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">overlay</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_landmarks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">overlay</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">au_result</span><span class="p">:</span> <span class="n">AUResult</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Draw each landmark of a result as a dot onto an image, in place.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        overlay : np.ndarray</span>
+<span class="sd">            Image of shape (H, W, 3) to draw on.</span>
+<span class="sd">        au_result : AUResult</span>
+<span class="sd">            Result whose ``landmarks`` are drawn, at the pixel positions</span>
+<span class="sd">            :func:`_landmark_pixels` gives them.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``au_result`` carries no landmarks.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">au_result</span><span class="o">.</span><span class="n">landmarks</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The AUResult carries no landmarks, so the &#39;landmarks&#39; overlay has nothing to draw.&quot;</span><span class="p">)</span>
+        <span class="n">cv2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_cv2</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">_landmark_pixels</span><span class="p">(</span><span class="n">au_result</span><span class="p">,</span> <span class="n">overlay</span><span class="o">.</span><span class="n">shape</span><span class="p">):</span>
+            <span class="n">cv2</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">overlay</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_au_labels</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">overlay</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">au_result</span><span class="p">:</span> <span class="n">AUResult</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Write a label for each active AU onto an image, in place.</span>
+
+<span class="sd">        The label is ``AU&lt;id&gt;: &lt;intensity&gt;``, or ``AU&lt;id&gt;: presence</span>
+<span class="sd">        &lt;presence&gt;`` for an AU the result reports no intensity for, such as</span>
+<span class="sd">        a presence-only AU of OpenFace 2.x or PyAFAR.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        overlay : np.ndarray</span>
+<span class="sd">            Image of shape (H, W, 3) to draw on.</span>
+<span class="sd">        au_result : AUResult</span>
+<span class="sd">            Result whose active AUs are labeled.</span>
+<span class="sd">        threshold : float</span>
+<span class="sd">            Presence value an AU must reach to be labeled.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">cv2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_cv2</span><span class="p">()</span>
+        <span class="n">y_pos</span> <span class="o">=</span> <span class="mi">30</span>
+        <span class="k">for</span> <span class="n">au_id</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">au_result</span><span class="o">.</span><span class="n">get_active_aus</span><span class="p">(</span><span class="n">threshold</span><span class="p">)):</span>
+            <span class="n">text</span> <span class="o">=</span> <span class="n">_au_label</span><span class="p">(</span><span class="n">au_result</span><span class="p">,</span> <span class="n">au_id</span><span class="p">)</span>
+            <span class="n">cv2</span><span class="o">.</span><span class="n">putText</span><span class="p">(</span><span class="n">overlay</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">),</span> <span class="n">cv2</span><span class="o">.</span><span class="n">FONT_HERSHEY_SIMPLEX</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+            <span class="n">y_pos</span> <span class="o">+=</span> <span class="mi">25</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_temporal_dynamics</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">au_sequence</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">au_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">show_velocity</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">show_acceleration</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">figsize</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Figure</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot one AU&#39;s activation, and optionally its first and second differences.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        au_sequence : np.ndarray</span>
+<span class="sd">            Activation per frame, NaN in a frame without a value.</span>
+<span class="sd">        au_id : int</span>
+<span class="sd">            AU ID, used for the title.</span>
+<span class="sd">        show_velocity : bool, optional</span>
+<span class="sd">            Add a panel with the velocity of the sequence, as</span>
+<span class="sd">            :meth:`~facet.au_detection.temporal.TemporalAUAnalyzer.compute_velocity`</span>
+<span class="sd">            computes it: NaN at a NaN frame, and one-sided differences next to</span>
+<span class="sd">            one (default True).</span>
+<span class="sd">        show_acceleration : bool, optional</span>
+<span class="sd">            Add a panel with the acceleration, as</span>
+<span class="sd">            :meth:`~facet.au_detection.temporal.TemporalAUAnalyzer.compute_acceleration`</span>
+<span class="sd">            computes it (default False).</span>
+<span class="sd">        figsize : tuple of (int, int), optional</span>
+<span class="sd">            Figure size in inches (default ``(12, 6)``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        matplotlib.figure.Figure</span>
+<span class="sd">            One to three panels sharing the frame axis.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">n_plots</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">show_velocity</span> <span class="o">+</span> <span class="n">show_acceleration</span>
+        <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">n_plots</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">n_plots</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">axes</span> <span class="o">=</span> <span class="p">[</span><span class="n">axes</span><span class="p">]</span>
+
+        <span class="n">frames</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">au_sequence</span><span class="p">))</span>
+        <span class="n">au_name</span> <span class="o">=</span> <span class="n">AU_NAMES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">au_id</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;AU</span><span class="si">{</span><span class="n">au_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">au_sequence</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Activation&quot;</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Activation&quot;</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">au_name</span><span class="si">}</span><span class="s2"> Temporal Dynamics&quot;</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+        <span class="n">plot_idx</span> <span class="o">=</span> <span class="mi">1</span>
+
+        <span class="n">analyzer</span> <span class="o">=</span> <span class="n">TemporalAUAnalyzer</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">show_velocity</span><span class="p">:</span>
+            <span class="n">velocity</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">compute_velocity</span><span class="p">(</span><span class="n">au_sequence</span><span class="p">)</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">plot_idx</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">velocity</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;orange&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Velocity&quot;</span><span class="p">)</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">plot_idx</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">plot_idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Velocity&quot;</span><span class="p">)</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">plot_idx</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">plot_idx</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+            <span class="n">plot_idx</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="k">if</span> <span class="n">show_acceleration</span><span class="p">:</span>
+            <span class="n">acceleration</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">compute_acceleration</span><span class="p">(</span><span class="n">au_sequence</span><span class="p">)</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">plot_idx</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">acceleration</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Acceleration&quot;</span><span class="p">)</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">plot_idx</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">plot_idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Acceleration&quot;</span><span class="p">)</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">plot_idx</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">plot_idx</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+        <span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Frame&quot;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+
+        <span class="k">return</span> <span class="n">fig</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_cross_correlation</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">correlation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">lags</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">au1_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">au2_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">figsize</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Figure</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot a cross-correlation against lag, marking its largest absolute value.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        correlation : np.ndarray</span>
+<span class="sd">            Correlation at each lag.</span>
+<span class="sd">        lags : np.ndarray</span>
+<span class="sd">            Lag in frames for each value of ``correlation``.</span>
+<span class="sd">        au1_id : int</span>
+<span class="sd">            First AU&#39;s ID, used for the title.</span>
+<span class="sd">        au2_id : int</span>
+<span class="sd">            Second AU&#39;s ID, used for the title.</span>
+<span class="sd">        figsize : tuple of (int, int), optional</span>
+<span class="sd">            Figure size in inches (default ``(10, 5)``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        matplotlib.figure.Figure</span>
+<span class="sd">            The correlation curve with the peak marked.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lags</span><span class="p">,</span> <span class="n">correlation</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+        <span class="c1"># Mark the lag of the largest absolute correlation.</span>
+        <span class="n">max_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">correlation</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lags</span><span class="p">[</span><span class="n">max_idx</span><span class="p">],</span> <span class="n">correlation</span><span class="p">[</span><span class="n">max_idx</span><span class="p">],</span> <span class="s2">&quot;ro&quot;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Max correlation&quot;</span><span class="p">)</span>
+
+        <span class="n">au1_name</span> <span class="o">=</span> <span class="n">AU_NAMES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">au1_id</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;AU</span><span class="si">{</span><span class="n">au1_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">au2_name</span> <span class="o">=</span> <span class="n">AU_NAMES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">au2_id</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;AU</span><span class="si">{</span><span class="n">au2_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Lag (frames)&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Correlation&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Cross-correlation: </span><span class="si">{</span><span class="n">au1_name</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">au2_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+        <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">fig</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_displacement_heatmap</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">displacement_matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;Landmark Displacement&quot;</span><span class="p">,</span>
+        <span class="n">figsize</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+        <span class="n">cmap</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;mako&quot;</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Figure</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot a displacement matrix with frames across and landmarks down.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        displacement_matrix : np.ndarray</span>
+<span class="sd">            Displacement of shape (n_frames, n_landmarks), such as the</span>
+<span class="sd">            (n_frames, 51) within-face matrix.</span>
+<span class="sd">        title : str, optional</span>
+<span class="sd">            Figure title (default ``&quot;Landmark Displacement&quot;``).</span>
+<span class="sd">        figsize : tuple of (int, int), optional</span>
+<span class="sd">            Figure size in inches (default ``(10, 6)``).</span>
+<span class="sd">        cmap : str, optional</span>
+<span class="sd">            Colormap name (default ``&quot;mako&quot;``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        matplotlib.figure.Figure</span>
+<span class="sd">            The heatmap, landmarks numbered from 1.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span>
+
+        <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span>
+            <span class="n">displacement_matrix</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+            <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span>
+            <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">cbar</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+        <span class="n">cbar</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="s2">&quot;Euclidean distance&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+        <span class="n">cbar</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">labelsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Frames&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Landmarks&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">labelsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+
+        <span class="c1"># Number the landmark ticks from 1.</span>
+        <span class="n">n_landmarks</span> <span class="o">=</span> <span class="n">displacement_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">tick_step</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_landmarks</span> <span class="o">//</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="n">yticks</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_landmarks</span><span class="p">,</span> <span class="n">tick_step</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([</span><span class="n">t</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">yticks</span><span class="p">])</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">yticks</span><span class="p">])</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">fig</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_cv2</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Import and return OpenCV.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        module</span>
+<span class="sd">            The ``cv2`` module.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+
+        <span class="k">return</span> <span class="n">cv2</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_label_columns_with_time</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">time_axis</span><span class="p">,</span> <span class="n">n_frames</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Label heatmap columns with their time, every k-th column, and title the x-axis in seconds.</span>
+
+<span class="sd">    seaborn centers column ``i`` at ``i + 0.5``. The ticks are set at the</span>
+<span class="sd">    centers of columns 0, k, 2k, ..., each labeled with its own time.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ax : matplotlib.axes.Axes</span>
+<span class="sd">        Axis holding the heatmap.</span>
+<span class="sd">    time_axis : numpy.ndarray</span>
+<span class="sd">        Time in seconds of each column.</span>
+<span class="sd">    n_frames : int</span>
+<span class="sd">        Number of columns of the heatmap.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``time_axis`` holds a number of values other than ``n_frames``,</span>
+<span class="sd">        naming both.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_axis</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n_frames</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;time_axis holds </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">time_axis</span><span class="p">)</span><span class="si">}</span><span class="s2"> values for </span><span class="si">{</span><span class="n">n_frames</span><span class="si">}</span><span class="s2"> frames; it needs one value per frame.&quot;</span>
+        <span class="p">)</span>
+    <span class="n">step</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">n_frames</span> <span class="o">/</span> <span class="n">_MAX_TIME_LABELS</span><span class="p">))</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_frames</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">columns</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">time_axis</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">],</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Time (s)&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_landmark_pixels</span><span class="p">(</span><span class="n">au_result</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a result&#39;s landmarks as integer pixel positions in an image.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    au_result : AUResult</span>
+<span class="sd">        Result carrying ``landmarks`` of shape (n_points, 2), as (x, y).</span>
+<span class="sd">    image_shape : tuple of int</span>
+<span class="sd">        Shape of the image, (H, W, 3).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of tuple of (int, int)</span>
+<span class="sd">        Each landmark&#39;s (x, y) pixel position, rounded to the nearest</span>
+<span class="sd">        pixel. Landmarks of a detector that</span>
+<span class="sd">        :data:`~facet.au_detection.bids_processing.LANDMARK_UNITS` lists in</span>
+<span class="sd">        normalized image coordinates are multiplied by the image width and</span>
+<span class="sd">        height first.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">au_result</span><span class="o">.</span><span class="n">landmarks</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">units</span> <span class="o">=</span> <span class="n">LANDMARK_UNITS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">au_result</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;detector&quot;</span><span class="p">),</span> <span class="s2">&quot;pixels&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">units</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;normalized&quot;</span><span class="p">):</span>
+        <span class="n">height</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="n">image_shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="n">points</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">])</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">y</span><span class="p">)))</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">points</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_au_label</span><span class="p">(</span><span class="n">au_result</span><span class="p">,</span> <span class="n">au_id</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the overlay label of one AU.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    au_result : AUResult</span>
+<span class="sd">        Result for the frame.</span>
+<span class="sd">    au_id : int</span>
+<span class="sd">        AU identifier.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        ``AU&lt;id&gt;: &lt;intensity&gt;`` with one decimal, or ``AU&lt;id&gt;: presence</span>
+<span class="sd">        &lt;presence&gt;`` with two decimals when the result holds no intensity,</span>
+<span class="sd">        or a NaN one, for the AU.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">intensity</span> <span class="o">=</span> <span class="n">au_result</span><span class="o">.</span><span class="n">au_intensity</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">au_id</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">intensity</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;AU</span><span class="si">{</span><span class="n">au_id</span><span class="si">}</span><span class="s2">: presence </span><span class="si">{</span><span class="n">au_result</span><span class="o">.</span><span class="n">au_presence</span><span class="p">[</span><span class="n">au_id</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;AU</span><span class="si">{</span><span class="n">au_id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">intensity</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_intensity_limits</span><span class="p">(</span><span class="n">intensities</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return y-axis limits that span an intensity trace.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    intensities : numpy.ndarray</span>
+<span class="sd">        Intensity per frame, NaN in a frame without one.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of (float, float)</span>
+<span class="sd">        ``(bottom, top)``. ``top`` is 10% above the largest value, or 1</span>
+<span class="sd">        when no value is positive; ``bottom`` lies 5% of ``top`` below</span>
+<span class="sd">        zero. NaN frames are left out.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">reported</span> <span class="o">=</span> <span class="n">intensities</span><span class="p">[</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">intensities</span><span class="p">)]</span>
+    <span class="n">largest</span> <span class="o">=</span> <span class="n">reported</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">if</span> <span class="n">reported</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="n">top</span> <span class="o">=</span> <span class="mf">1.1</span> <span class="o">*</span> <span class="n">largest</span> <span class="k">if</span> <span class="n">largest</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="o">-</span><span class="mf">0.05</span> <span class="o">*</span> <span class="n">top</span><span class="p">,</span> <span class="n">top</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, VCCN Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

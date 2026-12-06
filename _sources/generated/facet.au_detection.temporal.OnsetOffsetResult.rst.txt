@@ -1,0 +1,37 @@
+﻿facet.au\_detection.temporal.OnsetOffsetResult
+==============================================
+
+.. currentmodule:: facet.au_detection.temporal
+
+.. autoclass:: OnsetOffsetResult
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~OnsetOffsetResult.__init__
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~OnsetOffsetResult.mean_duration
+      ~OnsetOffsetResult.velocity_signal
+      ~OnsetOffsetResult.au_id
+      ~OnsetOffsetResult.onset_frames
+      ~OnsetOffsetResult.offset_frames
+      ~OnsetOffsetResult.onset_velocities
+      ~OnsetOffsetResult.offset_velocities
+      ~OnsetOffsetResult.durations
+      ~OnsetOffsetResult.truncated_start
+      ~OnsetOffsetResult.truncated_end
+   
+   

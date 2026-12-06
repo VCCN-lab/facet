@@ -1,0 +1,6 @@
+﻿facet.au\_detection.bids\_processing.write\_au\_tsv
+===================================================
+
+.. currentmodule:: facet.au_detection.bids_processing
+
+.. autofunction:: write_au_tsv

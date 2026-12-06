@@ -1,0 +1,6 @@
+﻿facet.utils.video\_utils.extract\_frames\_to\_temp
+==================================================
+
+.. currentmodule:: facet.utils.video_utils
+
+.. autofunction:: extract_frames_to_temp

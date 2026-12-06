@@ -1,0 +1,1725 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>facet.data.bids_converter &mdash; facet 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=d2d258e8" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom_rtd.css?v=7190ed69" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=d9985058"></script>
+      <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            facet
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#requirements">Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#pinned-dependencies">Pinned dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#changing-the-pins">Changing the pins</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#source-installation">Source installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#optional-dependencies">Optional dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#installation-check">Installation check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#software-containers">Software containers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../containers.html">Container images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#image-variants">Image variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#image-builds">Image builds</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#single-image-builds">Single-image builds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#sif-image-builds">SIF image builds</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#container-runs">Container runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#detector-installation-in-a-container">Detector installation in a container</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#installation-and-commit">Installation and commit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#detectors-under-apptainer">Detectors under Apptainer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#host-detector-installations">Host detector installations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#openface-2-x">OpenFace 2.x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#py-feat-weights">py-feat weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../containers.html#openface-3-0-and-pyafar">OpenFace 3.0 and PyAFAR</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#container-environment">Container environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../containers.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#quick-start">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#core-concepts">Core concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#guide-pages">Guide pages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/data.html">Stimuli and datasets</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/data.html#publication-stimuli">Publication stimuli</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/data.html#dataset-creation-and-conversion">Dataset creation and conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/detection.html">AU detection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/detection.html#first-detection">First detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/detection.html#detector-classes">Detector classes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/detection.html#bids-datasets">BIDS datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/detection.html#video-directories">Video directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/detection.html#missing-values">Missing values</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/temporal.html">Temporal analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#analyzer">Analyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#activations">Activations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#gaps-and-truncated-activations">Gaps and truncated activations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#patterns">Patterns</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#command-line-output">Command-line output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#cross-correlation">Cross-correlation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/temporal.html#synchrony">Synchrony</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/landmarks.html">Landmark analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#per-frame-landmarks">Per-frame landmarks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#pose-correction">Pose correction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#au-landmark-ratio">AU landmark ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#regional-displacement">Regional displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#dataset-displacement-analysis">Dataset displacement analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/landmarks.html#gpu-computation">GPU computation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/comparison.html">Cross-detector comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/comparison.html#detector-agreement">Detector agreement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/comparison.html#representational-dissimilarity-matrices">Representational dissimilarity matrices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/metrics.html">Detection metrics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/metrics.html#scores">Scores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/metrics.html#undefined-scores">Undefined scores</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/visualization.html">Visualization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/visualization.html#detector-output-figures">Detector output figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/visualization.html#dataset-au-figures">Dataset AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/visualization.html#saving-figures">Saving figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/visualization.html#annotated-frames-and-videos">Annotated frames and videos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/utilities.html">Utilities</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#openface-csv-output">OpenFace CSV output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#afar-mat-output">AFAR MAT output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#result-files">Result files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#frame-extraction">Frame extraction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#batch-video-processing">Batch video processing</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#examples-by-topic">Examples by topic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Detectors</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/overview.html">Detectors overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#detector-comparison">Detector comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#au-coverage">AU coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#id2">Detector selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#installation-per-detector">Installation per detector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#further-detector-classes">Further detector classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#detector-licenses">Detector licenses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/openface2.html">OpenFace 2.x</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#configuration">Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../detectors/openface2.html#output-switches">Output switches</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface2.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/openface3.html">OpenFace 3.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/openface3.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/pyfeat.html">py-feat</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyfeat.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/pyafar.html">PyAFAR</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../auto_examples/index.html">Examples gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#data">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#detector-images">Detector images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#python-examples">Python examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#command-line-examples">Command-line examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/python/index.html">Python examples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_download_and_convert.html">Data: publication stimuli and BIDS datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_basic_au_detection.html">Detection: single video and images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_batch_processing.html">Detection: batch processing and performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_openface2_au_extraction.html">OpenFace 2.x: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_openface3_au_extraction.html">OpenFace 3.0: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_pyfeat_au_extraction.html">py-feat: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_pyafar_au_extraction.html">PyAFAR: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_temporal_dynamics.html">Analysis: temporal dynamics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_displacement_analysis.html">Analysis: landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_cross_detector_comparison.html">Analysis: cross-detector comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_au_metrics.html">Analysis: ground-truth scoring</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_visualization.html">Visualization: AU figures</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/cli/index.html">Command-line examples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_dataset.html">Command line: publication stimuli and BIDS datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_basic_detection.html">Command line: single video and images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_batch_processing.html">Command line: batch processing and performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_openface2_extraction.html">Command line: OpenFace 2.x AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_openface3_extraction.html">Command line: OpenFace 3.0 AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_pyfeat_extraction.html">Command line: py-feat AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_pyafar_extraction.html">Command line: PyAFAR AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_temporal.html">Command line: temporal dynamics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_displacement.html">Command line: landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_compare.html">Command line: cross-detector comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_metrics.html">Command line: ground-truth scoring</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_visualization.html">Command line: AU figures</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_ref.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection"><code class="xref py py-mod docutils literal notranslate"><span class="pre">facet.au_detection</span></code>: AU detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#high-level-functions">High-level functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.api.detect_aus_from_video.html">facet.au_detection.api.detect_aus_from_video</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.api.detect_aus_from_images.html">facet.au_detection.api.detect_aus_from_images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.api.analyze_temporal_dynamics.html">facet.au_detection.api.analyze_temporal_dynamics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.api.reports_intensity.html">facet.au_detection.api.reports_intensity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.detectors">Detectors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.AUDetector.html">facet.au_detection.detectors.AUDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.OpenFace2Detector.html">facet.au_detection.detectors.OpenFace2Detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.OpenFace3Detector.html">facet.au_detection.detectors.OpenFace3Detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.PyAFARDetector.html">facet.au_detection.detectors.PyAFARDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.PyFeatDetector.html">facet.au_detection.detectors.PyFeatDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.AFARMatlabDetector.html">facet.au_detection.detectors.AFARMatlabDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.AUResult.html">facet.au_detection.detectors.AUResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.create_openface_detector.html">facet.au_detection.detectors.create_openface_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.EnsembleDetector.html">facet.au_detection.detectors.EnsembleDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.detectors.presence_from_intensity.html">facet.au_detection.detectors.presence_from_intensity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.config">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.STANDARD_AU_SETS.html">facet.au_detection.config.STANDARD_AU_SETS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.DetectorConfig.html">facet.au_detection.config.DetectorConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.PYAFAR_INTENSITY_AUS.html">facet.au_detection.config.PYAFAR_INTENSITY_AUS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.AU_NAMES.html">facet.au_detection.config.AU_NAMES</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.LANDMARK_REGIONS.html">facet.au_detection.config.LANDMARK_REGIONS</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.temporal">Temporal analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.TemporalAUAnalyzer.html">facet.au_detection.temporal.TemporalAUAnalyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.OnsetOffsetResult.html">facet.au_detection.temporal.OnsetOffsetResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.CorrelationResult.html">facet.au_detection.temporal.CorrelationResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.TemporalPattern.html">facet.au_detection.temporal.TemporalPattern</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.landmarks">Landmark analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.LandmarkAnalyzer.html">facet.au_detection.landmarks.LandmarkAnalyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.inverse_affine_transform.html">facet.au_detection.landmarks.inverse_affine_transform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.compute_pose_corrected_displacement.html">facet.au_detection.landmarks.compute_pose_corrected_displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.compute_active_inactive_ratio.html">facet.au_detection.landmarks.compute_active_inactive_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.LandmarkRegionAnalyzer.html">facet.au_detection.landmarks.LandmarkRegionAnalyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.compute_within_face_displacement.html">facet.au_detection.landmarks.compute_within_face_displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.compute_peak_frame_displacement.html">facet.au_detection.landmarks.compute_peak_frame_displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.DisplacementResult.html">facet.au_detection.landmarks.DisplacementResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.AsymmetryMetrics.html">facet.au_detection.landmarks.AsymmetryMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.AU_LANDMARK_MAPPING.html">facet.au_detection.landmarks.AU_LANDMARK_MAPPING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.FACIAL_REGIONS.html">facet.au_detection.landmarks.FACIAL_REGIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.landmarks.WITHIN_FACE_INDICES.html">facet.au_detection.landmarks.WITHIN_FACE_INDICES</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.metrics">Metrics and detector comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.DetectorComparison.html">facet.au_detection.metrics.DetectorComparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.AUMetrics.html">facet.au_detection.metrics.AUMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.normalize_au_name_for_comparison.html">facet.au_detection.metrics.normalize_au_name_for_comparison</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.bids_processing">BIDS and directory processing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.process_bids_openface.html">facet.au_detection.bids_processing.process_bids_openface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.process_video_directory.html">facet.au_detection.bids_processing.process_video_directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.discover_video_files.html">facet.au_detection.bids_processing.discover_video_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.generate_directory_output_filename.html">facet.au_detection.bids_processing.generate_directory_output_filename</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.create_output_sidecar.html">facet.au_detection.bids_processing.create_output_sidecar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.au_results_to_dataframe.html">facet.au_detection.bids_processing.au_results_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.write_au_tsv.html">facet.au_detection.bids_processing.write_au_tsv</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.discover_bids_videos.html">facet.au_detection.bids_processing.discover_bids_videos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.rescale_intensities.html">facet.au_detection.bids_processing.rescale_intensities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.landmarks_to_dataframe.html">facet.au_detection.bids_processing.landmarks_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.landmarks_3d_to_dataframe.html">facet.au_detection.bids_processing.landmarks_3d_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.head_pose_to_dataframe.html">facet.au_detection.bids_processing.head_pose_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.pose_6dof_to_dataframe.html">facet.au_detection.bids_processing.pose_6dof_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.emotions_to_dataframe.html">facet.au_detection.bids_processing.emotions_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.DETECTOR_VERSIONS.html">facet.au_detection.bids_processing.DETECTOR_VERSIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.bids_processing.DETECTOR_PIPELINES.html">facet.au_detection.bids_processing.DETECTOR_PIPELINES</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.displacement_analysis">Displacement analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_displacement_matrices.html">facet.au_detection.displacement_analysis.compute_displacement_matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html">facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.animation_label.html">facet.au_detection.displacement_analysis.animation_label</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives.html">facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.visualization">Visualization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.visualization.AUVisualizer.html">facet.au_detection.visualization.AUVisualizer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#module-facet.data"><code class="xref py py-mod docutils literal notranslate"><span class="pre">facet.data</span></code>: Data handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.bids_converter">BIDS integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.convert_to_bids.html">facet.data.bids_converter.convert_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.convert_directory_to_bids.html">facet.data.bids_converter.convert_directory_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.create_bids_project.html">facet.data.bids_converter.create_bids_project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.BIDSConverter.html">facet.data.bids_converter.BIDSConverter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.is_bids_directory.html">facet.data.bids_converter.is_bids_directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.parse_filename.html">facet.data.bids_converter.parse_filename</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.create_bids_filename.html">facet.data.bids_converter.create_bids_filename</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.create_dataset_description.html">facet.data.bids_converter.create_dataset_description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.create_participants_file.html">facet.data.bids_converter.create_participants_file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.create_sidecar_json.html">facet.data.bids_converter.create_sidecar_json</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.video_frame_rate.html">facet.data.bids_converter.video_frame_rate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.bids_converter.FILENAME_PARSERS.html">facet.data.bids_converter.FILENAME_PARSERS</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.stimuli">Stimuli downloads</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.stimuli.download_publication_stimuli.html">facet.data.stimuli.download_publication_stimuli</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.stimuli.download_record.html">facet.data.stimuli.download_record</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.stimuli.ZENODO_RECORD_ID.html">facet.data.stimuli.ZENODO_RECORD_ID</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.au_plots">AU coverage figures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.au_plots.plot_au_distribution.html">facet.data.au_plots.plot_au_distribution</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.au_plots.plot_au_frequency_scatter.html">facet.data.au_plots.plot_au_frequency_scatter</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#module-facet.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">facet.utils</span></code>: Utility functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.utils.au_io">I/O utilities</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.OpenFaceCSVReader.html">facet.utils.au_io.OpenFaceCSVReader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.AFARMatReader.html">facet.utils.au_io.AFARMatReader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.AUResultWriter.html">facet.utils.au_io.AUResultWriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.format_for_path.html">facet.utils.au_io.format_for_path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.SUFFIX_FORMATS.html">facet.utils.au_io.SUFFIX_FORMATS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.nan_to_none.html">facet.utils.au_io.nan_to_none</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.normalize_au_name.html">facet.utils.au_io.normalize_au_name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.create_au_mat_files.html">facet.utils.au_io.create_au_mat_files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.utils.video_utils">Video processing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.video_utils.VideoFrameExtractor.html">facet.utils.video_utils.VideoFrameExtractor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.video_utils.VideoWriter.html">facet.utils.video_utils.VideoWriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.video_utils.BatchVideoProcessor.html">facet.utils.video_utils.BatchVideoProcessor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.video_utils.extract_frames_to_temp.html">facet.utils.video_utils.extract_frames_to_temp</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">Command line reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#global-options">Global options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-commands">commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#detection">Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#single-video">Single video</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#images">Images</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#bids-dataset">BIDS dataset</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#video-directory">Video directory</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#datasets">Datasets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#publication-stimuli-download">Publication stimuli download</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#dataset-creation">Dataset creation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#dataset-conversion">Dataset conversion</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#analyses">Analyses</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#landmark-displacement">Landmark displacement</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#temporal-dynamics">Temporal dynamics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#detector-comparison">Detector comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#ground-truth-metrics">Ground-truth metrics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#setup">Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#development-workflow">Development workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#tests">Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#documentation">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#pull-requests">Pull requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#example-gallery">Example gallery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Release history</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-unreleased">Version 0.1.0 (unreleased)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#detection">Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#missing-values">Missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#temporal-analysis">Temporal analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#metrics-and-comparison">Metrics and comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#pipeline-api-and-command-line">Pipeline, API and command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#analysis">Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#outputs">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#containers">Containers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">facet</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">facet.data.bids_converter</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for facet.data.bids_converter</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">BIDS (Brain Imaging Data Structure) conversion of face-video datasets.</span>
+
+<span class="sd">The layout written, with the session level present only when a session is</span>
+<span class="sd">given::</span>
+
+<span class="sd">    dataset/</span>
+<span class="sd">    ├── dataset_description.json</span>
+<span class="sd">    ├── participants.tsv</span>
+<span class="sd">    ├── participants.json</span>
+<span class="sd">    └── sub-&lt;label&gt;/</span>
+<span class="sd">        └── [ses-&lt;session&gt;/]</span>
+<span class="sd">            └── beh/</span>
+<span class="sd">                ├── sub-&lt;label&gt;[_ses-&lt;session&gt;]_task-&lt;task&gt;_recording-&lt;recording&gt;_beh.avi</span>
+<span class="sd">                └── sub-&lt;label&gt;[_ses-&lt;session&gt;]_task-&lt;task&gt;_recording-&lt;recording&gt;_beh.json</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="is_bids_directory">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.is_bids_directory.html#facet.data.bids_converter.is_bids_directory">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_bids_directory</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Check whether a directory is a BIDS-like dataset.</span>
+
+<span class="sd">    A directory is considered BIDS-like if it exists and contains</span>
+<span class="sd">    a dataset_description.json file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path : Path</span>
+<span class="sd">        Directory path to check.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        True if path is a BIDS-like directory.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="p">(</span><span class="n">path</span> <span class="o">/</span> <span class="s2">&quot;dataset_description.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="BIDSConverter">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.BIDSConverter.html#facet.data.bids_converter.BIDSConverter">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BIDSConverter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a directory of face videos to a BIDS dataset.</span>
+
+<span class="sd">    :meth:`convert` reads the BIDS entities of each video from its filename,</span>
+<span class="sd">    with a parser from :data:`FILENAME_PARSERS` or a function passed in.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="BIDSConverter.__init__">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.BIDSConverter.html#facet.data.bids_converter.BIDSConverter.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;AU Dataset&quot;</span><span class="p">,</span> <span class="n">bids_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;1.8.0&quot;</span><span class="p">,</span> <span class="n">parser</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;publication&quot;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize BIDS converter.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dataset_name : str</span>
+<span class="sd">            Name of the dataset.</span>
+<span class="sd">        bids_version : str</span>
+<span class="sd">            BIDSVersion written to ``dataset_description.json``.</span>
+<span class="sd">        parser : str</span>
+<span class="sd">            Name of the filename parser :meth:`convert` uses when it is given</span>
+<span class="sd">            no ``filename_parser``; one of :data:`FILENAME_PARSERS`.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``parser`` is not one of :data:`FILENAME_PARSERS`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">parser</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">FILENAME_PARSERS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown filename parser </span><span class="si">{</span><span class="n">parser</span><span class="si">!r}</span><span class="s2">; use one of </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">FILENAME_PARSERS</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dataset_name</span> <span class="o">=</span> <span class="n">dataset_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bids_version</span> <span class="o">=</span> <span class="n">bids_version</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parser</span> <span class="o">=</span> <span class="n">parser</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">source_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">bids_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">session</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;01&quot;</span><span class="p">,</span>
+        <span class="n">filename_parser</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Callable</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">overwrite</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Convert a directory of videos to a BIDS dataset.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        source_dir : Path</span>
+<span class="sd">            Directory holding the source videos.</span>
+<span class="sd">        bids_root : Path</span>
+<span class="sd">            Output BIDS dataset directory.</span>
+<span class="sd">        session : str</span>
+<span class="sd">            Session label.</span>
+<span class="sd">        filename_parser : callable or None</span>
+<span class="sd">            Function mapping a filename to its BIDS entities; None uses the</span>
+<span class="sd">            parser named by ``parser``.</span>
+<span class="sd">        overwrite : bool</span>
+<span class="sd">            Write into ``bids_root`` even if it exists; existing files there</span>
+<span class="sd">            are kept unless a converted file replaces them.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Path</span>
+<span class="sd">            Root of the BIDS dataset.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``bids_root`` exists and ``overwrite`` is False.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">source_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">source_dir</span><span class="p">)</span>
+        <span class="n">bids_root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">bids_root</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">bids_root</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">overwrite</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;BIDS directory already exists: </span><span class="si">{</span><span class="n">bids_root</span><span class="si">}</span><span class="s2">. Set overwrite=True to write into it.&quot;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">filename_parser</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">filename_parser</span> <span class="o">=</span> <span class="n">FILENAME_PARSERS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="n">convert_to_bids</span><span class="p">(</span>
+            <span class="n">source_dir</span><span class="o">=</span><span class="n">source_dir</span><span class="p">,</span>
+            <span class="n">bids_root</span><span class="o">=</span><span class="n">bids_root</span><span class="p">,</span>
+            <span class="n">session</span><span class="o">=</span><span class="n">session</span><span class="p">,</span>
+            <span class="n">dataset_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dataset_name</span><span class="p">,</span>
+            <span class="n">filename_parser</span><span class="o">=</span><span class="n">filename_parser</span><span class="p">,</span>
+            <span class="n">bids_version</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bids_version</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="parse_filename">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.parse_filename.html#facet.data.bids_converter.parse_filename">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_filename</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Parse a publication clip filename into BIDS entities.</span>
+
+<span class="sd">    The whole stem must match ``&lt;Subject&gt;_[brows]AU&lt;number&gt;`` or</span>
+<span class="sd">    ``&lt;Subject&gt;_browsAll``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    filename : str</span>
+<span class="sd">        Filename of the clip.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        ``subject``, ``task``, ``variant`` and ``recording``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the stem of ``filename`` matches neither publication naming</span>
+<span class="sd">        pattern in full, naming the file.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; parse_filename(&quot;Pia_AU01.avi&quot;)</span>
+<span class="sd">    {&#39;subject&#39;: &#39;Pia&#39;, &#39;task&#39;: &#39;AU01&#39;, &#39;variant&#39;: None, &#39;recording&#39;: &#39;video&#39;}</span>
+<span class="sd">    &gt;&gt;&gt; parse_filename(&quot;Garry_browsAU14.avi&quot;)</span>
+<span class="sd">    {&#39;subject&#39;: &#39;Garry&#39;, &#39;task&#39;: &#39;AU14&#39;, &#39;variant&#39;: &#39;brows&#39;, &#39;recording&#39;: &#39;video&#39;}</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">stem</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span>
+
+    <span class="c1"># Pattern: Subject_[variant]AUxx</span>
+    <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;([A-Za-z]+)_(?:(brows))?AU(\d+)&quot;</span><span class="p">,</span> <span class="n">stem</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+        <span class="n">subject</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">variant</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># &#39;brows&#39; or None</span>
+        <span class="n">au_number</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="n">subject</span><span class="p">,</span> <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;AU</span><span class="si">{</span><span class="n">au_number</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;variant&quot;</span><span class="p">:</span> <span class="n">variant</span><span class="p">,</span> <span class="s2">&quot;recording&quot;</span><span class="p">:</span> <span class="s2">&quot;video&quot;</span><span class="p">}</span>
+
+    <span class="c1"># Pattern: Subject_browsAll</span>
+    <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;([A-Za-z]+)_browsAll&quot;</span><span class="p">,</span> <span class="n">stem</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="s2">&quot;AUall&quot;</span><span class="p">,</span> <span class="s2">&quot;variant&quot;</span><span class="p">:</span> <span class="s2">&quot;brows&quot;</span><span class="p">,</span> <span class="s2">&quot;recording&quot;</span><span class="p">:</span> <span class="s2">&quot;video&quot;</span><span class="p">}</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not parse filename: </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># Filename parsers BIDSConverter can name with its ``parser`` argument.</span>
+<span class="n">FILENAME_PARSERS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;publication&quot;</span><span class="p">:</span> <span class="n">parse_filename</span><span class="p">}</span>
+
+
+<div class="viewcode-block" id="create_bids_filename">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.create_bids_filename.html#facet.data.bids_converter.create_bids_filename">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_bids_filename</span><span class="p">(</span><span class="n">entities</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;beh&quot;</span><span class="p">,</span> <span class="n">extension</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;.avi&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build a BIDS filename from entities.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    entities : dict</span>
+<span class="sd">        BIDS entities (subject, session, task, etc.).</span>
+<span class="sd">    suffix : str</span>
+<span class="sd">        BIDS suffix (beh, events, etc.).</span>
+<span class="sd">    extension : str</span>
+<span class="sd">        File extension.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        BIDS filename.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># Entities in BIDS order</span>
+    <span class="k">if</span> <span class="s2">&quot;subject&quot;</span> <span class="ow">in</span> <span class="n">entities</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;sub-</span><span class="si">{</span><span class="n">entities</span><span class="p">[</span><span class="s1">&#39;subject&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">entities</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;session&quot;</span><span class="p">):</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ses-</span><span class="si">{</span><span class="n">entities</span><span class="p">[</span><span class="s1">&#39;session&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="s2">&quot;task&quot;</span> <span class="ow">in</span> <span class="n">entities</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;task-</span><span class="si">{</span><span class="n">entities</span><span class="p">[</span><span class="s1">&#39;task&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="s2">&quot;recording&quot;</span> <span class="ow">in</span> <span class="n">entities</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;recording-</span><span class="si">{</span><span class="n">entities</span><span class="p">[</span><span class="s1">&#39;recording&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Optional variant</span>
+    <span class="k">if</span> <span class="n">entities</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;variant&quot;</span><span class="p">):</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;variant-</span><span class="si">{</span><span class="n">entities</span><span class="p">[</span><span class="s1">&#39;variant&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">suffix</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">+</span> <span class="n">extension</span></div>
+
+
+
+<div class="viewcode-block" id="create_dataset_description">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.create_dataset_description.html#facet.data.bids_converter.create_dataset_description">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_dataset_description</span><span class="p">(</span>
+    <span class="n">bids_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;FACET Publication Stimuli&quot;</span><span class="p">,</span> <span class="n">bids_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;1.8.0&quot;</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Write ``dataset_description.json``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    bids_root : Path</span>
+<span class="sd">        BIDS dataset root directory.</span>
+<span class="sd">    dataset_name : str</span>
+<span class="sd">        Name of the dataset.</span>
+<span class="sd">    bids_version : str, optional</span>
+<span class="sd">        BIDSVersion recorded (default ``&quot;1.8.0&quot;``).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">description</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;Name&quot;</span><span class="p">:</span> <span class="n">dataset_name</span><span class="p">,</span>
+        <span class="s2">&quot;BIDSVersion&quot;</span><span class="p">:</span> <span class="n">bids_version</span><span class="p">,</span>
+        <span class="s2">&quot;DatasetType&quot;</span><span class="p">:</span> <span class="s2">&quot;raw&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;License&quot;</span><span class="p">:</span> <span class="s2">&quot;CC-BY-4.0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Authors&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;VCCN Lab&quot;</span><span class="p">],</span>
+        <span class="s2">&quot;Acknowledgements&quot;</span><span class="p">:</span> <span class="s2">&quot;Stimuli from FACET publication&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;HowToAcknowledge&quot;</span><span class="p">:</span> <span class="s2">&quot;Please cite the FACET publication&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Funding&quot;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s2">&quot;EthicsApprovals&quot;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s2">&quot;ReferencesAndLinks&quot;</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">&quot;https://doi.org/10.31234/osf.io/jpa6v_v2&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;https://doi.org/10.5281/zenodo.23536556&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;https://github.com/VCCN-lab/facet&quot;</span><span class="p">,</span>
+        <span class="p">],</span>
+        <span class="s2">&quot;DatasetDOI&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="n">desc_file</span> <span class="o">=</span> <span class="n">bids_root</span> <span class="o">/</span> <span class="s2">&quot;dataset_description.json&quot;</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">desc_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">description</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Created: </span><span class="si">{</span><span class="n">desc_file</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="create_participants_file">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.create_participants_file.html#facet.data.bids_converter.create_participants_file">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_participants_file</span><span class="p">(</span><span class="n">bids_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">subjects</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Create or extend participants.tsv and participants.json.</span>
+
+<span class="sd">    Without a participants.tsv, the table written lists the subjects,</span>
+<span class="sd">    sorted. An existing table keeps every row and column; subjects missing</span>
+<span class="sd">    from it are appended, sorted, with ``n/a`` in the other columns. An</span>
+<span class="sd">    existing participants.json is left unchanged.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    bids_root : Path</span>
+<span class="sd">        BIDS dataset root directory.</span>
+<span class="sd">    subjects : list of str</span>
+<span class="sd">        Subject labels, without the ``sub-`` prefix.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">participants_tsv</span> <span class="o">=</span> <span class="n">bids_root</span> <span class="o">/</span> <span class="s2">&quot;participants.tsv&quot;</span>
+    <span class="n">header</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="n">_read_participants</span><span class="p">(</span><span class="n">participants_tsv</span><span class="p">)</span>
+    <span class="n">listed</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">subject</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">subjects</span><span class="p">):</span>
+        <span class="k">if</span> <span class="sa">f</span><span class="s2">&quot;sub-</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">listed</span><span class="p">:</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;sub-</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">&quot;n/a&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">header</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">participants_tsv</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lineterminator</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">(</span><span class="n">header</span><span class="p">)</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Wrote </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="si">}</span><span class="s2"> participants to: </span><span class="si">{</span><span class="n">participants_tsv</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">participants_json</span> <span class="o">=</span> <span class="n">bids_root</span> <span class="o">/</span> <span class="s2">&quot;participants.json&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">participants_json</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;participant_id&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="s2">&quot;Participant identifier&quot;</span><span class="p">}}</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">participants_json</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Created: </span><span class="si">{</span><span class="n">participants_json</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_participants</span><span class="p">(</span><span class="n">participants_tsv</span><span class="p">:</span> <span class="n">Path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read an existing participants table, or start an empty one.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    participants_tsv : Path</span>
+<span class="sd">        Path to participants.tsv, which need not exist.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        The header as a list of column names, and the rows as lists of</span>
+<span class="sd">        values. An absent file gives ``[&quot;participant_id&quot;]`` and no rows.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">participants_tsv</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s2">&quot;participant_id&quot;</span><span class="p">],</span> <span class="p">[]</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">participants_tsv</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">reader</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="n">row</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">table</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">table</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+
+
+<div class="viewcode-block" id="video_frame_rate">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.video_frame_rate.html#facet.data.bids_converter.video_frame_rate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">video_frame_rate</span><span class="p">(</span><span class="n">video_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a video&#39;s frame rate.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    video_path : Path</span>
+<span class="sd">        Video to open with OpenCV.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float or str</span>
+<span class="sd">        Frames per second, or ``&quot;n/a&quot;`` when OpenCV reports none.</span>
+
+<span class="sd">    Warns</span>
+<span class="sd">    -----</span>
+<span class="sd">    UserWarning</span>
+<span class="sd">        When the frame rate cannot be read.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+
+    <span class="n">capture</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">VideoCapture</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">video_path</span><span class="p">))</span>
+    <span class="n">fps</span> <span class="o">=</span> <span class="n">capture</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cv2</span><span class="o">.</span><span class="n">CAP_PROP_FPS</span><span class="p">)</span> <span class="k">if</span> <span class="n">capture</span><span class="o">.</span><span class="n">isOpened</span><span class="p">()</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="n">capture</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">fps</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">fps</span><span class="p">)</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;Could not read the frame rate of </span><span class="si">{</span><span class="n">video_path</span><span class="si">}</span><span class="s2">; SamplingFrequency is recorded as n/a.&quot;</span><span class="p">,</span> <span class="ne">UserWarning</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="s2">&quot;n/a&quot;</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_task_description</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Describe a recording&#39;s task; only an ``AU&lt;n&gt;`` task is called an action unit.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    task : str</span>
+<span class="sd">        The BIDS task label.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The sidecar&#39;s ``TaskDescription``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;AU&quot;</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Facial expression with Action Unit </span><span class="si">{</span><span class="n">task</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Facial expression &#39;</span><span class="si">{</span><span class="n">task</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
+
+
+<div class="viewcode-block" id="create_sidecar_json">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.create_sidecar_json.html#facet.data.bids_converter.create_sidecar_json">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_sidecar_json</span><span class="p">(</span>
+    <span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">entities</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+    <span class="n">original_filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">sampling_frequency</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;n/a&quot;</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Write the sidecar JSON of a behavioral video.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    output_path : Path</span>
+<span class="sd">        JSON file to write.</span>
+<span class="sd">    entities : dict</span>
+<span class="sd">        BIDS entities.</span>
+<span class="sd">    original_filename : str</span>
+<span class="sd">        Source filename, recorded as ``SourceFilename``.</span>
+<span class="sd">    sampling_frequency : float or str, optional</span>
+<span class="sd">        Frame rate of the video, as :func:`video_frame_rate` reads it, or</span>
+<span class="sd">        ``&quot;n/a&quot;`` (the default) when it is unknown.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``entities`` holds no ``task``; nothing is written.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">entities</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;task&quot;</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;The entities of </span><span class="si">{</span><span class="n">original_filename</span><span class="si">}</span><span class="s2"> hold no task, so its recording cannot be described.&quot;</span>
+        <span class="p">)</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">entities</span><span class="p">[</span><span class="s2">&quot;task&quot;</span><span class="p">]</span>
+    <span class="n">sidecar</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;TaskName&quot;</span><span class="p">:</span> <span class="n">task</span><span class="p">,</span>
+        <span class="s2">&quot;TaskDescription&quot;</span><span class="p">:</span> <span class="n">_task_description</span><span class="p">(</span><span class="n">task</span><span class="p">),</span>
+        <span class="s2">&quot;Manufacturer&quot;</span><span class="p">:</span> <span class="s2">&quot;n/a&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SamplingFrequency&quot;</span><span class="p">:</span> <span class="n">sampling_frequency</span><span class="p">,</span>
+        <span class="s2">&quot;RecordingDuration&quot;</span><span class="p">:</span> <span class="s2">&quot;n/a&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RecordingType&quot;</span><span class="p">:</span> <span class="s2">&quot;video&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Modality&quot;</span><span class="p">:</span> <span class="s2">&quot;behavioral&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SourceFilename&quot;</span><span class="p">:</span> <span class="n">original_filename</span><span class="p">,</span>
+        <span class="s2">&quot;Notes&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="n">entities</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;variant&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;brows&quot;</span><span class="p">:</span>
+        <span class="n">sidecar</span><span class="p">[</span><span class="s2">&quot;Notes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Variant with eyebrow movement&quot;</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">sidecar</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_source_videos</span><span class="p">(</span><span class="n">source_dir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the video files directly inside a directory.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    source_dir : Path</span>
+<span class="sd">        Directory holding the source videos.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of Path</span>
+<span class="sd">        Files with an extension in</span>
+<span class="sd">        :data:`~facet.au_detection.bids_processing.VIDEO_EXTENSIONS`, sorted.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">facet.au_detection.bids_processing</span><span class="w"> </span><span class="kn">import</span> <span class="n">VIDEO_EXTENSIONS</span>
+
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">path</span> <span class="k">for</span> <span class="n">ext</span> <span class="ow">in</span> <span class="n">VIDEO_EXTENSIONS</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">source_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;*</span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_plan_video_targets</span><span class="p">(</span><span class="n">videos</span><span class="p">,</span> <span class="n">bids_root</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">filename_parser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Map each source video to its BIDS entities and destination basename.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    videos : list of Path</span>
+<span class="sd">        Source video files.</span>
+<span class="sd">    bids_root : Path</span>
+<span class="sd">        Root directory of the output BIDS dataset.</span>
+<span class="sd">    session : str or None</span>
+<span class="sd">        Session label, or None to omit the session level.</span>
+<span class="sd">    filename_parser : callable</span>
+<span class="sd">        Function mapping a filename to a dict of BIDS entities that</span>
+<span class="sd">        includes ``&#39;subject&#39;``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of tuple</span>
+<span class="sd">        ``(video, entities, beh_dir, basename)`` per video, where the</span>
+<span class="sd">        destination video is ``beh_dir / (basename + video.suffix)``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If two videos map to the same BIDS name, naming both.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">planned</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">video</span> <span class="ow">in</span> <span class="n">videos</span><span class="p">:</span>
+        <span class="n">entities</span> <span class="o">=</span> <span class="n">filename_parser</span><span class="p">(</span><span class="n">video</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">session</span><span class="p">:</span>
+            <span class="n">entities</span><span class="p">[</span><span class="s2">&quot;session&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">session</span>
+        <span class="n">beh_dir</span> <span class="o">=</span> <span class="n">bids_root</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;sub-</span><span class="si">{</span><span class="n">entities</span><span class="p">[</span><span class="s1">&#39;subject&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">beh_dir</span> <span class="o">=</span> <span class="p">(</span><span class="n">beh_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;ses-</span><span class="si">{</span><span class="n">session</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">session</span> <span class="k">else</span> <span class="n">beh_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;beh&quot;</span>
+        <span class="n">basename</span> <span class="o">=</span> <span class="n">create_bids_filename</span><span class="p">(</span><span class="n">entities</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;beh&quot;</span><span class="p">,</span> <span class="n">extension</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">beh_dir</span> <span class="o">/</span> <span class="n">basename</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">targets</span><span class="p">[</span><span class="n">target</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">video</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> both map to the BIDS name </span><span class="si">{</span><span class="n">basename</span><span class="si">}</span><span class="s2">, so one &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;would overwrite the other. Rename one of them, or pass a filename_parser that tells them apart.&quot;</span>
+            <span class="p">)</span>
+        <span class="n">targets</span><span class="p">[</span><span class="n">target</span><span class="p">]</span> <span class="o">=</span> <span class="n">video</span>
+        <span class="n">planned</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">video</span><span class="p">,</span> <span class="n">entities</span><span class="p">,</span> <span class="n">beh_dir</span><span class="p">,</span> <span class="n">basename</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">planned</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_video_files</span><span class="p">(</span><span class="n">source_dir</span><span class="p">,</span> <span class="n">bids_root</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">filename_parser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Copy video files into BIDS structure and create sidecar JSONs.</span>
+
+<span class="sd">    Every source video is mapped to its BIDS name before any file is</span>
+<span class="sd">    written.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    source_dir : Path</span>
+<span class="sd">        Directory containing the original video files.</span>
+<span class="sd">    bids_root : Path</span>
+<span class="sd">        Root directory of the output BIDS dataset.</span>
+<span class="sd">    session : str or None</span>
+<span class="sd">        Session label (e.g. ``&#39;01&#39;``). If ``None``, the session level</span>
+<span class="sd">        is omitted from the BIDS hierarchy.</span>
+<span class="sd">    filename_parser : callable</span>
+<span class="sd">        Function mapping a filename to a dict of BIDS entities that</span>
+<span class="sd">        includes ``&#39;subject&#39;``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of (set of str, list of Path)</span>
+<span class="sd">        The subject labels found and the BIDS video files written.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If two videos map to the same BIDS name, naming both; nothing is</span>
+<span class="sd">        written then.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">planned</span> <span class="o">=</span> <span class="n">_plan_video_targets</span><span class="p">(</span><span class="n">_source_videos</span><span class="p">(</span><span class="n">source_dir</span><span class="p">),</span> <span class="n">bids_root</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">filename_parser</span><span class="p">)</span>
+    <span class="n">subjects</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">converted_files</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">video_file</span><span class="p">,</span> <span class="n">entities</span><span class="p">,</span> <span class="n">beh_dir</span><span class="p">,</span> <span class="n">bids_basename</span> <span class="ow">in</span> <span class="n">planned</span><span class="p">:</span>
+        <span class="n">subjects</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">entities</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">])</span>
+        <span class="n">beh_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="n">video_output</span> <span class="o">=</span> <span class="n">beh_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">bids_basename</span><span class="si">}{</span><span class="n">video_file</span><span class="o">.</span><span class="n">suffix</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">video_file</span><span class="p">,</span> <span class="n">video_output</span><span class="p">)</span>
+        <span class="n">converted_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">video_output</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Converted: </span><span class="si">{</span><span class="n">video_file</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;       -&gt; </span><span class="si">{</span><span class="n">video_output</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">bids_root</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="n">json_output</span> <span class="o">=</span> <span class="n">beh_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">bids_basename</span><span class="si">}</span><span class="s2">.json&quot;</span>
+        <span class="n">create_sidecar_json</span><span class="p">(</span><span class="n">json_output</span><span class="p">,</span> <span class="n">entities</span><span class="p">,</span> <span class="n">video_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">video_frame_rate</span><span class="p">(</span><span class="n">video_file</span><span class="p">))</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;       -&gt; </span><span class="si">{</span><span class="n">json_output</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">bids_root</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">subjects</span><span class="p">,</span> <span class="n">converted_files</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_finalize_bids_metadata</span><span class="p">(</span><span class="n">bids_root</span><span class="p">,</span> <span class="n">subjects</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">,</span> <span class="n">existing_bids</span><span class="p">,</span> <span class="n">bids_version</span><span class="o">=</span><span class="s2">&quot;1.8.0&quot;</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create or update BIDS metadata files (description, participants, README).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    bids_root : Path</span>
+<span class="sd">        Root directory of the BIDS dataset.</span>
+<span class="sd">    subjects : set of str</span>
+<span class="sd">        Subject labels to list in ``participants.tsv``.</span>
+<span class="sd">    dataset_name : str</span>
+<span class="sd">        Name written to ``dataset_description.json`` when ``existing_bids``</span>
+<span class="sd">        is False.</span>
+<span class="sd">    existing_bids : bool</span>
+<span class="sd">        If ``True``, only the participants file is extended; if</span>
+<span class="sd">        ``False``, ``dataset_description.json``, ``participants.tsv``</span>
+<span class="sd">        and a ``README`` are created.</span>
+<span class="sd">    bids_version : str, optional</span>
+<span class="sd">        BIDSVersion written when ``existing_bids`` is False (default</span>
+<span class="sd">        ``&quot;1.8.0&quot;``).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    None</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">existing_bids</span><span class="p">:</span>
+        <span class="n">create_participants_file</span><span class="p">(</span><span class="n">bids_root</span><span class="p">,</span> <span class="n">subjects</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Updated participants metadata&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">create_dataset_description</span><span class="p">(</span><span class="n">bids_root</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">,</span> <span class="n">bids_version</span><span class="p">)</span>
+        <span class="n">create_participants_file</span><span class="p">(</span><span class="n">bids_root</span><span class="p">,</span> <span class="n">subjects</span><span class="p">)</span>
+
+        <span class="n">readme</span> <span class="o">=</span> <span class="n">bids_root</span> <span class="o">/</span> <span class="s2">&quot;README&quot;</span>
+        <span class="n">readme</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dataset_name</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;This dataset contains facial expression videos organized in BIDS format.</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;Each video shows a specific Action Unit (AU) expression.</span><span class="se">\n\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;For more information, see:</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;- https://doi.org/10.31234/osf.io/jpa6v_v2</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;- https://doi.org/10.5281/zenodo.23536556</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;- https://github.com/VCCN-lab/facet</span><span class="se">\n</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Created: </span><span class="si">{</span><span class="n">readme</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="convert_to_bids">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.convert_to_bids.html#facet.data.bids_converter.convert_to_bids">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_to_bids</span><span class="p">(</span>
+    <span class="n">source_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">bids_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">session</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;AU Dataset&quot;</span><span class="p">,</span>
+    <span class="n">filename_parser</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Callable</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bids_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;1.8.0&quot;</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a directory of videos to BIDS, or add them to an existing BIDS dataset.</span>
+
+<span class="sd">    The videos are the files in ``source_dir`` with an extension in</span>
+<span class="sd">    :data:`~facet.au_detection.bids_processing.VIDEO_EXTENSIONS`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    source_dir : Path</span>
+<span class="sd">        Directory holding the source videos.</span>
+<span class="sd">    bids_root : Path</span>
+<span class="sd">        Output BIDS dataset directory.</span>
+<span class="sd">    session : str or None</span>
+<span class="sd">        Session label; None omits the session level.</span>
+<span class="sd">    dataset_name : str</span>
+<span class="sd">        Name written to ``dataset_description.json``; ignored for an</span>
+<span class="sd">        existing dataset.</span>
+<span class="sd">    filename_parser : callable or None</span>
+<span class="sd">        Function mapping a filename to its BIDS entities; None uses</span>
+<span class="sd">        :func:`parse_filename`.</span>
+<span class="sd">    bids_version : str, optional</span>
+<span class="sd">        BIDSVersion written to ``dataset_description.json`` when</span>
+<span class="sd">        ``bids_root`` holds no dataset (default ``&quot;1.8.0&quot;``).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Path</span>
+<span class="sd">        Root of the BIDS dataset.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``source_dir`` holds no video file, if ``filename_parser`` cannot</span>
+<span class="sd">        parse a video&#39;s name, or if two videos map to the same BIDS name,</span>
+<span class="sd">        naming both. In the last case no video is written.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">source_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">source_dir</span><span class="p">)</span>
+    <span class="n">bids_root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">bids_root</span><span class="p">)</span>
+    <span class="n">existing_bids</span> <span class="o">=</span> <span class="n">is_bids_directory</span><span class="p">(</span><span class="n">bids_root</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">filename_parser</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">filename_parser</span> <span class="o">=</span> <span class="n">parse_filename</span>
+
+    <span class="k">if</span> <span class="n">existing_bids</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Adding data to existing BIDS directory&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Converting to BIDS format&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Source: </span><span class="si">{</span><span class="n">source_dir</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;BIDS root: </span><span class="si">{</span><span class="n">bids_root</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Session: </span><span class="si">{</span><span class="n">session</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;None (no session level)&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">bids_root</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">subjects</span><span class="p">,</span> <span class="n">converted_files</span> <span class="o">=</span> <span class="n">_convert_video_files</span><span class="p">(</span>
+        <span class="n">source_dir</span><span class="p">,</span>
+        <span class="n">bids_root</span><span class="p">,</span>
+        <span class="n">session</span><span class="p">,</span>
+        <span class="n">filename_parser</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">converted_files</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No video files found in </span><span class="si">{</span><span class="n">source_dir</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+
+    <span class="n">_finalize_bids_metadata</span><span class="p">(</span><span class="n">bids_root</span><span class="p">,</span> <span class="n">subjects</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">,</span> <span class="n">existing_bids</span><span class="p">,</span> <span class="n">bids_version</span><span class="p">)</span>
+
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;BIDS conversion complete&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dataset: </span><span class="si">{</span><span class="n">bids_root</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Subjects: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">subjects</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Files: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">converted_files</span><span class="p">)</span><span class="si">}</span><span class="s2"> videos + metadata&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">bids_root</span></div>
+
+
+
+<div class="viewcode-block" id="create_bids_project">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.create_bids_project.html#facet.data.bids_converter.create_bids_project">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_bids_project</span><span class="p">(</span>
+    <span class="n">project_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="n">license</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;CC-BY-4.0&quot;</span><span class="p">,</span>
+    <span class="n">authors</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">funding</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">ethics_approvals</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">references</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">doi</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="n">bids_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;1.8.0&quot;</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Create a BIDS-like project directory with metadata files.</span>
+
+<span class="sd">    The directory holds::</span>
+
+<span class="sd">        project_root/</span>
+<span class="sd">            dataset_description.json</span>
+<span class="sd">            README</span>
+<span class="sd">            derivatives/</span>
+<span class="sd">            sourcedata/</span>
+<span class="sd">            stimuli/</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    project_root : Path</span>
+<span class="sd">        Project directory to create; it must not exist.</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Dataset name, written to ``dataset_description.json`` and the README.</span>
+<span class="sd">    description : str</span>
+<span class="sd">        Short description of the dataset.</span>
+<span class="sd">    license : str</span>
+<span class="sd">        License identifier, such as &#39;CC-BY-4.0&#39; or &#39;MIT&#39;.</span>
+<span class="sd">    authors : list of str or None</span>
+<span class="sd">        Author names.</span>
+<span class="sd">    funding : list of str or None</span>
+<span class="sd">        Funding sources.</span>
+<span class="sd">    ethics_approvals : list of str or None</span>
+<span class="sd">        Ethics approval identifiers.</span>
+<span class="sd">    references : list of str or None</span>
+<span class="sd">        Reference URLs or citations.</span>
+<span class="sd">    doi : str</span>
+<span class="sd">        DOI of the dataset.</span>
+<span class="sd">    bids_version : str</span>
+<span class="sd">        BIDS specification version.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Path</span>
+<span class="sd">        The project root.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``project_root`` exists.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">project_root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">project_root</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">project_root</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Project directory already exists: </span><span class="si">{</span><span class="n">project_root</span><span class="si">}</span><span class="s2">. &quot;</span>
+            <span class="s2">&quot;Choose a different path or remove the existing directory.&quot;</span>
+        <span class="p">)</span>
+
+    <span class="n">project_root</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">project_root</span> <span class="o">/</span> <span class="s2">&quot;derivatives&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+    <span class="p">(</span><span class="n">project_root</span> <span class="o">/</span> <span class="s2">&quot;sourcedata&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+    <span class="p">(</span><span class="n">project_root</span> <span class="o">/</span> <span class="s2">&quot;stimuli&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+
+    <span class="n">dataset_description</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;Name&quot;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+        <span class="s2">&quot;BIDSVersion&quot;</span><span class="p">:</span> <span class="n">bids_version</span><span class="p">,</span>
+        <span class="s2">&quot;DatasetType&quot;</span><span class="p">:</span> <span class="s2">&quot;raw&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;License&quot;</span><span class="p">:</span> <span class="n">license</span><span class="p">,</span>
+        <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="n">description</span><span class="p">,</span>
+        <span class="s2">&quot;Authors&quot;</span><span class="p">:</span> <span class="n">authors</span> <span class="k">if</span> <span class="n">authors</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[],</span>
+        <span class="s2">&quot;Funding&quot;</span><span class="p">:</span> <span class="n">funding</span> <span class="k">if</span> <span class="n">funding</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[],</span>
+        <span class="s2">&quot;EthicsApprovals&quot;</span><span class="p">:</span> <span class="n">ethics_approvals</span> <span class="k">if</span> <span class="n">ethics_approvals</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[],</span>
+        <span class="s2">&quot;ReferencesAndLinks&quot;</span><span class="p">:</span> <span class="n">references</span> <span class="k">if</span> <span class="n">references</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[],</span>
+        <span class="s2">&quot;DatasetDOI&quot;</span><span class="p">:</span> <span class="n">doi</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="n">desc_path</span> <span class="o">=</span> <span class="n">project_root</span> <span class="o">/</span> <span class="s2">&quot;dataset_description.json&quot;</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">desc_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">dataset_description</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">readme_path</span> <span class="o">=</span> <span class="n">project_root</span> <span class="o">/</span> <span class="s2">&quot;README&quot;</span>
+    <span class="n">readme_lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">description</span><span class="p">:</span>
+        <span class="n">readme_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="n">readme_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">description</span><span class="p">)</span>
+    <span class="n">readme_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">readme_lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">project_root</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_to_camel_case</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Join a delimited name into a single alphanumeric BIDS label.</span>
+
+<span class="sd">    Words are delimited by any run of non-alphanumeric characters, so</span>
+<span class="sd">    underscores, hyphens, whitespace and punctuation all separate words.</span>
+<span class="sd">    The first word keeps its case; each later word has its first character</span>
+<span class="sd">    upper-cased and the rest left alone, so acronyms survive.</span>
+
+<span class="sd">    Examples::</span>
+
+<span class="sd">        &#39;agree_pure&#39;               -&gt; &#39;agreePure&#39;</span>
+<span class="sd">        &#39;thinking_problem-solving&#39; -&gt; &#39;thinkingProblemSolving&#39;</span>
+<span class="sd">        &#39;brows all&#39;                -&gt; &#39;browsAll&#39;</span>
+<span class="sd">        &#39;AU01&#39;                     -&gt; &#39;AU01&#39;</span>
+<span class="sd">        &#39;brows_AU10&#39;               -&gt; &#39;browsAU10&#39;</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Directory name to convert.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        Alphanumeric label suitable for a BIDS ``sub`` or ``task`` entity.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``name`` holds no alphanumeric characters, since no valid BIDS</span>
+<span class="sd">        label can be formed from it.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;[^A-Za-z0-9]+&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Cannot build a BIDS label from </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: it contains no alphanumeric characters.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_place_video</span><span class="p">(</span><span class="n">video</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">dest</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">symlink</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Put one source video at its BIDS destination.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    video : Path</span>
+<span class="sd">        Source video file.</span>
+<span class="sd">    dest : Path</span>
+<span class="sd">        Destination path inside the BIDS dataset.</span>
+<span class="sd">    symlink : bool</span>
+<span class="sd">        If True create a symlink to the resolved source, otherwise copy.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">symlink</span><span class="p">:</span>
+        <span class="n">dest</span><span class="o">.</span><span class="n">symlink_to</span><span class="p">(</span><span class="n">video</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">video</span><span class="p">,</span> <span class="n">dest</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_expression_dir</span><span class="p">(</span><span class="n">expression_dir</span><span class="p">,</span> <span class="n">beh_dir</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="n">extensions</span><span class="p">,</span> <span class="n">symlink</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert one expression directory into a BIDS recording.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    expression_dir : Path</span>
+<span class="sd">        Directory holding the expression&#39;s video.</span>
+<span class="sd">    beh_dir : Path</span>
+<span class="sd">        Destination ``beh`` directory for the subject.</span>
+<span class="sd">    subject : str</span>
+<span class="sd">        Subject label, without the ``sub-`` prefix.</span>
+<span class="sd">    extensions : tuple of str</span>
+<span class="sd">        Recognized video file extensions.</span>
+<span class="sd">    symlink : bool</span>
+<span class="sd">        If True link to the source video, otherwise copy it.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        True if a video was placed; False if the directory held no video or</span>
+<span class="sd">        the destination already existed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">video</span> <span class="o">=</span> <span class="n">_find_video</span><span class="p">(</span><span class="n">expression_dir</span><span class="p">,</span> <span class="n">extensions</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">video</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No video found in </span><span class="si">{</span><span class="n">expression_dir</span><span class="si">}</span><span class="s2">; skipping it.&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="n">entities</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;subject&quot;</span><span class="p">:</span> <span class="n">subject</span><span class="p">,</span>
+        <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">_to_camel_case</span><span class="p">(</span><span class="n">expression_dir</span><span class="o">.</span><span class="n">name</span><span class="p">),</span>
+        <span class="s2">&quot;recording&quot;</span><span class="p">:</span> <span class="s2">&quot;video&quot;</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">bids_basename</span> <span class="o">=</span> <span class="n">create_bids_filename</span><span class="p">(</span><span class="n">entities</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;beh&quot;</span><span class="p">,</span> <span class="n">extension</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+    <span class="n">dest</span> <span class="o">=</span> <span class="n">beh_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">bids_basename</span><span class="si">}{</span><span class="n">video</span><span class="o">.</span><span class="n">suffix</span><span class="si">}</span><span class="s2">&quot;</span>
+
+    <span class="k">if</span> <span class="n">dest</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">or</span> <span class="n">dest</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">():</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="n">_place_video</span><span class="p">(</span><span class="n">video</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">symlink</span><span class="p">)</span>
+    <span class="n">create_sidecar_json</span><span class="p">(</span><span class="n">beh_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">bids_basename</span><span class="si">}</span><span class="s2">.json&quot;</span><span class="p">,</span> <span class="n">entities</span><span class="p">,</span> <span class="n">video</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">video_frame_rate</span><span class="p">(</span><span class="n">video</span><span class="p">))</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_subject_tree</span><span class="p">(</span><span class="n">subject_dir</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="n">bids_root</span><span class="p">,</span> <span class="n">extensions</span><span class="p">,</span> <span class="n">symlink</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert every expression directory of one subject.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    subject_dir : Path</span>
+<span class="sd">        Directory holding the subject&#39;s expression subdirectories.</span>
+<span class="sd">    subject : str</span>
+<span class="sd">        The subject&#39;s BIDS label, without the ``sub-`` prefix.</span>
+<span class="sd">    bids_root : Path</span>
+<span class="sd">        Root of the output BIDS dataset.</span>
+<span class="sd">    extensions : tuple of str</span>
+<span class="sd">        Recognized video file extensions.</span>
+<span class="sd">    symlink : bool</span>
+<span class="sd">        If True link to the source videos, otherwise copy them.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of int</span>
+<span class="sd">        ``(placed, passed_over)`` counts for this subject.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">beh_dir</span> <span class="o">=</span> <span class="n">bids_root</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;sub-</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">&quot;</span> <span class="o">/</span> <span class="s2">&quot;beh&quot;</span>
+    <span class="n">beh_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">placed</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">passed_over</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">expression_dir</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">subject_dir</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">expression_dir</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">_convert_expression_dir</span><span class="p">(</span><span class="n">expression_dir</span><span class="p">,</span> <span class="n">beh_dir</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="n">extensions</span><span class="p">,</span> <span class="n">symlink</span><span class="p">):</span>
+            <span class="n">placed</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">passed_over</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="k">return</span> <span class="n">placed</span><span class="p">,</span> <span class="n">passed_over</span>
+
+
+<div class="viewcode-block" id="convert_directory_to_bids">
+<a class="viewcode-back" href="../../../generated/facet.data.bids_converter.convert_directory_to_bids.html#facet.data.bids_converter.convert_directory_to_bids">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_directory_to_bids</span><span class="p">(</span>
+    <span class="n">source_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">bids_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;AU Dataset&quot;</span><span class="p">,</span>
+    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="n">symlink</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a subject/expression/video directory tree to BIDS.</span>
+
+<span class="sd">    Expects the following layout::</span>
+
+<span class="sd">        source_dir/</span>
+<span class="sd">        ├── subject_a/</span>
+<span class="sd">        │   ├── expression_one/</span>
+<span class="sd">        │   │   └── video_file.avi   (or .mp4, .mov, .mkv, .webm)</span>
+<span class="sd">        │   ├── expression_two/</span>
+<span class="sd">        │   │   └── video_file.mp4</span>
+
+<span class="sd">    Each first-level subdirectory is a **subject** and each second-level</span>
+<span class="sd">    subdirectory an **expression**. The subject directory&#39;s name in</span>
+<span class="sd">    camelCase becomes the BIDS subject label, so ``subject_a`` becomes</span>
+<span class="sd">    ``subjectA``, and the expression directory&#39;s name in camelCase the BIDS</span>
+<span class="sd">    task label. The first video in each expression directory is used; files</span>
+<span class="sd">    with ``_30fps`` in their name are skipped. Subject and task labels are</span>
+<span class="sd">    checked for every directory before anything is written.</span>
+
+<span class="sd">    When ``bids_root`` holds a ``dataset_description.json``, the videos are</span>
+<span class="sd">    added to that dataset; otherwise :func:`create_bids_project` creates it.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    source_dir : Path</span>
+<span class="sd">        Root of the subject/expression/video tree.</span>
+<span class="sd">    bids_root : Path</span>
+<span class="sd">        Output BIDS dataset directory.</span>
+<span class="sd">    dataset_name : str</span>
+<span class="sd">        Name written to ``dataset_description.json``.</span>
+<span class="sd">    description : str</span>
+<span class="sd">        Short dataset description.</span>
+<span class="sd">    symlink : bool</span>
+<span class="sd">        If True create symlinks to source videos, otherwise copy.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Path</span>
+<span class="sd">        Path to the BIDS dataset root.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``source_dir`` does not exist, holds no subject directories,</span>
+<span class="sd">        holds no recognized video in any expression directory, holds two</span>
+<span class="sd">        subject directories whose names give the same subject label, or a</span>
+<span class="sd">        subject holds two expression directories with a video whose names</span>
+<span class="sd">        give the same task label, naming both directories. Nothing is</span>
+<span class="sd">        written in these cases.</span>
+
+<span class="sd">    Warns</span>
+<span class="sd">    -----</span>
+<span class="sd">    UserWarning</span>
+<span class="sd">        For each expression directory that holds no video; it is skipped.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">facet.au_detection.bids_processing</span><span class="w"> </span><span class="kn">import</span> <span class="n">VIDEO_EXTENSIONS</span>
+
+    <span class="n">source_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">source_dir</span><span class="p">)</span>
+    <span class="n">bids_root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">bids_root</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">source_dir</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Source directory does not exist: </span><span class="si">{</span><span class="n">source_dir</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">subject_dirs</span> <span class="o">=</span> <span class="n">_subject_dirs_with_videos</span><span class="p">(</span><span class="n">source_dir</span><span class="p">,</span> <span class="n">VIDEO_EXTENSIONS</span><span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">_subject_labels</span><span class="p">(</span><span class="n">subject_dirs</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">subject_dir</span> <span class="ow">in</span> <span class="n">subject_dirs</span><span class="p">:</span>
+        <span class="n">_task_labels</span><span class="p">(</span><span class="n">subject_dir</span><span class="p">,</span> <span class="n">VIDEO_EXTENSIONS</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_bids_directory</span><span class="p">(</span><span class="n">bids_root</span><span class="p">):</span>
+        <span class="n">create_bids_project</span><span class="p">(</span><span class="n">project_root</span><span class="o">=</span><span class="n">bids_root</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">dataset_name</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="n">description</span><span class="p">)</span>
+
+    <span class="n">subjects</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">labels</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">linked</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">skipped</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">for</span> <span class="n">subject_dir</span><span class="p">,</span> <span class="n">subject</span> <span class="ow">in</span> <span class="n">labels</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">placed</span><span class="p">,</span> <span class="n">passed_over</span> <span class="o">=</span> <span class="n">_convert_subject_tree</span><span class="p">(</span><span class="n">subject_dir</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="n">bids_root</span><span class="p">,</span> <span class="n">VIDEO_EXTENSIONS</span><span class="p">,</span> <span class="n">symlink</span><span class="p">)</span>
+        <span class="n">linked</span> <span class="o">+=</span> <span class="n">placed</span>
+        <span class="n">skipped</span> <span class="o">+=</span> <span class="n">passed_over</span>
+
+    <span class="n">create_participants_file</span><span class="p">(</span><span class="n">bids_root</span><span class="p">,</span> <span class="n">subjects</span><span class="p">)</span>
+
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Converted </span><span class="si">{</span><span class="n">linked</span><span class="si">}</span><span class="s2"> videos into the BIDS dataset at </span><span class="si">{</span><span class="n">bids_root</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">skipped</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Skipped </span><span class="si">{</span><span class="n">skipped</span><span class="si">}</span><span class="s2"> expression directories: destination exists or no video found&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Subjects: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">subjects</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">bids_root</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_subject_labels</span><span class="p">(</span><span class="n">subject_dirs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Path</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the BIDS subject label of each subject directory.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    subject_dirs : list of Path</span>
+<span class="sd">        Subject directories of a source tree.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Each directory mapped to its name in camelCase, as</span>
+<span class="sd">        :func:`_to_camel_case` forms it.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If two directories give the same label, naming both, or a name holds</span>
+<span class="sd">        no alphanumeric character.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">_unique_labels</span><span class="p">(</span><span class="n">subject_dirs</span><span class="p">,</span> <span class="s2">&quot;Subject&quot;</span><span class="p">,</span> <span class="s2">&quot;subject&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_task_labels</span><span class="p">(</span><span class="n">subject_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">extensions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the BIDS task label of each expression directory of a subject that holds a video.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    subject_dir : Path</span>
+<span class="sd">        Subject directory of a source tree.</span>
+<span class="sd">    extensions : tuple of str</span>
+<span class="sd">        Recognized video file extensions.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Each expression directory that holds a recognized video mapped to</span>
+<span class="sd">        its name in camelCase, as :func:`_to_camel_case` forms it.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If two of these directories give the same label, naming both and</span>
+<span class="sd">        the subject directory, or a name holds no alphanumeric character.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">expression_dirs</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">path</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">subject_dir</span><span class="o">.</span><span class="n">iterdir</span><span class="p">())</span> <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="n">_find_video</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">extensions</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="n">_unique_labels</span><span class="p">(</span><span class="n">expression_dirs</span><span class="p">,</span> <span class="s2">&quot;Expression&quot;</span><span class="p">,</span> <span class="s2">&quot;task&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot; in </span><span class="si">{</span><span class="n">subject_dir</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unique_labels</span><span class="p">(</span><span class="n">directories</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">entity</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">where</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Map each directory to its camelCase name, refusing two directories with one label.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    directories : list of Path</span>
+<span class="sd">        Directories whose names give the labels.</span>
+<span class="sd">    kind : str</span>
+<span class="sd">        Kind of the directories in an error message, such as ``&quot;Subject&quot;``.</span>
+<span class="sd">    entity : str</span>
+<span class="sd">        BIDS entity the labels are for, such as ``&quot;subject&quot;`` or ``&quot;task&quot;``.</span>
+<span class="sd">    where : str, optional</span>
+<span class="sd">        Text placed after the two directory names in an error message, such</span>
+<span class="sd">        as ``&quot; in &#39;Cooper&#39;&quot;``. Default is no text.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Each directory mapped to its name in camelCase.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If two directories give the same label, naming both, or a name holds</span>
+<span class="sd">        no alphanumeric character.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">labels</span><span class="p">,</span> <span class="n">owners</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">directory</span> <span class="ow">in</span> <span class="n">directories</span><span class="p">:</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">_to_camel_case</span><span class="p">(</span><span class="n">directory</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">owners</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> directories </span><span class="si">{</span><span class="n">owners</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> and </span><span class="si">{</span><span class="n">directory</span><span class="o">.</span><span class="n">name</span><span class="si">!r}{</span><span class="n">where</span><span class="si">}</span><span class="s2"> both give the &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">entity</span><span class="si">}</span><span class="s2"> label </span><span class="si">{</span><span class="n">label</span><span class="si">!r}</span><span class="s2">. Rename one of them.&quot;</span>
+            <span class="p">)</span>
+        <span class="n">owners</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">directory</span>
+        <span class="n">labels</span><span class="p">[</span><span class="n">directory</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span>
+    <span class="k">return</span> <span class="n">labels</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_subject_dirs_with_videos</span><span class="p">(</span><span class="n">source_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">extensions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the subject directories of a source tree, checking that the tree holds a video.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    source_dir : Path</span>
+<span class="sd">        Root of the subject/expression/video tree.</span>
+<span class="sd">    extensions : tuple of str</span>
+<span class="sd">        Recognized video file extensions.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of Path</span>
+<span class="sd">        The first-level subdirectories of ``source_dir``, sorted.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``source_dir`` holds no subject directory, or none of their</span>
+<span class="sd">        expression directories holds a recognized video.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">subject_dirs</span> <span class="o">=</span> <span class="p">[</span><span class="n">path</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">source_dir</span><span class="o">.</span><span class="n">iterdir</span><span class="p">())</span> <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">subject_dirs</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">source_dir</span><span class="si">}</span><span class="s2"> holds no subject directories. The expected layout is &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;subject/expression/video; a flat directory of videos has no subject level.&quot;</span>
+        <span class="p">)</span>
+    <span class="n">expression_dirs</span> <span class="o">=</span> <span class="p">[</span><span class="n">path</span> <span class="k">for</span> <span class="n">subject</span> <span class="ow">in</span> <span class="n">subject_dirs</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">subject</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span> <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">_find_video</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">extensions</span><span class="p">)</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">expression_dirs</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">subject_dirs</span><span class="p">)</span><span class="si">}</span><span class="s2"> subject directories under </span><span class="si">{</span><span class="n">source_dir</span><span class="si">}</span><span class="s2"> &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;but no video in any of their expression directories. &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;Recognized extensions are </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">extensions</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">subject_dirs</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_find_video</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">extensions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Find the first video file in *directory*, skipping known variants.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    directory : Path</span>
+<span class="sd">        Directory to search (non-recursive).</span>
+<span class="sd">    extensions : tuple</span>
+<span class="sd">        Allowed video extensions, such as ``(&#39;.avi&#39;, &#39;.mp4&#39;)``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Path or None</span>
+<span class="sd">        Path to the video file, or None if none found.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">ext</span> <span class="ow">in</span> <span class="n">extensions</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">directory</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;*</span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="s2">&quot;_30fps&quot;</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">stem</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">return</span> <span class="n">path</span>
+    <span class="k">return</span> <span class="kc">None</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, VCCN Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

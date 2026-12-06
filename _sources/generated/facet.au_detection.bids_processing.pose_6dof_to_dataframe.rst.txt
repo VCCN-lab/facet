@@ -1,0 +1,6 @@
+﻿facet.au\_detection.bids\_processing.pose\_6dof\_to\_dataframe
+==============================================================
+
+.. currentmodule:: facet.au_detection.bids_processing
+
+.. autofunction:: pose_6dof_to_dataframe

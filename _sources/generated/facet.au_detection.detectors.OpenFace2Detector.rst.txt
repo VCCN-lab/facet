@@ -1,0 +1,33 @@
+﻿facet.au\_detection.detectors.OpenFace2Detector
+===============================================
+
+.. currentmodule:: facet.au_detection.detectors
+
+.. autoclass:: OpenFace2Detector
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~OpenFace2Detector.__init__
+      ~OpenFace2Detector.detect
+      ~OpenFace2Detector.detect_batch
+      ~OpenFace2Detector.detect_video
+      ~OpenFace2Detector.get_available_aus
+      ~OpenFace2Detector.initialize
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~OpenFace2Detector.config
+   
+   

@@ -1,0 +1,6 @@
+﻿facet.au\_detection.config.PYAFAR\_INTENSITY\_AUS
+=================================================
+
+.. currentmodule:: facet.au_detection.config
+
+.. autodata:: PYAFAR_INTENSITY_AUS

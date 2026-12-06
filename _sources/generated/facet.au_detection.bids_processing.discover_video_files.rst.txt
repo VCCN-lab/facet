@@ -1,0 +1,6 @@
+﻿facet.au\_detection.bids\_processing.discover\_video\_files
+===========================================================
+
+.. currentmodule:: facet.au_detection.bids_processing
+
+.. autofunction:: discover_video_files

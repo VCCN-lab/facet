@@ -1,0 +1,33 @@
+﻿facet.au\_detection.landmarks.DisplacementResult
+================================================
+
+.. currentmodule:: facet.au_detection.landmarks
+
+.. autoclass:: DisplacementResult
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~DisplacementResult.__init__
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~DisplacementResult.displacement_vectors
+      ~DisplacementResult.magnitude
+      ~DisplacementResult.direction
+      ~DisplacementResult.velocity
+      ~DisplacementResult.acceleration
+      ~DisplacementResult.au_region_summary
+   
+   

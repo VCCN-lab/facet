@@ -1,0 +1,24 @@
+﻿facet.utils.video\_utils.VideoWriter
+====================================
+
+.. currentmodule:: facet.utils.video_utils
+
+.. autoclass:: VideoWriter
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~VideoWriter.__init__
+      ~VideoWriter.close
+      ~VideoWriter.write_frame
+   
+   
+
+   
+   
+   

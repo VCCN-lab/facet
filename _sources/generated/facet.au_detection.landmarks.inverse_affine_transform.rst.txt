@@ -1,0 +1,6 @@
+﻿facet.au\_detection.landmarks.inverse\_affine\_transform
+========================================================
+
+.. currentmodule:: facet.au_detection.landmarks
+
+.. autofunction:: inverse_affine_transform

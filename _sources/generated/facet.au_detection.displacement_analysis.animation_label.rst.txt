@@ -1,0 +1,6 @@
+﻿facet.au\_detection.displacement\_analysis.animation\_label
+===========================================================
+
+.. currentmodule:: facet.au_detection.displacement_analysis
+
+.. autofunction:: animation_label

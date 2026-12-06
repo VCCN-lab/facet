@@ -1,0 +1,6 @@
+﻿facet.data.stimuli.download\_publication\_stimuli
+=================================================
+
+.. currentmodule:: facet.data.stimuli
+
+.. autofunction:: download_publication_stimuli

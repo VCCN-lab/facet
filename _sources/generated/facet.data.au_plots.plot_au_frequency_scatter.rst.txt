@@ -1,0 +1,6 @@
+﻿facet.data.au\_plots.plot\_au\_frequency\_scatter
+=================================================
+
+.. currentmodule:: facet.data.au_plots
+
+.. autofunction:: plot_au_frequency_scatter

@@ -1,0 +1,33 @@
+﻿facet.au\_detection.metrics.AUMetrics
+=====================================
+
+.. currentmodule:: facet.au_detection.metrics
+
+.. autoclass:: AUMetrics
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~AUMetrics.__init__
+      ~AUMetrics.auc_roc_per_au
+      ~AUMetrics.compute_auc_roc
+      ~AUMetrics.compute_f1_score
+      ~AUMetrics.compute_hamming_loss
+      ~AUMetrics.compute_intensity_icc
+      ~AUMetrics.compute_intensity_mae
+      ~AUMetrics.compute_precision_recall
+      ~AUMetrics.compute_temporal_consistency
+      ~AUMetrics.confusion_matrix_per_au
+      ~AUMetrics.generate_classification_report
+      ~AUMetrics.subset_accuracy
+   
+   
+
+   
+   
+   

@@ -1,0 +1,6 @@
+﻿facet.au\_detection.landmarks.compute\_pose\_corrected\_displacement
+====================================================================
+
+.. currentmodule:: facet.au_detection.landmarks
+
+.. autofunction:: compute_pose_corrected_displacement

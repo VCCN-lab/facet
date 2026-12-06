@@ -1,0 +1,6 @@
+﻿facet.au\_detection.landmarks.FACIAL\_REGIONS
+=============================================
+
+.. currentmodule:: facet.au_detection.landmarks
+
+.. autodata:: FACIAL_REGIONS

@@ -1,0 +1,6 @@
+﻿facet.au\_detection.detectors.presence\_from\_intensity
+=======================================================
+
+.. currentmodule:: facet.au_detection.detectors
+
+.. autofunction:: presence_from_intensity

@@ -1,0 +1,6 @@
+﻿facet.au\_detection.bids\_processing.create\_output\_sidecar
+============================================================
+
+.. currentmodule:: facet.au_detection.bids_processing
+
+.. autofunction:: create_output_sidecar

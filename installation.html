@@ -1,0 +1,899 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; facet 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=d2d258e8" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom_rtd.css?v=7190ed69" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=d9985058"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Container images" href="containers.html" />
+    <link rel="prev" title="FACET: Facial Action Coding and Evaluation Toolbox" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            facet
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#requirements">Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pinned-dependencies">Pinned dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changing-the-pins">Changing the pins</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#source-installation">Source installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#optional-dependencies">Optional dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#installation-check">Installation check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#software-containers">Software containers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="containers.html">Container images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="containers.html#image-variants">Image variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="containers.html#image-builds">Image builds</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="containers.html#single-image-builds">Single-image builds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="containers.html#sif-image-builds">SIF image builds</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="containers.html#container-runs">Container runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="containers.html#detector-installation-in-a-container">Detector installation in a container</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="containers.html#installation-and-commit">Installation and commit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="containers.html#detectors-under-apptainer">Detectors under Apptainer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="containers.html#host-detector-installations">Host detector installations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="containers.html#openface-2-x">OpenFace 2.x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="containers.html#py-feat-weights">py-feat weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="containers.html#openface-3-0-and-pyafar">OpenFace 3.0 and PyAFAR</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="containers.html#container-environment">Container environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="containers.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#quick-start">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#core-concepts">Core concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#guide-pages">Guide pages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage/data.html">Stimuli and datasets</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/data.html#publication-stimuli">Publication stimuli</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/data.html#dataset-creation-and-conversion">Dataset creation and conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/detection.html">AU detection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/detection.html#first-detection">First detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/detection.html#detector-classes">Detector classes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/detection.html#bids-datasets">BIDS datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/detection.html#video-directories">Video directories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/detection.html#missing-values">Missing values</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/temporal.html">Temporal analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/temporal.html#analyzer">Analyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/temporal.html#activations">Activations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/temporal.html#gaps-and-truncated-activations">Gaps and truncated activations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/temporal.html#patterns">Patterns</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/temporal.html#command-line-output">Command-line output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/temporal.html#cross-correlation">Cross-correlation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/temporal.html#synchrony">Synchrony</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/landmarks.html">Landmark analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/landmarks.html#per-frame-landmarks">Per-frame landmarks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/landmarks.html#pose-correction">Pose correction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/landmarks.html#au-landmark-ratio">AU landmark ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/landmarks.html#regional-displacement">Regional displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/landmarks.html#dataset-displacement-analysis">Dataset displacement analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/landmarks.html#gpu-computation">GPU computation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/comparison.html">Cross-detector comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/comparison.html#detector-agreement">Detector agreement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/comparison.html#representational-dissimilarity-matrices">Representational dissimilarity matrices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/metrics.html">Detection metrics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/metrics.html#scores">Scores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/metrics.html#undefined-scores">Undefined scores</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/visualization.html">Visualization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/visualization.html#detector-output-figures">Detector output figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/visualization.html#dataset-au-figures">Dataset AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/visualization.html#saving-figures">Saving figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/visualization.html#annotated-frames-and-videos">Annotated frames and videos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/utilities.html">Utilities</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/utilities.html#openface-csv-output">OpenFace CSV output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/utilities.html#afar-mat-output">AFAR MAT output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/utilities.html#result-files">Result files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/utilities.html#frame-extraction">Frame extraction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/utilities.html#batch-video-processing">Batch video processing</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#examples-by-topic">Examples by topic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Detectors</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="detectors/overview.html">Detectors overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#detector-comparison">Detector comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#au-coverage">AU coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#id2">Detector selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#installation-per-detector">Installation per detector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#further-detector-classes">Further detector classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#detector-licenses">Detector licenses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="detectors/openface2.html">OpenFace 2.x</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface2.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface2.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface2.html#configuration">Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="detectors/openface2.html#output-switches">Output switches</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface2.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface2.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface2.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="detectors/openface3.html">OpenFace 3.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface3.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface3.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface3.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface3.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface3.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/openface3.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="detectors/pyfeat.html">py-feat</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyfeat.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyfeat.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyfeat.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyfeat.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyfeat.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyfeat.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="detectors/pyafar.html">PyAFAR</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyafar.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyafar.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyafar.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyafar.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyafar.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/pyafar.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="auto_examples/index.html">Examples gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#data">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#detector-images">Detector images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#python-examples">Python examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#command-line-examples">Command-line examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/python/index.html">Python examples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_download_and_convert.html">Data: publication stimuli and BIDS datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_basic_au_detection.html">Detection: single video and images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_batch_processing.html">Detection: batch processing and performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_openface2_au_extraction.html">OpenFace 2.x: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_openface3_au_extraction.html">OpenFace 3.0: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_pyfeat_au_extraction.html">py-feat: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_pyafar_au_extraction.html">PyAFAR: AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_temporal_dynamics.html">Analysis: temporal dynamics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_displacement_analysis.html">Analysis: landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_cross_detector_comparison.html">Analysis: cross-detector comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_au_metrics.html">Analysis: ground-truth scoring</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_visualization.html">Visualization: AU figures</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/cli/index.html">Command-line examples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_dataset.html">Command line: publication stimuli and BIDS datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_basic_detection.html">Command line: single video and images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_batch_processing.html">Command line: batch processing and performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_openface2_extraction.html">Command line: OpenFace 2.x AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_openface3_extraction.html">Command line: OpenFace 3.0 AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_pyfeat_extraction.html">Command line: py-feat AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_pyafar_extraction.html">Command line: PyAFAR AU detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_temporal.html">Command line: temporal dynamics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_displacement.html">Command line: landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_compare.html">Command line: cross-detector comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_metrics.html">Command line: ground-truth scoring</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_visualization.html">Command line: AU figures</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api_ref.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_ref.html#module-facet.au_detection"><code class="xref py py-mod docutils literal notranslate"><span class="pre">facet.au_detection</span></code>: AU detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#high-level-functions">High-level functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.api.detect_aus_from_video.html">facet.au_detection.api.detect_aus_from_video</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.api.detect_aus_from_images.html">facet.au_detection.api.detect_aus_from_images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.api.analyze_temporal_dynamics.html">facet.au_detection.api.analyze_temporal_dynamics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.api.reports_intensity.html">facet.au_detection.api.reports_intensity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.detectors">Detectors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.detectors.AUDetector.html">facet.au_detection.detectors.AUDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.detectors.OpenFace2Detector.html">facet.au_detection.detectors.OpenFace2Detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.detectors.OpenFace3Detector.html">facet.au_detection.detectors.OpenFace3Detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.detectors.PyAFARDetector.html">facet.au_detection.detectors.PyAFARDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.detectors.PyFeatDetector.html">facet.au_detection.detectors.PyFeatDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.detectors.AFARMatlabDetector.html">facet.au_detection.detectors.AFARMatlabDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.detectors.AUResult.html">facet.au_detection.detectors.AUResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.detectors.create_openface_detector.html">facet.au_detection.detectors.create_openface_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.detectors.EnsembleDetector.html">facet.au_detection.detectors.EnsembleDetector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.detectors.presence_from_intensity.html">facet.au_detection.detectors.presence_from_intensity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.config">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.STANDARD_AU_SETS.html">facet.au_detection.config.STANDARD_AU_SETS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.DetectorConfig.html">facet.au_detection.config.DetectorConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.PYAFAR_INTENSITY_AUS.html">facet.au_detection.config.PYAFAR_INTENSITY_AUS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.AU_NAMES.html">facet.au_detection.config.AU_NAMES</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.LANDMARK_REGIONS.html">facet.au_detection.config.LANDMARK_REGIONS</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.temporal">Temporal analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.TemporalAUAnalyzer.html">facet.au_detection.temporal.TemporalAUAnalyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.OnsetOffsetResult.html">facet.au_detection.temporal.OnsetOffsetResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.CorrelationResult.html">facet.au_detection.temporal.CorrelationResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.TemporalPattern.html">facet.au_detection.temporal.TemporalPattern</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.landmarks">Landmark analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.LandmarkAnalyzer.html">facet.au_detection.landmarks.LandmarkAnalyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.inverse_affine_transform.html">facet.au_detection.landmarks.inverse_affine_transform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.compute_pose_corrected_displacement.html">facet.au_detection.landmarks.compute_pose_corrected_displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.compute_active_inactive_ratio.html">facet.au_detection.landmarks.compute_active_inactive_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.LandmarkRegionAnalyzer.html">facet.au_detection.landmarks.LandmarkRegionAnalyzer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.compute_within_face_displacement.html">facet.au_detection.landmarks.compute_within_face_displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.compute_peak_frame_displacement.html">facet.au_detection.landmarks.compute_peak_frame_displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.DisplacementResult.html">facet.au_detection.landmarks.DisplacementResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.AsymmetryMetrics.html">facet.au_detection.landmarks.AsymmetryMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.AU_LANDMARK_MAPPING.html">facet.au_detection.landmarks.AU_LANDMARK_MAPPING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.FACIAL_REGIONS.html">facet.au_detection.landmarks.FACIAL_REGIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.landmarks.WITHIN_FACE_INDICES.html">facet.au_detection.landmarks.WITHIN_FACE_INDICES</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.metrics">Metrics and detector comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.DetectorComparison.html">facet.au_detection.metrics.DetectorComparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.AUMetrics.html">facet.au_detection.metrics.AUMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.normalize_au_name_for_comparison.html">facet.au_detection.metrics.normalize_au_name_for_comparison</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.bids_processing">BIDS and directory processing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.process_bids_openface.html">facet.au_detection.bids_processing.process_bids_openface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.process_video_directory.html">facet.au_detection.bids_processing.process_video_directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.discover_video_files.html">facet.au_detection.bids_processing.discover_video_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.generate_directory_output_filename.html">facet.au_detection.bids_processing.generate_directory_output_filename</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.create_output_sidecar.html">facet.au_detection.bids_processing.create_output_sidecar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.au_results_to_dataframe.html">facet.au_detection.bids_processing.au_results_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.write_au_tsv.html">facet.au_detection.bids_processing.write_au_tsv</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.discover_bids_videos.html">facet.au_detection.bids_processing.discover_bids_videos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.rescale_intensities.html">facet.au_detection.bids_processing.rescale_intensities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.landmarks_to_dataframe.html">facet.au_detection.bids_processing.landmarks_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.landmarks_3d_to_dataframe.html">facet.au_detection.bids_processing.landmarks_3d_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.head_pose_to_dataframe.html">facet.au_detection.bids_processing.head_pose_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.pose_6dof_to_dataframe.html">facet.au_detection.bids_processing.pose_6dof_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.emotions_to_dataframe.html">facet.au_detection.bids_processing.emotions_to_dataframe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.DETECTOR_VERSIONS.html">facet.au_detection.bids_processing.DETECTOR_VERSIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.bids_processing.DETECTOR_PIPELINES.html">facet.au_detection.bids_processing.DETECTOR_PIPELINES</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.displacement_analysis">Displacement analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.compute_displacement_matrices.html">facet.au_detection.displacement_analysis.compute_displacement_matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html">facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.animation_label.html">facet.au_detection.displacement_analysis.animation_label</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives.html">facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.visualization">Visualization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.visualization.AUVisualizer.html">facet.au_detection.visualization.AUVisualizer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_ref.html#module-facet.data"><code class="xref py py-mod docutils literal notranslate"><span class="pre">facet.data</span></code>: Data handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.data.bids_converter">BIDS integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.convert_to_bids.html">facet.data.bids_converter.convert_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.convert_directory_to_bids.html">facet.data.bids_converter.convert_directory_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.create_bids_project.html">facet.data.bids_converter.create_bids_project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.BIDSConverter.html">facet.data.bids_converter.BIDSConverter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.is_bids_directory.html">facet.data.bids_converter.is_bids_directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.parse_filename.html">facet.data.bids_converter.parse_filename</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.create_bids_filename.html">facet.data.bids_converter.create_bids_filename</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.create_dataset_description.html">facet.data.bids_converter.create_dataset_description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.create_participants_file.html">facet.data.bids_converter.create_participants_file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.create_sidecar_json.html">facet.data.bids_converter.create_sidecar_json</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.video_frame_rate.html">facet.data.bids_converter.video_frame_rate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.bids_converter.FILENAME_PARSERS.html">facet.data.bids_converter.FILENAME_PARSERS</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.data.stimuli">Stimuli downloads</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.stimuli.download_publication_stimuli.html">facet.data.stimuli.download_publication_stimuli</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.stimuli.download_record.html">facet.data.stimuli.download_record</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.stimuli.ZENODO_RECORD_ID.html">facet.data.stimuli.ZENODO_RECORD_ID</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.data.au_plots">AU coverage figures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.au_plots.plot_au_distribution.html">facet.data.au_plots.plot_au_distribution</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.au_plots.plot_au_frequency_scatter.html">facet.data.au_plots.plot_au_frequency_scatter</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_ref.html#module-facet.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">facet.utils</span></code>: Utility functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.utils.au_io">I/O utilities</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.OpenFaceCSVReader.html">facet.utils.au_io.OpenFaceCSVReader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.AFARMatReader.html">facet.utils.au_io.AFARMatReader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.AUResultWriter.html">facet.utils.au_io.AUResultWriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.format_for_path.html">facet.utils.au_io.format_for_path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.SUFFIX_FORMATS.html">facet.utils.au_io.SUFFIX_FORMATS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.nan_to_none.html">facet.utils.au_io.nan_to_none</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.normalize_au_name.html">facet.utils.au_io.normalize_au_name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.create_au_mat_files.html">facet.utils.au_io.create_au_mat_files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.utils.video_utils">Video processing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.video_utils.VideoFrameExtractor.html">facet.utils.video_utils.VideoFrameExtractor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.video_utils.VideoWriter.html">facet.utils.video_utils.VideoWriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.video_utils.BatchVideoProcessor.html">facet.utils.video_utils.BatchVideoProcessor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.video_utils.extract_frames_to_temp.html">facet.utils.video_utils.extract_frames_to_temp</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command line reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#global-options">Global options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#facet.cli-build_parser-commands">commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#detection">Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#single-video">Single video</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#images">Images</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#bids-dataset">BIDS dataset</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#video-directory">Video directory</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#datasets">Datasets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#publication-stimuli-download">Publication stimuli download</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#dataset-creation">Dataset creation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#dataset-conversion">Dataset conversion</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#analyses">Analyses</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#landmark-displacement">Landmark displacement</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#temporal-dynamics">Temporal dynamics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#detector-comparison">Detector comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#ground-truth-metrics">Ground-truth metrics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#setup">Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#development-workflow">Development workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#tests">Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#documentation">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#pull-requests">Pull requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#example-gallery">Example gallery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="release-history.html">Release history</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-history.html#version-0-1-0-unreleased">Version 0.1.0 (unreleased)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#detection">Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#missing-values">Missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#temporal-analysis">Temporal analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#metrics-and-comparison">Metrics and comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#pipeline-api-and-command-line">Pipeline, API and command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#analysis">Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#outputs">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#containers">Containers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">facet</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/VCCN-lab/facet/blob/main/docs/source/installation.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="index.html" class="btn btn-neutral float-left" title="FACET: Facial Action Coding and Evaluation Toolbox" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="containers.html" class="btn btn-neutral float-right" title="Container images" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation">
+<span id="id1"></span><h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>This page shows you how to install facet, a Python package, either from a
+checkout of its repository into a virtual environment or in a container image
+built from the recipes the repository ships. py-feat’s code installs with
+facet. The other three detectors come from their providers, and
+<a class="reference internal" href="detectors/overview.html#detector-setup"><span class="std std-ref">Installation per detector</span></a> describes how to set up each one. Once facet is
+installed, the <a class="reference internal" href="usage.html"><span class="doc">Usage guide</span></a> shows you how to run detection and analysis.</p>
+<section id="requirements">
+<span id="id2"></span><h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<p>facet needs Python 3.11 or 3.12. <code class="docutils literal notranslate"><span class="pre">requires-python</span></code> in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>
+is <code class="docutils literal notranslate"><span class="pre">&gt;=3.11,&lt;3.13</span></code>. On Python 3.13, the installation fails during resolution.
+<code class="docutils literal notranslate"><span class="pre">numpy==1.26.4</span></code>, one of the pinned dependencies, also publishes no Python
+3.13 wheels.</p>
+<p>facet runs on Linux, macOS and Windows.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you want the GPU builds of the detectors on Linux or Windows, you need
+an NVIDIA GPU with CUDA 12.1 or 12.4. On macOS, torch runs on the CPU, and
+on Apple silicon through MPS.</p>
+</div>
+<p>The commands on this page use <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>. If uv is
+missing on your machine, install it with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-LsSf<span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</pre></div>
+</div>
+<section id="pinned-dependencies">
+<h3>Pinned dependencies<a class="headerlink" href="#pinned-dependencies" title="Link to this heading"></a></h3>
+<p>facet pins each runtime dependency to a single version, <code class="docutils literal notranslate"><span class="pre">numpy==1.26.4</span></code>
+among them. <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> records the full resolved environment. The published
+results were produced with these pins.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Because of the pins, you cannot install facet into an environment that
+already contains a different <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code> or <code class="docutils literal notranslate"><span class="pre">pandas</span></code>. We
+recommend a virtual environment of its own for facet, or a container
+image, which comes with the environment <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> records.</p>
+</div>
+</section>
+<section id="changing-the-pins">
+<h3>Changing the pins<a class="headerlink" href="#changing-the-pins" title="Link to this heading"></a></h3>
+<p>Pins change only in minor and major releases. If you need another version of
+a dependency, edit its pin in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, then regenerate <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>
+and the container definitions, which install from the lock:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>lock
+./generate_images.sh<span class="w"> </span>both<span class="w"> </span>detector-images
+</pre></div>
+</div>
+</section>
+</section>
+<section id="source-installation">
+<span id="from-source"></span><span id="python-installation"></span><h2>Source installation<a class="headerlink" href="#source-installation" title="Link to this heading"></a></h2>
+<p>Clone the GitHub repository. If you want a release, check out its tag:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/VCCN-lab/facet.git
+<span class="nb">cd</span><span class="w"> </span>facet
+git<span class="w"> </span>checkout<span class="w"> </span>v0.1.0<span class="w">    </span><span class="c1"># optional: a tagged release</span>
+</pre></div>
+</div>
+<p>Create a virtual environment with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">venv</span></code> and activate it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.11<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">      </span><span class="c1"># Linux/macOS</span>
+.venv<span class="se">\S</span>cripts<span class="se">\a</span>ctivate<span class="w">         </span><span class="c1"># Windows</span>
+</pre></div>
+</div>
+<p>Pick one of the three variants below, depending on your hardware and on
+whether you plan to contribute. All three install the same package and differ
+in the extras they add.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+CPU</label><div class="sd-tab-content docutils">
+<p>To run the detectors on the CPU, install facet, py-feat and the torch and
+torchvision builds py-feat needs:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+<p>uv resolves their versions for your platform.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+GPU</label><div class="sd-tab-content docutils">
+<p>On Linux or Windows with an NVIDIA GPU, install the torch build for your
+CUDA version first, then facet with the <code class="docutils literal notranslate"><span class="pre">gpu</span></code> extra, which pins
+<code class="docutils literal notranslate"><span class="pre">torch==2.5.1</span></code> and <code class="docutils literal notranslate"><span class="pre">torchvision==0.20.1</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">torch</span><span class="o">==</span><span class="m">2</span>.5.1<span class="w"> </span><span class="nv">torchvision</span><span class="o">==</span><span class="m">0</span>.20.1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/cu121
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[gpu]&quot;</span>
+</pre></div>
+</div>
+<p>The index URL names the CUDA version. Pick the one your system has:
+<code class="docutils literal notranslate"><span class="pre">cu121</span></code> for CUDA 12.1 or <code class="docutils literal notranslate"><span class="pre">cu124</span></code> for CUDA 12.4. On macOS, the same
+extra installs torch’s CPU and MPS build:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[gpu]&quot;</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Development</label><div class="sd-tab-content docutils">
+<p>If you plan to contribute, add the test suite, the code-quality tools
+and the documentation toolchain with the <code class="docutils literal notranslate"><span class="pre">dev</span></code> and <code class="docutils literal notranslate"><span class="pre">docs</span></code> extras:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev,docs]&quot;</span><span class="w">        </span><span class="c1"># CPU</span>
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[gpu,dev,docs]&quot;</span><span class="w">    </span><span class="c1"># GPU</span>
+</pre></div>
+</div>
+<p>Before you open a pull request, run the checks CI runs:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>--active<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-q
+uv<span class="w"> </span>run<span class="w"> </span>--active<span class="w"> </span>black<span class="w"> </span>--check<span class="w"> </span>facet<span class="w"> </span>tests<span class="w"> </span>examples
+uv<span class="w"> </span>run<span class="w"> </span>--active<span class="w"> </span>flake8<span class="w"> </span>facet<span class="w"> </span>tests<span class="w"> </span>examples
+uv<span class="w"> </span>run<span class="w"> </span>--active<span class="w"> </span>codespell
+uv<span class="w"> </span>run<span class="w"> </span>--active<span class="w"> </span>make<span class="w"> </span>-C<span class="w"> </span>docs<span class="w"> </span>clean<span class="w"> </span>html
+</pre></div>
+</div>
+<p>The documentation build fails on any warning. <a class="reference internal" href="contributing.html"><span class="doc">Contributing</span></a>
+describes the checks and the example gallery.</p>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-e</span></code> installs the checkout in editable mode. A <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> or a local edit
+takes effect without reinstalling. You reinstall only after a change to the
+dependencies.</p>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span></code> resolves the dependencies facet leaves unpinned at the time
+you run it. If you need the exact environment <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> records, use
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code>. It installs into <code class="docutils literal notranslate"><span class="pre">.venv</span></code>, with the extras you name with
+<code class="docutils literal notranslate"><span class="pre">--extra</span></code>. The container images install the same way:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--extra<span class="w"> </span>gpu
+</pre></div>
+</div>
+</section>
+<section id="optional-dependencies">
+<span id="id3"></span><h2>Optional dependencies<a class="headerlink" href="#optional-dependencies" title="Link to this heading"></a></h2>
+<p>You need an extra only for the feature it adds. To add one, name it in
+brackets after the path, as in <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[gpu,hdf5]&quot;</span></code>, or pass
+<code class="docutils literal notranslate"><span class="pre">--extra</span> <span class="pre">&lt;name&gt;</span></code> to <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code>. The table lists the extras defined under
+<code class="docutils literal notranslate"><span class="pre">[project.optional-dependencies]</span></code> in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 32.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Extra</p></th>
+<th class="head"><p>Packages</p></th>
+<th class="head"><p>What it adds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gpu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">torch==2.5.1</span></code>, <code class="docutils literal notranslate"><span class="pre">torchvision==0.20.1</span></code></p></td>
+<td><p>The torch and torchvision versions for OpenFace 3.0 and PyAFAR, with
+the CUDA or the CPU build selected by the index you name at install
+time.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hdf5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">h5py==3.16.0</span></code></p></td>
+<td><p>HDF5 output from <code class="docutils literal notranslate"><span class="pre">AUResultWriter</span></code>, which you select with an <code class="docutils literal notranslate"><span class="pre">.h5</span></code>
+or <code class="docutils literal notranslate"><span class="pre">.hdf5</span></code> output path.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">containers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neurodocker==2.1.2</span></code></p></td>
+<td><p>Generating the container definitions with <code class="docutils literal notranslate"><span class="pre">generate_images.sh</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notebook</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ipykernel</span></code></p></td>
+<td><p>A Jupyter kernel for the environment, which the container images
+install.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dev</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pytest</span></code>, <code class="docutils literal notranslate"><span class="pre">pytest-cov</span></code>, <code class="docutils literal notranslate"><span class="pre">black</span></code>, <code class="docutils literal notranslate"><span class="pre">flake8</span></code>, <code class="docutils literal notranslate"><span class="pre">codespell</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ipython</span></code></p></td>
+<td><p>The test suite and the code-quality tools.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sphinx</span></code>, <code class="docutils literal notranslate"><span class="pre">sphinx-rtd-theme</span></code>, <code class="docutils literal notranslate"><span class="pre">numpydoc</span></code>, <code class="docutils literal notranslate"><span class="pre">ipython</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sphinx_copybutton</span></code>, <code class="docutils literal notranslate"><span class="pre">sphinx_gallery</span></code>, <code class="docutils literal notranslate"><span class="pre">sphinx-argparse</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sphinx_design</span></code>, <code class="docutils literal notranslate"><span class="pre">sphinx_tabs</span></code>, <code class="docutils literal notranslate"><span class="pre">sphinx-jsonschema</span></code></p></td>
+<td><p>Building this documentation.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="installation-check">
+<span id="verifying-installation"></span><h2>Installation check<a class="headerlink" href="#installation-check" title="Link to this heading"></a></h2>
+<p>To check the installation, print the installed version and the help of the
+command-line interface:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>facet<span class="w"> </span>--version
+facet<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>Then check the package, and whether torch sees a GPU:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">version</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;facet version: </span><span class="si">{</span><span class="n">version</span><span class="p">(</span><span class="s1">&#39;facet-au&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CUDA available: </span><span class="si">{</span><span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CUDA device: </span><span class="si">{</span><span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">get_device_name</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A working facet and a working detector are separate checks. Each detector
+page describes the detector’s installation and its check: <a class="reference internal" href="detectors/openface2.html#openface2"><span class="std std-ref">OpenFace 2.x</span></a>,
+<a class="reference internal" href="detectors/openface3.html#openface3"><span class="std std-ref">OpenFace 3.0</span></a>, <a class="reference internal" href="detectors/pyfeat.html#pyfeat"><span class="std std-ref">py-feat</span></a> and <a class="reference internal" href="detectors/pyafar.html#pyafar"><span class="std std-ref">PyAFAR</span></a>. You install OpenFace 2.x,
+OpenFace 3.0 and PyAFAR separately.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>py-feat installs with facet and downloads its model weights the first time
+you initialize a detector. Your first run needs network access.</p>
+</div>
+</section>
+<section id="software-containers">
+<span id="id4"></span><h2>Software containers<a class="headerlink" href="#software-containers" title="Link to this heading"></a></h2>
+<p>A container image comes with the environment <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> records. Use one on
+a cluster, or on any machine where you do not want to install facet yourself.
+The repository ships the container recipes in <code class="docutils literal notranslate"><span class="pre">containers/</span></code>: Dockerfiles for
+Podman and Docker, and definition files for Apptainer and Singularity. The
+base image contains facet and its dependencies, with no detectors and no model
+weights. <a class="reference internal" href="containers.html"><span class="doc">Container images</span></a> describes every image, the detector images among
+them, and shows you how to add a detector to the base image under each engine.</p>
+<p>Build the base image from a checkout:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-3">
+Podman</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/VCCN-lab/facet.git
+<span class="nb">cd</span><span class="w"> </span>facet
+podman<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>facet-base:local<span class="w"> </span>-f<span class="w"> </span>containers/Dockerfile.base<span class="w"> </span>.
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-4" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-4">
+Docker</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/VCCN-lab/facet.git
+<span class="nb">cd</span><span class="w"> </span>facet
+docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>facet-base:local<span class="w"> </span>-f<span class="w"> </span>containers/Dockerfile.base<span class="w"> </span>.
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-5">
+Apptainer</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/VCCN-lab/facet.git
+<span class="nb">cd</span><span class="w"> </span>facet
+apptainer<span class="w"> </span>build<span class="w"> </span>--fakeroot<span class="w"> </span>facet-base.sif<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>containers/Singularity.base.def
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--fakeroot</span></code> needs a subordinate uid range for your user. If you build on a
+shared machine, go through <a class="reference internal" href="containers.html#singularity"><span class="std std-ref">SIF image builds</span></a> first. It describes the
+Apptainer build and the settings it needs there.</p>
+<p>Every image starts <code class="docutils literal notranslate"><span class="pre">facet</span></code>, through its entrypoint or, in a SIF, its
+runscript. Everything after the image name goes to facet as a subcommand and
+its options:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-6">
+Podman</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>podman<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>facet-base:local<span class="w"> </span>--version
+podman<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>facet-base:local<span class="w"> </span>detect<span class="w"> </span>bids<span class="w"> </span>--help
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-7" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-7">
+Docker</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>facet-base:local<span class="w"> </span>--version
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>facet-base:local<span class="w"> </span>detect<span class="w"> </span>bids<span class="w"> </span>--help
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-8" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-8">
+Apptainer</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apptainer<span class="w"> </span>run<span class="w"> </span>--cleanenv<span class="w"> </span>facet-base.sif<span class="w"> </span>--version
+apptainer<span class="w"> </span>run<span class="w"> </span>--cleanenv<span class="w"> </span>facet-base.sif<span class="w"> </span>detect<span class="w"> </span>bids<span class="w"> </span>--help
+</pre></div>
+</div>
+</div>
+</div>
+<p>Do not repeat <code class="docutils literal notranslate"><span class="pre">facet</span></code> after the image name. In
+<code class="docutils literal notranslate"><span class="pre">facet-base:local</span> <span class="pre">facet</span> <span class="pre">detect</span> <span class="pre">bids</span></code>, the parser takes <code class="docutils literal notranslate"><span class="pre">facet</span></code> for a
+subcommand and rejects it. To run another program in the image, use
+<code class="docutils literal notranslate"><span class="pre">--entrypoint</span></code>, as in <code class="docutils literal notranslate"><span class="pre">--entrypoint</span> <span class="pre">/bin/bash</span></code>. Under Apptainer, use
+<code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">exec</span></code> or <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span></code>. For a detection run, you need an
+image that contains the detector. <a class="reference internal" href="containers.html#building-locally"><span class="std std-ref">Image builds</span></a> describes how the
+detector images are built, and <a class="reference internal" href="containers.html#detector-install-in-container"><span class="std std-ref">Detector installation in a container</span></a> shows you
+how to add a detector to the base image.</p>
+</section>
+<section id="troubleshooting">
+<span id="id5"></span><h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<p><strong>A package builds from source during installation</strong></p>
+<p>uv found no wheel for your platform, most often for <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">torch</span></code> or
+<code class="docutils literal notranslate"><span class="pre">torchvision</span></code>. Without a compiler toolchain, the source build fails. To
+avoid the build, install the wheels first and then facet:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;numpy==1.26.4&quot;</span><span class="w"> </span>--only-binary<span class="o">=</span>numpy
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> </span>torchvision<span class="w"> </span>--only-binary<span class="o">=</span>:all:
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;py-feat==0.6.0&quot;</span>
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+<p><strong>Import errors after installing</strong></p>
+<p>facet pins its dependencies exactly. An environment that already contains a
+different <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code> or <code class="docutils literal notranslate"><span class="pre">pandas</span></code> cannot satisfy them. To resolve
+the conflict, create a fresh environment for facet, as in
+<a class="reference internal" href="#python-installation"><span class="std std-ref">Source installation</span></a>.</p>
+<p><strong>CUDA version mismatch</strong></p>
+<p>The torch wheel does not match your CUDA version. Reinstall torch from the
+index for your version, then facet with the <code class="docutils literal notranslate"><span class="pre">gpu</span></code> extra:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># CUDA 12.1</span>
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">torch</span><span class="o">==</span><span class="m">2</span>.5.1<span class="w"> </span><span class="nv">torchvision</span><span class="o">==</span><span class="m">0</span>.20.1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/cu121
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[gpu]&quot;</span>
+</pre></div>
+</div>
+<p><strong>OpenFace 2.x binary not found</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">initialize()</span></code> raises <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> when it cannot find OpenFace’s
+<code class="docutils literal notranslate"><span class="pre">FeatureExtraction</span></code> binary. facet looks for the binary in this order:</p>
+<ol class="arabic simple">
+<li><p>the <code class="docutils literal notranslate"><span class="pre">binary_path</span></code> entry of <code class="docutils literal notranslate"><span class="pre">extra_params</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FeatureExtraction</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/usr/local/bin</span></code>, <code class="docutils literal notranslate"><span class="pre">/opt/OpenFace/build/bin</span></code> and <code class="docutils literal notranslate"><span class="pre">~/OpenFace/build/bin</span></code></p></li>
+</ol>
+<p>If your build sits elsewhere, name the binary in the detector’s
+configuration:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+
+<span class="n">detector</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+    <span class="n">detector</span><span class="o">.</span><span class="n">config</span><span class="p">,</span>
+    <span class="n">extra_params</span><span class="o">=</span><span class="p">{</span>
+        <span class="o">**</span><span class="n">detector</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">extra_params</span><span class="p">,</span>
+        <span class="s2">&quot;binary_path&quot;</span><span class="p">:</span> <span class="s2">&quot;/path/to/FeatureExtraction&quot;</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>You can also add its directory to <code class="docutils literal notranslate"><span class="pre">PATH</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PATH</span><span class="s2">:/path/to/OpenFace/build/bin&quot;</span><span class="w">      </span><span class="c1"># Linux/macOS</span>
+<span class="nb">set</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span>%PATH%<span class="p">;</span>C:<span class="se">\p</span>ath<span class="se">\t</span>o<span class="se">\O</span>penFace<span class="se">\b</span>uild<span class="se">\b</span>in<span class="w">        </span><span class="c1"># Windows</span>
+</pre></div>
+</div>
+<p>If you have no build of OpenFace 2.x, <a class="reference internal" href="detectors/openface2.html#openface2"><span class="std std-ref">OpenFace 2.x</span></a> describes the
+build.</p>
+<p><strong>A container run fails or writes no files</strong></p>
+<p><a class="reference internal" href="containers.html#container-troubleshooting"><span class="std std-ref">Troubleshooting</span></a> lists the container errors, among them
+permission errors on a mounted directory and a missing detector.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="FACET: Facial Action Coding and Evaluation Toolbox" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="containers.html" class="btn btn-neutral float-right" title="Container images" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, VCCN Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

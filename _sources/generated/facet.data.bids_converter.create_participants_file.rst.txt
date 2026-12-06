@@ -1,0 +1,6 @@
+﻿facet.data.bids\_converter.create\_participants\_file
+=====================================================
+
+.. currentmodule:: facet.data.bids_converter
+
+.. autofunction:: create_participants_file

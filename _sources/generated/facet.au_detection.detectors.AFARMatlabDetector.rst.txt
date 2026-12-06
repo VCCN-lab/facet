@@ -1,0 +1,33 @@
+﻿facet.au\_detection.detectors.AFARMatlabDetector
+================================================
+
+.. currentmodule:: facet.au_detection.detectors
+
+.. autoclass:: AFARMatlabDetector
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~AFARMatlabDetector.__init__
+      ~AFARMatlabDetector.detect
+      ~AFARMatlabDetector.detect_batch
+      ~AFARMatlabDetector.detect_video
+      ~AFARMatlabDetector.get_available_aus
+      ~AFARMatlabDetector.initialize
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~AFARMatlabDetector.config
+   
+   

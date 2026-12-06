@@ -1,0 +1,32 @@
+﻿facet.au\_detection.temporal.TemporalPattern
+============================================
+
+.. currentmodule:: facet.au_detection.temporal
+
+.. autoclass:: TemporalPattern
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~TemporalPattern.__init__
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~TemporalPattern.pattern_type
+      ~TemporalPattern.duration
+      ~TemporalPattern.intensity_range
+      ~TemporalPattern.velocity_profile
+      ~TemporalPattern.velocity_signal
+   
+   

@@ -1,0 +1,37 @@
+﻿facet.au\_detection.detectors.AUResult
+======================================
+
+.. currentmodule:: facet.au_detection.detectors
+
+.. autoclass:: AUResult
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~AUResult.__init__
+      ~AUResult.get_active_aus
+      ~AUResult.to_dict
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~AUResult.confidence
+      ~AUResult.frame_id
+      ~AUResult.head_pose
+      ~AUResult.landmarks
+      ~AUResult.timestamp
+      ~AUResult.au_presence
+      ~AUResult.au_intensity
+      ~AUResult.metadata
+   
+   

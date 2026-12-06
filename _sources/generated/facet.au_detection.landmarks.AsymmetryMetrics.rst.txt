@@ -1,0 +1,30 @@
+﻿facet.au\_detection.landmarks.AsymmetryMetrics
+==============================================
+
+.. currentmodule:: facet.au_detection.landmarks
+
+.. autoclass:: AsymmetryMetrics
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~AsymmetryMetrics.__init__
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~AsymmetryMetrics.left_right_asymmetry
+      ~AsymmetryMetrics.region_asymmetries
+      ~AsymmetryMetrics.asymmetric_aus
+   
+   

@@ -1,0 +1,33 @@
+﻿facet.au\_detection.detectors.PyFeatDetector
+============================================
+
+.. currentmodule:: facet.au_detection.detectors
+
+.. autoclass:: PyFeatDetector
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~PyFeatDetector.__init__
+      ~PyFeatDetector.detect
+      ~PyFeatDetector.detect_batch
+      ~PyFeatDetector.detect_video
+      ~PyFeatDetector.get_available_aus
+      ~PyFeatDetector.initialize
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~PyFeatDetector.config
+   
+   

@@ -1,0 +1,6 @@
+﻿facet.data.bids\_converter.convert\_to\_bids
+============================================
+
+.. currentmodule:: facet.data.bids_converter
+
+.. autofunction:: convert_to_bids

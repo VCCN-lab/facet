@@ -1,0 +1,6 @@
+﻿facet.data.bids\_converter.is\_bids\_directory
+==============================================
+
+.. currentmodule:: facet.data.bids_converter
+
+.. autofunction:: is_bids_directory

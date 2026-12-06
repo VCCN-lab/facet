@@ -1,0 +1,23 @@
+﻿facet.utils.au\_io.AUResultWriter
+=================================
+
+.. currentmodule:: facet.utils.au_io
+
+.. autoclass:: AUResultWriter
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~AUResultWriter.__init__
+      ~AUResultWriter.write
+   
+   
+
+   
+   
+   

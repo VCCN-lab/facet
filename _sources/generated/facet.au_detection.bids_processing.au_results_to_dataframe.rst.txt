@@ -1,0 +1,6 @@
+﻿facet.au\_detection.bids\_processing.au\_results\_to\_dataframe
+===============================================================
+
+.. currentmodule:: facet.au_detection.bids_processing
+
+.. autofunction:: au_results_to_dataframe

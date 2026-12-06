@@ -1,0 +1,6 @@
+﻿facet.utils.au\_io.normalize\_au\_name
+======================================
+
+.. currentmodule:: facet.utils.au_io
+
+.. autofunction:: normalize_au_name

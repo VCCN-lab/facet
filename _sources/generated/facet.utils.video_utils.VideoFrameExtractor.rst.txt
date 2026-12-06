@@ -1,0 +1,27 @@
+﻿facet.utils.video\_utils.VideoFrameExtractor
+============================================
+
+.. currentmodule:: facet.utils.video_utils
+
+.. autoclass:: VideoFrameExtractor
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~VideoFrameExtractor.__init__
+      ~VideoFrameExtractor.close
+      ~VideoFrameExtractor.extract_all_frames
+      ~VideoFrameExtractor.extract_frames
+      ~VideoFrameExtractor.get_frame_at
+      ~VideoFrameExtractor.get_metadata
+   
+   
+
+   
+   
+   

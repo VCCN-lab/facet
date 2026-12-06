@@ -1,0 +1,6 @@
+﻿facet.data.bids\_converter.FILENAME\_PARSERS
+============================================
+
+.. currentmodule:: facet.data.bids_converter
+
+.. autodata:: FILENAME_PARSERS

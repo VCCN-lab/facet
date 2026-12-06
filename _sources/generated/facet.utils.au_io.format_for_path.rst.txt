@@ -1,0 +1,6 @@
+﻿facet.utils.au\_io.format\_for\_path
+====================================
+
+.. currentmodule:: facet.utils.au_io
+
+.. autofunction:: format_for_path

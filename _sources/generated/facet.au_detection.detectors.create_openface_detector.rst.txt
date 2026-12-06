@@ -1,0 +1,6 @@
+﻿facet.au\_detection.detectors.create\_openface\_detector
+========================================================
+
+.. currentmodule:: facet.au_detection.detectors
+
+.. autofunction:: create_openface_detector

@@ -1,0 +1,23 @@
+﻿facet.data.bids\_converter.BIDSConverter
+========================================
+
+.. currentmodule:: facet.data.bids_converter
+
+.. autoclass:: BIDSConverter
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BIDSConverter.__init__
+      ~BIDSConverter.convert
+   
+   
+
+   
+   
+   

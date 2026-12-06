@@ -1,0 +1,6 @@
+﻿facet.au\_detection.config.STANDARD\_AU\_SETS
+=============================================
+
+.. currentmodule:: facet.au_detection.config
+
+.. autodata:: STANDARD_AU_SETS

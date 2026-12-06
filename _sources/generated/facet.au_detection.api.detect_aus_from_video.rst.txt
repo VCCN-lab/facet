@@ -1,0 +1,6 @@
+﻿facet.au\_detection.api.detect\_aus\_from\_video
+================================================
+
+.. currentmodule:: facet.au_detection.api
+
+.. autofunction:: detect_aus_from_video

@@ -1,0 +1,29 @@
+﻿facet.au\_detection.metrics.DetectorComparison
+==============================================
+
+.. currentmodule:: facet.au_detection.metrics
+
+.. autoclass:: DetectorComparison
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~DetectorComparison.__init__
+      ~DetectorComparison.compare_detectors
+      ~DetectorComparison.compute_au_wise_rdm
+      ~DetectorComparison.compute_rdm
+      ~DetectorComparison.compute_spearman_correlation
+      ~DetectorComparison.find_overlapping_aus
+      ~DetectorComparison.normalize_detector_outputs
+      ~DetectorComparison.plot_comparison
+   
+   
+
+   
+   
+   

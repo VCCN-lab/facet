@@ -1,0 +1,6 @@
+﻿facet.au\_detection.landmarks.AU\_LANDMARK\_MAPPING
+===================================================
+
+.. currentmodule:: facet.au_detection.landmarks
+
+.. autodata:: AU_LANDMARK_MAPPING

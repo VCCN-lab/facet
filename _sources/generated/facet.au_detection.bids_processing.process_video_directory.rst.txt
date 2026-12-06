@@ -1,0 +1,6 @@
+﻿facet.au\_detection.bids\_processing.process\_video\_directory
+==============================================================
+
+.. currentmodule:: facet.au_detection.bids_processing
+
+.. autofunction:: process_video_directory

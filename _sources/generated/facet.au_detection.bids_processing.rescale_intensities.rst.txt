@@ -1,0 +1,6 @@
+﻿facet.au\_detection.bids\_processing.rescale\_intensities
+=========================================================
+
+.. currentmodule:: facet.au_detection.bids_processing
+
+.. autofunction:: rescale_intensities

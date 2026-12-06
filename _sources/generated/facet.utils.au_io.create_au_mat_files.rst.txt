@@ -1,0 +1,6 @@
+﻿facet.utils.au\_io.create\_au\_mat\_files
+=========================================
+
+.. currentmodule:: facet.utils.au_io
+
+.. autofunction:: create_au_mat_files

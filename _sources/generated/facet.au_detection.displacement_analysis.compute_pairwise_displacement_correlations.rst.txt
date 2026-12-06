@@ -1,0 +1,6 @@
+﻿facet.au\_detection.displacement\_analysis.compute\_pairwise\_displacement\_correlations
+========================================================================================
+
+.. currentmodule:: facet.au_detection.displacement_analysis
+
+.. autofunction:: compute_pairwise_displacement_correlations

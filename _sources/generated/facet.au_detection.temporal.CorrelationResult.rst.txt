@@ -1,0 +1,35 @@
+﻿facet.au\_detection.temporal.CorrelationResult
+==============================================
+
+.. currentmodule:: facet.au_detection.temporal
+
+.. autoclass:: CorrelationResult
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~CorrelationResult.__init__
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~CorrelationResult.confidence_interval
+      ~CorrelationResult.max_correlation
+      ~CorrelationResult.optimal_lag
+      ~CorrelationResult.p_value
+      ~CorrelationResult.au1_id
+      ~CorrelationResult.au2_id
+      ~CorrelationResult.correlation
+      ~CorrelationResult.lags
+   
+   

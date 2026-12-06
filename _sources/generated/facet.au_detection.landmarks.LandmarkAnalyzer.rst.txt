@@ -1,0 +1,33 @@
+﻿facet.au\_detection.landmarks.LandmarkAnalyzer
+==============================================
+
+.. currentmodule:: facet.au_detection.landmarks
+
+.. autoclass:: LandmarkAnalyzer
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~LandmarkAnalyzer.__init__
+      ~LandmarkAnalyzer.asymmetry_analysis
+      ~LandmarkAnalyzer.compute_au_displacement
+      ~LandmarkAnalyzer.compute_displacement
+      ~LandmarkAnalyzer.compute_regional_displacement
+      ~LandmarkAnalyzer.correlate_displacement_with_au
+      ~LandmarkAnalyzer.displacement_direction
+      ~LandmarkAnalyzer.displacement_magnitude
+      ~LandmarkAnalyzer.extract_landmarks
+      ~LandmarkAnalyzer.get_au_landmark_indices
+      ~LandmarkAnalyzer.landmark_acceleration
+      ~LandmarkAnalyzer.landmark_velocity
+   
+   
+
+   
+   
+   

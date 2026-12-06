@@ -1,0 +1,28 @@
+﻿facet.au\_detection.visualization.AUVisualizer
+==============================================
+
+.. currentmodule:: facet.au_detection.visualization
+
+.. autoclass:: AUVisualizer
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~AUVisualizer.__init__
+      ~AUVisualizer.overlay_au_on_face
+      ~AUVisualizer.plot_au_heatmap
+      ~AUVisualizer.plot_au_intensities
+      ~AUVisualizer.plot_cross_correlation
+      ~AUVisualizer.plot_displacement_heatmap
+      ~AUVisualizer.plot_temporal_dynamics
+   
+   
+
+   
+   
+   

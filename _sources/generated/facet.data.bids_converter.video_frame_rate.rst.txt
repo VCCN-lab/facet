@@ -1,0 +1,6 @@
+﻿facet.data.bids\_converter.video\_frame\_rate
+=============================================
+
+.. currentmodule:: facet.data.bids_converter
+
+.. autofunction:: video_frame_rate

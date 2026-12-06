@@ -1,0 +1,6 @@
+﻿facet.au\_detection.config.AU\_NAMES
+====================================
+
+.. currentmodule:: facet.au_detection.config
+
+.. autodata:: AU_NAMES

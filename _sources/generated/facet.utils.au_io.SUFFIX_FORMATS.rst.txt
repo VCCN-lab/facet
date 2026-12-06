@@ -1,0 +1,6 @@
+﻿facet.utils.au\_io.SUFFIX\_FORMATS
+==================================
+
+.. currentmodule:: facet.utils.au_io
+
+.. autodata:: SUFFIX_FORMATS

@@ -1,0 +1,6 @@
+﻿facet.au\_detection.displacement\_analysis.load\_landmarks\_3d\_from\_derivatives
+=================================================================================
+
+.. currentmodule:: facet.au_detection.displacement_analysis
+
+.. autofunction:: load_landmarks_3d_from_derivatives
