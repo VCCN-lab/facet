@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**57:03.896** total execution time for 12 files **from auto_examples/python**:
+**57:09.073** total execution time for 13 files **from auto_examples/python**:
 
 .. container::
 
@@ -49,6 +49,9 @@ Computation times
      - 0.0
    * - :ref:`sphx_glr_auto_examples_python_plot_basic_au_detection.py` (``plot_basic_au_detection.py``)
      - 00:44.898
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_reproduce_nizamoglu2026.py` (``plot_reproduce_nizamoglu2026.py``)
+     - 00:05.177
      - 0.0
    * - :ref:`sphx_glr_auto_examples_python_plot_visualization.py` (``plot_visualization.py``)
      - 00:02.961

@@ -339,9 +339,8 @@ def load_reference_displacements(reference_root: Path) -> Dict[Tuple[str, str, O
     """
     Load the landmark displacement matrix of every reference clip.
 
-    The files are read as labeled. Each holds 60 frames by 51 within-face
-    landmarks, ordered as the reference's MATLAB script concatenates them:
-    brows, eyes, nose, mouth.
+    Each file holds 60 frames by 51 within-face landmarks, ordered as the
+    reference's MATLAB script concatenates them: brows, eyes, nose, mouth.
 
     Parameters
     ----------

@@ -230,6 +230,23 @@ examples cover all four.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example runs the analyses of Nizamoğlu, Herholz and Dobs (2026) from the command line on facet&#x27;s own detector runs, and sets the results next to the paper&#x27;s.">
+
+.. only:: html
+
+  .. image:: /auto_examples/cli/images/thumb/sphx_glr_plot_cli_reproduce_nizamoglu2026_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/cli/plot_cli_reproduce_nizamoglu2026`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Command line: reproducing the publication</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -252,4 +269,5 @@ examples cover all four.
    /auto_examples/cli/plot_cli_compare
    /auto_examples/cli/plot_cli_metrics
    /auto_examples/cli/plot_cli_visualization
+   /auto_examples/cli/plot_cli_reproduce_nizamoglu2026
 

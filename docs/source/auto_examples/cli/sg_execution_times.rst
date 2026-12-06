@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**24:47.060** total execution time for 12 files **from auto_examples/cli**:
+**24:56.218** total execution time for 13 files **from auto_examples/cli**:
 
 .. container::
 
@@ -55,6 +55,9 @@ Computation times
      - 0.0
    * - :ref:`sphx_glr_auto_examples_cli_plot_cli_displacement.py` (``plot_cli_displacement.py``)
      - 00:20.171
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_reproduce_nizamoglu2026.py` (``plot_cli_reproduce_nizamoglu2026.py``)
+     - 00:09.157
      - 0.0
    * - :ref:`sphx_glr_auto_examples_cli_plot_cli_compare.py` (``plot_cli_compare.py``)
      - 00:04.967

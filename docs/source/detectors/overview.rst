@@ -3,8 +3,9 @@
 Detectors overview
 ==================
 
-facet runs four action unit (AU) detectors: OpenFace 2.x, OpenFace 3.0,
-py-feat and PyAFAR, and you name one of them for each detection run. Your
+facet runs five action unit (AU) detectors: OpenFace 2.x, OpenFace 3.0,
+py-feat, PyAFAR and the AFAR MATLAB toolbox, and you name one of them for each
+detection run. Your
 choice decides which AUs you get, on which intensity scale, and which
 further derivatives come with them: landmarks, head pose and emotion. Pick
 the detector by the AUs and outputs your analysis needs. This page shows
@@ -16,7 +17,7 @@ detector, and the license each one comes under.
 Detector comparison
 -------------------
 
-The table sets the four detectors side by side. Each of them also has its
+The table sets the five detectors side by side. Each of them also has its
 own page, which covers installation, outputs, configuration and citation.
 
 .. list-table::
@@ -73,6 +74,16 @@ own page, which covers installation, outputs, configuration and citation.
      - --
      - experimental
      - Pitt, Utrecht, Miami; noncommercial
+   * - :doc:`AFAR (MATLAB) <afar_matlab>`
+     - MATLAB toolbox through the MATLAB Engine API
+     - 12
+     - 0-1 (probability)
+     - 0/1, probability above the threshold
+     - --
+     - --
+     - --
+     - experimental
+     - CMU, noncommercial
 
 We recommend that you start with py-feat. It comes with facet, runs on any
 machine facet runs on, and downloads its model weights on first use. For
@@ -319,7 +330,7 @@ Detector selection
 ------------------
 
 To select a detector, you name it: ``openface2``, ``openface3``,
-``pyfeat`` or ``pyafar``. An unknown name raises ``ValueError`` in Python
+``pyfeat``, ``pyafar`` or ``afar_matlab``. An unknown name raises ``ValueError`` in Python
 and ends the command with an error on the command line.
 
 To run py-feat over a BIDS dataset, pass its name:
@@ -395,27 +406,20 @@ To skip the installation on your host, run the detector's own image,
 ``facet-install-detector`` command that comes with the image.
 :ref:`detector_install_in_container` shows you how.
 
-Further detector classes
-------------------------
+Ensemble detector
+-----------------
 
-Two more classes in :mod:`facet.au_detection.detectors` have no
-``--detector`` name. You use them from Python:
+One more class in :mod:`facet.au_detection.detectors` has no
+``--detector`` name. You use it from Python:
 
 - ``EnsembleDetector`` combines the predictions of several detectors.
   Before it combines them, it divides each member's intensities by the
   scale maximum of that member's ``config.model_name``. The combined
   intensity lies between 0 and 1.
-- ``AFARMatlabDetector`` runs the MATLAB AFAR toolbox through the MATLAB
-  Engine API for Python. To use it, you need MATLAB, the toolbox and the
-  Engine API. It runs the toolbox on a temporary directory that contains
-  only a link to the video, and picks up the toolbox output named
-  ``<stem>_au_out.mat``. When facet puts a path into the MATLAB script,
-  it doubles every single quote. A path with ``'`` in it arrives in MATLAB
-  unchanged. Presence is its AU probability above
-  ``intensity_threshold``, which is 0.5 in ``AFAR_MATLAB_CONFIG``. A
-  threshold of 1.0 or more raises ``ValueError``.
 
-The :ref:`api_ref` documents both.
+The :ref:`api_ref` documents it. When facet puts a path into the MATLAB
+script of ``afar_matlab``, it doubles every single quote, and a path with
+``'`` in it arrives in MATLAB unchanged.
 
 .. _detector_licenses:
 
@@ -437,7 +441,7 @@ acceptance is appended to ``/opt/facet-detector-licenses.txt``.
 
 .. warning::
 
-   OpenFace 2.x, OpenFace 3.0 and PyAFAR are licensed for noncommercial
+   OpenFace 2.x, OpenFace 3.0, PyAFAR and AFAR are licensed for noncommercial
    research use only, and their licenses grant no right to distribute the
    detector. Check the terms before you share an image that contains one of
    them.
@@ -490,6 +494,15 @@ governs.
        own noncommercial internal research, with no right to distribute,
        copy or sublicense. Derivatives become owned by the Licensor.
        `Full text <https://github.com/AffectAnalysisGroup/PyAFAR/blob/main/LICENSE>`__
+   * - AFAR (MATLAB)
+     - Carnegie Mellon University, academic/non-profit noncommercial
+       research use only
+     - Covers the licensee's own noncommercial internal research, with no
+       right to distribute, copy, sublicense or give third parties access.
+       Derivatives become owned by the Licensor. Publications must cite the
+       three works the license lists. No facet image contains it, and you
+       install it with MATLAB on your host.
+       `Full text <https://github.com/AffectAnalysisGroup/AFARtoolbox/blob/master/LICENSE>`__
 
 :ref:`containers` describes which images you can build and share.
 

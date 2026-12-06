@@ -176,6 +176,7 @@ _EXAMPLE_ORDER = [
     "plot_cross_detector_comparison.py",
     "plot_au_metrics.py",
     "plot_visualization.py",
+    "plot_reproduce_nizamoglu2026.py",
     "plot_cli_dataset.py",
     "plot_cli_basic_detection.py",
     "plot_cli_batch_processing.py",
@@ -188,6 +189,7 @@ _EXAMPLE_ORDER = [
     "plot_cli_compare.py",
     "plot_cli_metrics.py",
     "plot_cli_visualization.py",
+    "plot_cli_reproduce_nizamoglu2026.py",
 ]
 
 

@@ -26,7 +26,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install the locked environment
-        run: uv sync --locked --extra docs
+        run: uv sync --locked --extra docs --extra paper
 
       - name: Build docs
         run: uv run make -C docs clean html SPHINXOPTS="-W --keep-going"

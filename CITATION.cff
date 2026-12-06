@@ -8,7 +8,7 @@ abstract: >-
   detectors and against ground truth, and computes pose-corrected landmark
   displacement.
 type: software
-version: 0.1.0
+version: 0.1.1
 license: BSD-3-Clause
 repository-code: "https://github.com/VCCN-lab/facet"
 url: "https://VCCN-lab.github.io/facet"

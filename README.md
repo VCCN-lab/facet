@@ -8,13 +8,14 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/VCCN-lab/facet/ci.yml?branch=main&label=CI)](https://github.com/VCCN-lab/facet/actions/workflows/ci.yml)
 
 facet is a Python package that detects facial action units (AUs) and analyzes
-them. You run four AU detectors (OpenFace 2.x, OpenFace 3.0, py-feat and
-PyAFAR) through one Python API and one command line. facet analyzes their
-output over time, across detectors and against ground truth.
+them. You run five AU detectors (OpenFace 2.x, OpenFace 3.0, py-feat, PyAFAR
+and the AFAR MATLAB toolbox) through one Python API and one command line.
+facet analyzes their output over time, across detectors and against ground
+truth.
 
 ## Features
 
-- **Detection**: one `AUDetector` interface over four detectors, for videos
+- **Detection**: one `AUDetector` interface over five detectors, for videos
   (MP4, AVI, MOV and others) and images (JPG, PNG, TIFF and others). Each frame
   is an `AUResult` with AU presence, intensity, landmarks, head pose and
   detection confidence, where the detector provides them
@@ -30,6 +31,9 @@ output over time, across detectors and against ground truth.
 - **Visualization**: AU timeseries, heatmaps and detector agreement plots
 - **Publication dataset**: Zenodo download of the publication clips, with
   checksums verified
+- **Reproducing the publication**: the paper's frame-wise classification,
+  temporal alignment and expected-motion ratio, with its reference results
+  fetched from GitHub and compared in a [walkthrough](https://VCCN-lab.github.io/facet/usage/reproducing.html)
 - **File formats**: CSV, JSON, HDF5 and MATLAB `.mat` writers, and readers for
   OpenFace CSV and AFAR `.mat` output
 - **Software containers**: recipes for Podman, Docker and Apptainer
@@ -42,6 +46,7 @@ output over time, across detectors and against ground truth.
 | [OpenFace 3.0](https://VCCN-lab.github.io/facet/detectors/openface3.html) | 8 | 98 | Development release | `uv pip install openface-test` |
 | [py-feat](https://VCCN-lab.github.io/facet/detectors/pyfeat.html) | 17 | 68 | Stable | Installed with facet; weights download on first use |
 | [PyAFAR](https://VCCN-lab.github.io/facet/detectors/pyafar.html) | 12 | 468 | Development release | GPU wheel from the PyAFAR repository |
+| [AFAR (MATLAB)](https://VCCN-lab.github.io/facet/detectors/afar_matlab.html) | 12 | -- | Experimental | MATLAB, the AFAR toolbox and the MATLAB Engine API for Python |
 
 The [detector overview](https://VCCN-lab.github.io/facet/detectors/overview.html)
 compares their outputs and lists each detector's license.

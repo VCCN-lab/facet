@@ -2,7 +2,69 @@
 Release history
 ===============
 
-Version 0.1.0 (unreleased)
+Version 0.1.1 (2026-12-06)
+==========================
+
+Reproduces the analyses of Nizamoğlu, Herholz and Dobs (2026) with facet
+functions and compares them with the study's reference results.
+
+Reproducing the publication
+---------------------------
+
+- ``facet.data.reference`` fetches ``ds-au_detection_mh`` of
+  AU_detection_MH_project at the commit the paper's results come from,
+  checks every file against its git blob SHA-1, loads its rig ground truth,
+  detector predictions and displacement matrices, and writes the rig ground
+  truth into a BIDS dataset as ``derivatives/groundtruth``
+- ``frame_classification_metrics`` scores every frame and AU of a recording
+  against its ground truth, with strict thresholds and the AUC of the
+  continuous prediction; ``AUMetrics.compute_false_positive_rate`` gives the
+  false positive rate
+- ``cross_correlation_with_truth`` and ``zero_lag_correlation_with_truth``
+  correlate the column-major trace of a prediction with its ground truth
+- ``compute_expected_motion_ratio`` takes a set of AUs and the publication's
+  region map, ``mapping="region"``; ``compute_expected_motion_ratios`` and
+  ``animation_au_ids`` score each recording over the AUs its animation moves
+- ``NIZAMOGLU2026`` holds the paper's settings, and
+  ``facet.au_detection.metrics.normalize_detector_outputs`` resolves the path
+  the paper cites
+- ``read_au_matrix`` and ``read_landmark_mapping`` read the study's MAT files
+
+Command line
+------------
+
+- ``facet analyze metrics --truth rig --unit frame`` scores each video against
+  its rig ground truth, with ``--truth-threshold`` and
+  ``--prediction-threshold``
+- ``facet analyze alignment`` writes each video's zero-lag correlation with
+  its rig ground truth and its lag profile
+- ``facet analyze displacement --mapping facs|region`` writes the
+  expected-motion ratio of each recording
+- ``facet dataset reference`` fetches the reference results and, with
+  ``--bids-dir``, writes the rig ground truth into a dataset
+
+Detectors
+---------
+
+- ``afar_matlab`` runs the AFAR MATLAB toolbox from every ``facet detect``
+  command, with ``--afar-toolbox``, from ``detect_aus_from_video`` and in the
+  BIDS writer, which derives its presence from the toolbox's probabilities
+- ``inverse_affine_transform`` builds the head rotation as OpenFace defines
+  its pose angles, ``R = Rx @ Ry @ Rz``, in all three backends. Displacement
+  values of clips with head rotation differ from those of 0.1.0
+- The images build OpenFace from its ``OpenFace_2.2.0`` tag, the release of
+  the paper, and ``OpenFaceCSVReader`` reads the ``", "``-separated CSV of
+  that release
+
+Packaging and documentation
+---------------------------
+
+- The ``paper`` extra installs pingouin 0.5.5 for the walkthrough's
+  statistics
+- A page on reproducing the publication, a page on AFAR (MATLAB), and a
+  Python and a command-line walkthrough in the gallery
+
+Version 0.1.0 (2026-12-06)
 ==========================
 
 First release, accompanying Nizamoğlu, Herholz and Dobs (2026),

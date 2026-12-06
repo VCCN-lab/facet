@@ -349,6 +349,23 @@ that work from their derivatives, and the plotting functions. Where a
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example reproduces the analyses, statistics and figures of Nizamoğlu, Herholz and Dobs (2026) with facet functions, and compares each result with the results of the study&#x27;s own analysis code.">
+
+.. only:: html
+
+  .. image:: /auto_examples/python/images/thumb/sphx_glr_plot_reproduce_nizamoglu2026_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/python/plot_reproduce_nizamoglu2026`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reproducing the publication</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -579,6 +596,23 @@ examples cover all four.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Command line: AU figures</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example runs the analyses of Nizamoğlu, Herholz and Dobs (2026) from the command line on facet&#x27;s own detector runs, and sets the results next to the paper&#x27;s.">
+
+.. only:: html
+
+  .. image:: /auto_examples/cli/images/thumb/sphx_glr_plot_cli_reproduce_nizamoglu2026_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/cli/plot_cli_reproduce_nizamoglu2026`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Command line: reproducing the publication</div>
     </div>
 
 

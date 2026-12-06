@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "facet-au"
-version = "0.1.0"
+version = "0.1.1"
 description = "Facial Action Coding and Evaluation Toolbox for AU detection and analysis"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
@@ -92,6 +92,12 @@ docs = [
     'sphinx-jsonschema'
 ]
 
+# Statistics of the walkthrough that reproduces the publication, with the
+# tests it ran. pingouin is licensed GPL-3.0 and installs with this extra alone.
+paper = [
+    "pingouin==0.5.5",
+]
+
 [project.scripts]
 facet = "facet.cli:main"
 
@@ -130,8 +136,10 @@ doctest_optionflags = ["NORMALIZE_WHITESPACE", "ELLIPSIS"]
 
 [tool.codespell]
 # Skips binary formats and notebooks. Decoded as text, binary files and the
-# base64 output images in notebooks yield only false positives.
-skip = ".git,.venv,build,dist,*.egg-info,uv.lock,docs/build,examples/data,*.ipynb,*.pdf,*.png,*.jpg,*.jpeg,*.gif,*.svg,*.sif,*.simg,*.mat,*.h5,*.hdf5,*.npy,*.npz"
+# base64 output images in notebooks yield only false positives. FPR is the
+# false positive rate, and ttest is pingouin's t-test.
+skip = ".git,.venv,build,dist,*.egg-info,uv.lock,docs/build,examples/data,*.ipynb,*.pdf,*.png,*.jpg,*.jpeg,*.gif,*.svg,*.sif,*.simg,*.mat,*.h5,*.hdf5,*.npy,*.npz,*.gz"
+ignore-words-list = "fpr,ttest"
 
 [tool.black]
 line-length = 115
