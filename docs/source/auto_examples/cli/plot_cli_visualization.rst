@@ -122,9 +122,11 @@ one per clip, and display the one of Ada's AU12 clip.
     Saved 70 displacement matrices to /path/to/projects/facet/ds-MetaHumanAnimatedVideos/derivatives/facet-displacement-openface2
     Saved 70 heatmap plots to /path/to/projects/facet/ds-MetaHumanAnimatedVideos/derivatives/facet-displacement-openface2
     Group summary saved to /path/to/projects/facet/ds-MetaHumanAnimatedVideos/derivatives/facet-displacement-openface2/group_summary.json
-    /path/to/code/facet/facet/au_detection/displacement_analysis.py:608: UserWarning: 3 of the 6 landmarks mapped to AU17 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 3.
+    /path/to/code/facet/facet/au_detection/displacement_analysis.py:747: UserWarning: 3 of the 6 landmarks mapped to AU17 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 3.
       warnings.warn(
-    /path/to/code/facet/facet/au_detection/displacement_analysis.py:608: UserWarning: 7 of the 17 landmarks mapped to AU26 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 10.
+    /path/to/code/facet/facet/au_detection/displacement_analysis.py:747: UserWarning: 7 of the 17 landmarks mapped to AU26 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 10.
+      warnings.warn(
+    /path/to/code/facet/facet/au_detection/displacement_analysis.py:747: UserWarning: 3 of the 6 landmarks mapped to AU17 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 3.
       warnings.warn(
 
     70 heatmaps written
@@ -273,7 +275,7 @@ and the example adds the figures that come from Python only.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 46.999 seconds)
+   **Total running time of the script:** (0 minutes 50.427 seconds)
 
 
 .. _sphx_glr_download_auto_examples_cli_plot_cli_visualization.py:

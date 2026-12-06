@@ -365,7 +365,7 @@ single outputs off from Python, see :ref:`skipping_outputs`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (2 minutes 10.596 seconds)
+   **Total running time of the script:** (2 minutes 12.431 seconds)
 
 
 .. _sphx_glr_download_auto_examples_python_plot_openface2_au_extraction.py:

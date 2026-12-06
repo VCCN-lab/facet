@@ -21,26 +21,24 @@
 Command line: reproducing the publication
 =========================================
 
-This example runs the analyses of Nizamoğlu, Herholz and Dobs (2026) from the
-command line on facet's own detector runs, and sets the results next to the
-paper's.
+This example reproduces the analyses of Nizamoğlu, Herholz and Dobs (2026)
+from the videos on: it downloads the publication stimuli, runs the detectors,
+fetches the rig ground truth, and sets the results next to the paper's.
 
-``facet dataset reference`` fetches the study's reference results and writes
-its rig ground truth into a BIDS dataset. ``facet analyze metrics --truth rig
---unit frame``, ``facet analyze alignment`` and ``facet analyze displacement
---mapping region`` then score, correlate and measure the derivatives of the
-publication stimuli described in :ref:`examples_data`. The paper ran OpenFace
-2.2.0 and AFAR on Windows over 72 clips. Here facet's own detector runs cover
-the 70 clips of the Zenodo deposit, and their numbers come close to the
-paper's without matching them exactly.
+``facet dataset download`` fetches the 70 clips of the Zenodo deposit described
+in :ref:`examples_data`, and ``facet detect bids`` runs OpenFace 2.x from its
+image and py-feat on the host. ``facet dataset reference`` writes the study's
+rig ground truth into the dataset, and ``facet analyze metrics``,
+``facet analyze alignment`` and ``facet analyze displacement`` run the paper's
+analyses. The paper ran OpenFace 2.2.0 and AFAR on Windows over 72 clips, and
+the numbers here come close to the paper's without matching them exactly.
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-28
+.. GENERATED FROM PYTHON SOURCE LINES 17-26
 
 .. code-block:: Python
 
 
     import json
-    import shutil
     import subprocess
     import tempfile
     from pathlib import Path
@@ -55,37 +53,168 @@ paper's without matching them exactly.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-39
+.. GENERATED FROM PYTHON SOURCE LINES 27-37
 
-Rig ground truth
-----------------
-Make a workspace dataset that links to the detector derivatives of the
-stimuli. Then fetch the reference results into it and write the rig ground
-truth under ``derivatives/groundtruth``.
+Stimuli
+-------
+Start in an empty workspace and download the publication stimuli as a BIDS
+dataset, about 147 MB.
 
 .. note::
 
-   The command fetches about 10 MB from GitHub at the commit the paper's
-   results come from, and checks every file against its git blob SHA-1.
+   You need the ``facet-openface2.sif`` image, which examples/README.rst
+   shows you how to build, and a GPU for py-feat. Without a GPU, py-feat runs
+   on the CPU and takes longer.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-62
+.. GENERATED FROM PYTHON SOURCE LINES 37-58
 
 .. code-block:: Python
 
 
-    # The first path that exists holds the dataset; the gallery runs from examples/cli.
-    _DATA_CANDIDATES = (
-        Path("../data/ds-facet"),
-        Path("data/ds-facet"),
-        Path("examples/data/ds-facet"),
-    )
-    DATA_ROOT = next((path for path in _DATA_CANDIDATES if path.is_dir()), _DATA_CANDIDATES[0]).resolve()
     WORKSPACE = Path(tempfile.mkdtemp(prefix="facet-cli-paper-"))
-    BIDS = WORKSPACE / "ds"
-    (BIDS / "derivatives").mkdir(parents=True)
-    shutil.copy(DATA_ROOT / "dataset_description.json", BIDS)
-    for detector in ("openface2", "pyfeat"):
-        (BIDS / "derivatives" / f"facet-{detector}").symlink_to(DATA_ROOT / "derivatives" / f"facet-{detector}")
+    BIDS = WORKSPACE / "ds-facet"
+
+    # The first path that exists holds the image; examples/README.rst shows how to build it.
+    _IMAGE_CANDIDATES = (
+        Path("../containers/facet-openface2.sif"),
+        Path("examples/containers/facet-openface2.sif"),
+    )
+    IMAGE = next((path for path in _IMAGE_CANDIDATES if path.is_file()), _IMAGE_CANDIDATES[0]).resolve()
+
+    completed = subprocess.run(
+        ["facet", "dataset", "download", "--output", str(BIDS)],
+        capture_output=True,
+        text=True,
+        check=True,
+        cwd=WORKSPACE,
+    )
+    print(completed.stdout + completed.stderr)
+    print(f"{len(list(BIDS.glob('sub-*/beh/*.avi')))} clips")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    facet publication stimuli
+    Zenodo record: https://doi.org/10.5281/zenodo.23536556
+    Save directory: /tmp/facet-cli-paper-XXXXXXXX/data/publication_stimuli
+    Downloading sub-Ada.zip (32668435 bytes)
+    Downloading sub-Cooper.zip (38749763 bytes)
+    Downloading README (4657 bytes)
+    Downloading sub-Garry.zip (36092195 bytes)
+    Downloading sub-Pia.zip (39806362 bytes)
+    Downloading participants.tsv (80 bytes)
+    Downloading participants.json (627 bytes)
+    Downloading dataset_description.json (2123 bytes)
+    Extracted sub-Ada.zip
+    Extracted sub-Cooper.zip
+    Extracted sub-Garry.zip
+    Extracted sub-Pia.zip
+    The record already holds a BIDS dataset; placing it as-is
+    BIDS dataset placed at: /tmp/facet-cli-paper-XXXXXXXX/ds-facet
+    Downloaded publication stimuli to /tmp/facet-cli-paper-XXXXXXXX/ds-facet
+
+    70 clips
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 59-64
+
+Detection
+---------
+Run OpenFace 2.x over every clip from its image, with the workspace mounted
+at ``/data``. Each command prints a line per clip, and the last lines give
+the counts of videos and files written.
+
+.. GENERATED FROM PYTHON SOURCE LINES 64-87
+
+.. code-block:: Python
+
+
+    completed = subprocess.run(
+        [
+            "apptainer",
+            "run",
+            "--nv",
+            "--cleanenv",
+            "--bind",
+            f"{WORKSPACE}:/data",
+            IMAGE,
+            "detect",
+            "bids",
+            "--bids-dir",
+            f"/data/{BIDS.name}",
+            "--detector",
+            "openface2",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    print("\n".join(completed.stdout.splitlines()[-2:]))
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Processed 70 videos for 4 subjects.
+    Output files: 490
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 88-89
+
+Then run py-feat on the host, the third detector of the paper.
+
+.. GENERATED FROM PYTHON SOURCE LINES 89-98
+
+.. code-block:: Python
+
+
+    completed = subprocess.run(
+        ["facet", "detect", "bids", "--bids-dir", str(BIDS), "--detector", "pyfeat"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    print("\n".join(completed.stdout.splitlines()[-2:]))
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Processed 70 videos for 4 subjects.
+    Output files: 420
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 99-104
+
+Rig ground truth
+----------------
+The rig values of each clip come with the study's reference results, which
+``facet dataset reference`` fetches from GitHub. With ``--bids-dir``, it
+writes them under ``derivatives/groundtruth`` of the dataset.
+
+.. GENERATED FROM PYTHON SOURCE LINES 104-113
+
+.. code-block:: Python
+
 
     completed = subprocess.run(
         ["facet", "dataset", "reference", "--output", str(WORKSPACE / "reference"), "--bids-dir", str(BIDS)],
@@ -104,24 +233,24 @@ truth under ``derivatives/groundtruth``.
  .. code-block:: none
 
     Fetched the reference results of the publication to /tmp/facet-cli-paper-XXXXXXXX/reference/ds-au_detection_mh
-    Wrote the rig ground truth of 72 clips to /tmp/facet-cli-paper-XXXXXXXX/ds/derivatives/groundtruth
+    Wrote the rig ground truth of 72 clips to /tmp/facet-cli-paper-XXXXXXXX/ds-facet/derivatives/groundtruth
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-71
+.. GENERATED FROM PYTHON SOURCE LINES 114-122
 
 Frame-wise classification
 -------------------------
 Score each video over its frames and AUs, both thresholds at 0.2:
 
-- ``--truth rig`` reads the rig activation of every frame.
+- ``--truth rig`` takes the rig activation of every frame.
 - ``--unit frame`` makes each cell of a video one observation.
 - ``--truth-threshold`` and ``--prediction-threshold`` set where each side
   counts as active.
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-97
+.. GENERATED FROM PYTHON SOURCE LINES 122-148
 
 .. code-block:: Python
 
@@ -159,21 +288,21 @@ Score each video over its frames and AUs, both thresholds at 0.2:
 
  .. code-block:: none
 
-    Scored openface2 frame by frame over 70 clips against the rig; results in /tmp/facet-cli-paper-XXXXXXXX/ds/derivatives/facet-metrics-openface2
+    Scored openface2 frame by frame over 70 clips against the rig; results in /tmp/facet-cli-paper-XXXXXXXX/ds-facet/derivatives/facet-metrics-openface2
 
-    Scored pyfeat frame by frame over 70 clips against the rig; results in /tmp/facet-cli-paper-XXXXXXXX/ds/derivatives/facet-metrics-pyfeat
-
-
+    Scored pyfeat frame by frame over 70 clips against the rig; results in /tmp/facet-cli-paper-XXXXXXXX/ds-facet/derivatives/facet-metrics-pyfeat
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-101
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 149-152
 
 The summaries hold the means over the videos. The paper reports OpenFace at
 an AUC of 0.71, a TPR of 0.30 and an FPR of 0.06, and py-feat with both rates
 above 0.5.
 
-.. GENERATED FROM PYTHON SOURCE LINES 101-110
+.. GENERATED FROM PYTHON SOURCE LINES 152-161
 
 .. code-block:: Python
 
@@ -292,7 +421,7 @@ above 0.5.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-116
+.. GENERATED FROM PYTHON SOURCE LINES 162-167
 
 Temporal alignment
 ------------------
@@ -300,7 +429,7 @@ Correlate each video's OpenFace output with its rig trace. ``alignment.tsv``
 holds the zero-lag r of each video, and ``lag_profiles.tsv`` every lag up to
 a quarter of the trace. The paper reports a mean r of 0.36 for OpenFace.
 
-.. GENERATED FROM PYTHON SOURCE LINES 116-139
+.. GENERATED FROM PYTHON SOURCE LINES 167-191
 
 .. code-block:: Python
 
@@ -326,6 +455,7 @@ a quarter of the trace. The paper reports a mean r of 0.36 for OpenFace.
     axis.set_xlabel("lag (cells of the trace)")
     axis.set_ylabel("correlation")
     axis.set_title(clip, fontsize=10)
+    figure.tight_layout()
 
 
 
@@ -340,15 +470,14 @@ a quarter of the trace. The paper reports a mean r of 0.36 for OpenFace.
 
  .. code-block:: none
 
-    Correlated openface2 with the rig over 70 clips; results in /tmp/facet-cli-paper-XXXXXXXX/ds/derivatives/facet-alignment-openface2
+    Correlated openface2 with the rig over 70 clips; results in /tmp/facet-cli-paper-XXXXXXXX/ds-facet/derivatives/facet-alignment-openface2
 
     mean r 0.36, median r 0.39 over 70 clips
 
-    Text(0.5, 1.0, 'sub-Ada_task-AU01_recording-video')
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 140-145
+.. GENERATED FROM PYTHON SOURCE LINES 192-197
 
 Expected-motion ratio
 ---------------------
@@ -356,7 +485,7 @@ Measure the displacement of each recording with ``--mapping region``, the
 paper's landmark map. ``expected_motion_ratios.tsv`` holds the ratio of each
 recording over the AUs its animation moves.
 
-.. GENERATED FROM PYTHON SOURCE LINES 145-160
+.. GENERATED FROM PYTHON SOURCE LINES 197-211
 
 .. code-block:: Python
 
@@ -372,7 +501,6 @@ recording over the AUs its animation moves.
     ratios = pd.read_csv(
         BIDS / "derivatives" / "facet-displacement-openface2" / "expected_motion_ratios.tsv", sep="\t"
     )
-    print(f"ratio {ratios['ratio'].mean():.2f} ({ratios['ratio'].std():.2f}) over {len(ratios)} recordings")
     by_animation = ratios.groupby("Animation")["ratio"].mean()
 
 
@@ -383,32 +511,29 @@ recording over the AUs its animation moves.
 
  .. code-block:: none
 
-    Computing displacement matrices from /tmp/facet-cli-paper-XXXXXXXX/ds ...
-    Saved 70 displacement matrices to /tmp/facet-cli-paper-XXXXXXXX/ds/derivatives/facet-displacement-openface2
-    Group summary saved to /tmp/facet-cli-paper-XXXXXXXX/ds/derivatives/facet-displacement-openface2/group_summary.json
+    Computing displacement matrices from /tmp/facet-cli-paper-XXXXXXXX/ds-facet ...
+    Saved 70 displacement matrices to /tmp/facet-cli-paper-XXXXXXXX/ds-facet/derivatives/facet-displacement-openface2
+    Group summary saved to /tmp/facet-cli-paper-XXXXXXXX/ds-facet/derivatives/facet-displacement-openface2/group_summary.json
     /path/to/code/facet/facet/au_detection/displacement_analysis.py:747: UserWarning: 3 of the 6 landmarks mapped to AU17 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 3.
       warnings.warn(
     /path/to/code/facet/facet/au_detection/displacement_analysis.py:747: UserWarning: 7 of the 17 landmarks mapped to AU26 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 10.
       warnings.warn(
 
-    ratio 2.08 (0.71) over 70 recordings
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 161-165
+.. GENERATED FROM PYTHON SOURCE LINES 212-214
 
 The single-AU ratios come close to the paper's: AU02 at 3.72, AU01 at 2.92
-and AU06 at 1.48. For browsAll, the paper reports 1.04, because the study's
-displacement file of browsAll holds the browsAU10 video. facet measures the
-browsAll video itself.
+and AU06 at 1.48.
 
-.. GENERATED FROM PYTHON SOURCE LINES 165-174
+.. GENERATED FROM PYTHON SOURCE LINES 214-223
 
 .. code-block:: Python
 
 
-    print(by_animation.loc[["AU02", "AU01", "AU06", "AUall_variant-brows", "AU10_variant-brows"]].round(2))
+    print(by_animation.loc[["AU02", "AU01", "AU06"]].round(2))
 
     figure, axis = plt.subplots(figsize=(12, 4))
     axis.bar(by_animation.index, by_animation.values, color="#4c72b0")
@@ -430,11 +555,9 @@ browsAll video itself.
  .. code-block:: none
 
     Animation
-    AU02                   3.72
-    AU01                   2.95
-    AU06                   1.50
-    AUall_variant-brows    3.23
-    AU10_variant-brows     1.82
+    AU02    3.72
+    AU01    2.95
+    AU06    1.50
     Name: ratio, dtype: float64
 
 
@@ -443,7 +566,7 @@ browsAll video itself.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 9.157 seconds)
+   **Total running time of the script:** (61 minutes 47.053 seconds)
 
 
 .. _sphx_glr_download_auto_examples_cli_plot_cli_reproduce_nizamoglu2026.py:

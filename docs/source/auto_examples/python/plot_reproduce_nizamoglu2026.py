@@ -85,7 +85,7 @@ for row, (source, matrices) in enumerate(sources.items()):
         axes[row, column].set_yticks(range(len(AUS)), AUS, fontsize=7)
 for axis in axes[-1]:
     axis.set_xlabel("frame")
-figure.colorbar(image, ax=axes, label="intensity (0-1)", shrink=0.6)
+colorbar = figure.colorbar(image, ax=axes, label="intensity (0-1)", shrink=0.6)
 
 # %%
 # Frame-wise classification
@@ -183,7 +183,7 @@ for axis, (detector, title) in zip(axes, (("openface", "OpenFace"), ("afar", "AF
     axis.set_xticks(range(len(AVATARS)), AVATARS)
     axis.set_yticks(range(len(ANIMATIONS)), ANIMATIONS)
     axis.set_title(f"{title}: AUC")
-figure.colorbar(image, ax=axes, label="AUC")
+colorbar = figure.colorbar(image, ax=axes, label="AUC")
 
 # %%
 # Fig. 2B and 2C give the two rates per avatar and per animation, averaged
@@ -252,7 +252,7 @@ for axis, (detector, title) in zip(axes, (("openface", "OpenFace"), ("afar", "AF
     axis.set_xticks(range(len(AVATARS)), AVATARS)
     axis.set_yticks(range(len(ANIMATIONS)), ANIMATIONS)
     axis.set_title(f"{title}: zero-lag r")
-figure.colorbar(image, ax=axes, label="r")
+colorbar = figure.colorbar(image, ax=axes, label="r")
 
 figure, axes = plt.subplots(1, 2, figsize=(14, 4), gridspec_kw={"width_ratios": [1, 3]})
 sns.barplot(
@@ -341,40 +341,21 @@ axis.tick_params(axis="x", rotation=45)
 # %%
 # facet's own landmark pipeline
 # -----------------------------
-# Compute the displacement of the 70 Zenodo clips from facet's OpenFace 2.x
-# derivatives and compare it with the study's matrices. The study's files
-# order the landmarks as brows, eyes, nose and mouth, and facet orders them by
-# index.
-#
-# .. warning::
-#
-#    In the study's files, each brow combination holds the displacement of the
-#    next combination's video: browsAll holds browsAU10, and browsAU23 holds
-#    browsAll. Compare through that shift to match each video with its own
-#    matrix.
+# Compute the displacement of the Zenodo clips from facet's OpenFace 2.x
+# derivatives and compare it with the study's matrices for the 11 single-AU
+# animations. The study's files order the landmarks as brows, eyes, nose and
+# mouth, and facet orders them by index.
 
 _DATA_CANDIDATES = (Path("../data/ds-facet"), Path("data/ds-facet"), Path("examples/data/ds-facet"))
 DATA_ROOT = next((path for path in _DATA_CANDIDATES if path.is_dir()), _DATA_CANDIDATES[0])
 own = compute_displacement_matrices(DATA_ROOT, mean_scale=False)
 
 study_order = [i - 17 for i in [*range(17, 27), *range(36, 48), *range(27, 36), *range(48, 68)]]
-study_by_name = {
-    (avatar, reference_animation(task, variant)): m for (avatar, task, variant), m in displacements.items()
-}
-combinations = ANIMATIONS[11:]
-file_of_video = {combinations[(i + 1) % 7]: combinations[i] for i in range(7)}
 rows = []
 for (avatar, task, variant), matrix in own.items():
-    video = reference_animation(task, variant)
-    reordered = matrix[:, study_order].ravel()
-    for match, label in (("as labeled", video), ("through the shift", file_of_video.get(video, video))):
-        study = study_by_name[(avatar, label)].ravel()
-        rows.append({"match": match, "video": video, "r": np.corrcoef(reordered, study)[0, 1]})
+    if variant is None:
+        study = displacements[(avatar, task, variant)].ravel()
+        r = np.corrcoef(matrix[:, study_order].ravel(), study)[0, 1]
+        rows.append({"avatar": avatar, "animation": task, "r": r})
 agreement = pd.DataFrame(rows)
-print(agreement.groupby("match").r.describe()[["count", "min", "50%"]].round(3))
-
-own_ratios = compute_expected_motion_ratios(own, mapping="region")
-own_ratios["Animation"] = own_ratios.Animation.map(
-    {animation_label(*key[1:]): reference_animation(*key[1:]) for key in own}
-)
-print(own_ratios.groupby("Animation").ratio.mean().loc[combinations].round(2))
+print(f"{len(agreement)} clips, r median {agreement.r.median():.3f}, minimum {agreement.r.min():.3f}")

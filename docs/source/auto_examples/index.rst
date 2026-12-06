@@ -601,7 +601,7 @@ examples cover all four.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example runs the analyses of Nizamoğlu, Herholz and Dobs (2026) from the command line on facet&#x27;s own detector runs, and sets the results next to the paper&#x27;s.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example reproduces the analyses of Nizamoğlu, Herholz and Dobs (2026) from the videos on: it downloads the publication stimuli, runs the detectors, fetches the rig ground truth, and sets the results next to the paper&#x27;s.">
 
 .. only:: html
 

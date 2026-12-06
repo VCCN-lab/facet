@@ -375,7 +375,7 @@ shows you how to save one.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.961 seconds)
+   **Total running time of the script:** (0 minutes 2.975 seconds)
 
 
 .. _sphx_glr_download_auto_examples_python_plot_visualization.py:

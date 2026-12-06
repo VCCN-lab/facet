@@ -118,7 +118,7 @@ because the clip starts neutral.
       checkpoint = torch.load(model_path, map_location=self.device)
     /path/to/venvs/facet/lib/python3.11/site-packages/feat/emo_detectors/ResMaskNet/resmasknet_test.py:718: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       torch.load(
-      0%|          | 0/2 [00:00<?, ?it/s]     50%|█████     | 1/2 [00:12<00:12, 12.20s/it]    100%|██████████| 2/2 [00:19<00:00,  9.44s/it]    100%|██████████| 2/2 [00:19<00:00,  9.89s/it]
+      0%|          | 0/2 [00:00<?, ?it/s]     50%|█████     | 1/2 [00:14<00:14, 14.13s/it]    100%|██████████| 2/2 [00:21<00:00, 10.21s/it]    100%|██████████| 2/2 [00:21<00:00, 10.83s/it]
     60 frames
     AUs per frame: [1, 2, 4, 5, 6, 7, 9, 10, 12, 14, 15, 17, 20, 23, 25, 26, 28]
     frame 0 AU12 intensity: 0.051
@@ -234,7 +234,7 @@ before ``end_frame``.
       checkpoint = torch.load(model_path, map_location=self.device)
     /path/to/venvs/facet/lib/python3.11/site-packages/feat/emo_detectors/ResMaskNet/resmasknet_test.py:718: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       torch.load(
-      0%|          | 0/1 [00:00<?, ?it/s]    100%|██████████| 1/1 [00:10<00:00, 10.53s/it]    100%|██████████| 1/1 [00:10<00:00, 10.64s/it]
+      0%|          | 0/1 [00:00<?, ?it/s]    100%|██████████| 1/1 [00:10<00:00, 10.42s/it]    100%|██████████| 1/1 [00:10<00:00, 10.52s/it]
     frames 20 to 40 by 2: 10 results
     frame ids: [20, 22, 24, 26, 28, 30, 32, 34, 36, 38]
 
@@ -276,7 +276,7 @@ in frames 20 and 40, on either side of the peak.
 
  .. code-block:: none
 
-    Extracting frames:   0%|          | 0/3 [00:00<?, ?it/s]    Extracting frames: 100%|██████████| 3/3 [00:00<00:00, 23.69it/s]    Extracting frames: 100%|██████████| 3/3 [00:00<00:00, 23.64it/s]
+    Extracting frames:   0%|          | 0/3 [00:00<?, ?it/s]    Extracting frames: 100%|██████████| 3/3 [00:00<00:00, 24.46it/s]    Extracting frames: 100%|██████████| 3/3 [00:00<00:00, 24.41it/s]
     wrote 3 frames: ['frame_000.png', 'frame_020.png', 'frame_040.png']
     /path/to/venvs/facet/lib/python3.11/site-packages/feat/face_detectors/Retinaface/Retinaface_test.py:70: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       pretrained_dict = torch.load(
@@ -286,9 +286,9 @@ in frames 20 and 40, on either side of the peak.
       checkpoint = torch.load(model_path, map_location=self.device)
     /path/to/venvs/facet/lib/python3.11/site-packages/feat/emo_detectors/ResMaskNet/resmasknet_test.py:718: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       torch.load(
-      0%|          | 0/1 [00:00<?, ?it/s]    100%|██████████| 1/1 [00:00<00:00,  1.35it/s]    100%|██████████| 1/1 [00:00<00:00,  1.35it/s]
-      0%|          | 0/1 [00:00<?, ?it/s]    100%|██████████| 1/1 [00:00<00:00,  1.49it/s]    100%|██████████| 1/1 [00:00<00:00,  1.48it/s]
-      0%|          | 0/1 [00:00<?, ?it/s]    100%|██████████| 1/1 [00:00<00:00,  1.50it/s]    100%|██████████| 1/1 [00:00<00:00,  1.50it/s]
+      0%|          | 0/1 [00:00<?, ?it/s]    100%|██████████| 1/1 [00:00<00:00,  1.37it/s]    100%|██████████| 1/1 [00:00<00:00,  1.36it/s]
+      0%|          | 0/1 [00:00<?, ?it/s]    100%|██████████| 1/1 [00:00<00:00,  1.54it/s]    100%|██████████| 1/1 [00:00<00:00,  1.54it/s]
+      0%|          | 0/1 [00:00<?, ?it/s]    100%|██████████| 1/1 [00:00<00:00,  1.45it/s]    100%|██████████| 1/1 [00:00<00:00,  1.45it/s]
     frame_000.png: AU12 0.034
     frame_020.png: AU12 0.859
     frame_040.png: AU12 0.923
@@ -347,7 +347,7 @@ images``. For many videos, continue with
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 44.898 seconds)
+   **Total running time of the script:** (0 minutes 46.644 seconds)
 
 
 .. _sphx_glr_download_auto_examples_python_plot_basic_au_detection.py:

@@ -193,11 +193,11 @@ print below.
 
     102 (animation, avatar pair) rows
     Animation Avatar_0 Avatar_1  pearsonr        Pairs
-         AU01      Ada   Cooper  0.975102   Ada_Cooper
-         AU01      Ada    Garry  0.954669    Ada_Garry
-         AU01      Ada      Pia  0.967837      Ada_Pia
-         AU01   Cooper    Garry  0.964630 Cooper_Garry
-         AU01   Cooper      Pia  0.971193   Cooper_Pia
+         AU01      Ada   Cooper  0.976485   Ada_Cooper
+         AU01      Ada    Garry  0.952604    Ada_Garry
+         AU01      Ada      Pia  0.968288      Ada_Pia
+         AU01   Cooper    Garry  0.962378 Cooper_Garry
+         AU01   Cooper      Pia  0.971759   Cooper_Pia
 
 
 
@@ -253,30 +253,30 @@ avatars are more alike than the rest.
     Animation                             
     AU12                0.983 0.007      6
     AU12_variant-brows  0.975 0.012      6
-    AU02                0.967 0.018      6
-    AU01                0.964 0.010      6
-    AU10                0.957 0.013      3
-    AU14                0.945 0.030      6
-    AU14_variant-brows  0.922 0.038      6
-    AU10_variant-brows  0.913 0.043      6
+    AU02                0.967 0.019      6
+    AU01                0.963 0.012      6
+    AU10                0.957 0.012      3
+    AU14                0.946 0.031      6
+    AU14_variant-brows  0.923 0.038      6
+    AU10_variant-brows  0.913 0.042      6
     AUall_variant-brows 0.899 0.041      6
     AU15_variant-brows  0.890 0.043      6
     AU04                0.888 0.055      3
-    AU23_variant-brows  0.881 0.043      6
-    AU15                0.844 0.047      6
-    AU23                0.795 0.057      6
-    AU17_variant-brows  0.788 0.136      6
-    AU06                0.728 0.080      6
-    AU17                0.716 0.195      6
-    AU07                0.585 0.200      6
+    AU23_variant-brows  0.880 0.044      6
+    AU15                0.846 0.049      6
+    AU23                0.796 0.059      6
+    AU17_variant-brows  0.787 0.137      6
+    AU06                0.725 0.086      6
+    AU17                0.717 0.194      6
+    AU07                0.588 0.200      6
                   mean   std  count
     Pairs                          
-    Ada_Cooper   0.871 0.168     16
-    Ada_Garry    0.805 0.162     17
-    Ada_Pia      0.900 0.101     17
-    Cooper_Garry 0.886 0.109     17
-    Cooper_Pia   0.909 0.075     17
-    Garry_Pia    0.826 0.140     18
+    Ada_Cooper   0.872 0.168     16
+    Ada_Garry    0.804 0.162     17
+    Ada_Pia      0.902 0.097     17
+    Cooper_Garry 0.885 0.110     17
+    Cooper_Pia   0.910 0.076     17
+    Garry_Pia    0.825 0.141     18
 
 
 
@@ -340,14 +340,14 @@ its jawline landmarks, which the matrices leave out, as
 
  .. code-block:: none
 
-    /path/to/code/facet/facet/au_detection/displacement_analysis.py:608: UserWarning: 3 of the 6 landmarks mapped to AU17 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 3.
+    /path/to/code/facet/facet/au_detection/displacement_analysis.py:747: UserWarning: 3 of the 6 landmarks mapped to AU17 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 3.
       warnings.warn(
-    AU01 Inner Brow Raiser    ratio 3.86  active 3.1513  inactive 0.8169
-    AU02 Outer Brow Raiser    ratio 3.87  active 3.1607  inactive 0.8161
-    AU04 Brow Lowerer         ratio 2.76  active 2.0524  inactive 0.7433
-    AU06 Cheek Raiser         ratio 1.32  active 1.2898  inactive 0.9753
-    AU12 Lip Corner Puller    ratio 2.91  active 2.3737  inactive 0.8168
-    AU17 Chin Raiser          ratio 2.46  active 2.2657  inactive 0.9209
+    AU01 Inner Brow Raiser    ratio 3.86  active 3.1528  inactive 0.8168
+    AU02 Outer Brow Raiser    ratio 3.88  active 3.1645  inactive 0.8158
+    AU04 Brow Lowerer         ratio 2.77  active 2.0557  inactive 0.7425
+    AU06 Cheek Raiser         ratio 1.33  active 1.2936  inactive 0.9750
+    AU12 Lip Corner Puller    ratio 2.91  active 2.3752  inactive 0.8166
+    AU17 Chin Raiser          ratio 2.47  active 2.2719  inactive 0.9205
 
 
 
@@ -365,7 +365,7 @@ heatmap among the other AU figures.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.956 seconds)
+   **Total running time of the script:** (0 minutes 1.982 seconds)
 
 
 .. _sphx_glr_download_auto_examples_python_plot_displacement_analysis.py:

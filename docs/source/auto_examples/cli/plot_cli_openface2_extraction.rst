@@ -97,7 +97,7 @@ image contains:
 
  .. code-block:: none
 
-    facet 0.1.0
+    facet 0.1.1
 
 
 
@@ -362,7 +362,7 @@ as :ref:`skipping_outputs` shows.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 39.222 seconds)
+   **Total running time of the script:** (0 minutes 39.465 seconds)
 
 
 .. _sphx_glr_download_auto_examples_cli_plot_cli_openface2_extraction.py:

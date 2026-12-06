@@ -140,7 +140,7 @@ the panels of Fig. 1B and 1D.
             axes[row, column].set_yticks(range(len(AUS)), AUS, fontsize=7)
     for axis in axes[-1]:
         axis.set_xlabel("frame")
-    figure.colorbar(image, ax=axes, label="intensity (0-1)", shrink=0.6)
+    colorbar = figure.colorbar(image, ax=axes, label="intensity (0-1)", shrink=0.6)
 
 
 
@@ -151,12 +151,6 @@ the panels of Fig. 1B and 1D.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <matplotlib.colorbar.Colorbar object at 0x7f4014606850>
 
 
 
@@ -462,7 +456,7 @@ combinations below the dashed line.
         axis.set_xticks(range(len(AVATARS)), AVATARS)
         axis.set_yticks(range(len(ANIMATIONS)), ANIMATIONS)
         axis.set_title(f"{title}: AUC")
-    figure.colorbar(image, ax=axes, label="AUC")
+    colorbar = figure.colorbar(image, ax=axes, label="AUC")
 
 
 
@@ -473,12 +467,6 @@ combinations below the dashed line.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <matplotlib.colorbar.Colorbar object at 0x7f4014256850>
 
 
 
@@ -649,7 +637,7 @@ animation, with standard errors.
         axis.set_xticks(range(len(AVATARS)), AVATARS)
         axis.set_yticks(range(len(ANIMATIONS)), ANIMATIONS)
         axis.set_title(f"{title}: zero-lag r")
-    figure.colorbar(image, ax=axes, label="r")
+    colorbar = figure.colorbar(image, ax=axes, label="r")
 
     figure, axes = plt.subplots(1, 2, figsize=(14, 4), gridspec_kw={"width_ratios": [1, 3]})
     sns.barplot(
@@ -855,23 +843,16 @@ percent.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 342-355
+.. GENERATED FROM PYTHON SOURCE LINES 342-348
 
 facet's own landmark pipeline
 -----------------------------
-Compute the displacement of the 70 Zenodo clips from facet's OpenFace 2.x
-derivatives and compare it with the study's matrices. The study's files
-order the landmarks as brows, eyes, nose and mouth, and facet orders them by
-index.
+Compute the displacement of the Zenodo clips from facet's OpenFace 2.x
+derivatives and compare it with the study's matrices for the 11 single-AU
+animations. The study's files order the landmarks as brows, eyes, nose and
+mouth, and facet orders them by index.
 
-.. warning::
-
-   In the study's files, each brow combination holds the displacement of the
-   next combination's video: browsAll holds browsAU10, and browsAU23 holds
-   browsAll. Compare through that shift to match each video with its own
-   matrix.
-
-.. GENERATED FROM PYTHON SOURCE LINES 355-381
+.. GENERATED FROM PYTHON SOURCE LINES 348-362
 
 .. code-block:: Python
 
@@ -881,26 +862,14 @@ index.
     own = compute_displacement_matrices(DATA_ROOT, mean_scale=False)
 
     study_order = [i - 17 for i in [*range(17, 27), *range(36, 48), *range(27, 36), *range(48, 68)]]
-    study_by_name = {
-        (avatar, reference_animation(task, variant)): m for (avatar, task, variant), m in displacements.items()
-    }
-    combinations = ANIMATIONS[11:]
-    file_of_video = {combinations[(i + 1) % 7]: combinations[i] for i in range(7)}
     rows = []
     for (avatar, task, variant), matrix in own.items():
-        video = reference_animation(task, variant)
-        reordered = matrix[:, study_order].ravel()
-        for match, label in (("as labeled", video), ("through the shift", file_of_video.get(video, video))):
-            study = study_by_name[(avatar, label)].ravel()
-            rows.append({"match": match, "video": video, "r": np.corrcoef(reordered, study)[0, 1]})
+        if variant is None:
+            study = displacements[(avatar, task, variant)].ravel()
+            r = np.corrcoef(matrix[:, study_order].ravel(), study)[0, 1]
+            rows.append({"avatar": avatar, "animation": task, "r": r})
     agreement = pd.DataFrame(rows)
-    print(agreement.groupby("match").r.describe()[["count", "min", "50%"]].round(3))
-
-    own_ratios = compute_expected_motion_ratios(own, mapping="region")
-    own_ratios["Animation"] = own_ratios.Animation.map(
-        {animation_label(*key[1:]): reference_animation(*key[1:]) for key in own}
-    )
-    print(own_ratios.groupby("Animation").ratio.mean().loc[combinations].round(2))
+    print(f"{len(agreement)} clips, r median {agreement.r.median():.3f}, minimum {agreement.r.min():.3f}")
 
 
 
@@ -909,19 +878,7 @@ index.
 
  .. code-block:: none
 
-                       count   min    50%
-    match                                
-    as labeled          70.0  0.17  0.993
-    through the shift   70.0  0.98  0.999
-    Animation
-    browsAll     3.23
-    browsAU10    1.82
-    browsAU12    1.87
-    browsAU14    1.76
-    browsAU15    1.70
-    browsAU17    1.42
-    browsAU23    1.61
-    Name: ratio, dtype: float64
+    42 clips, r median 0.998, minimum 0.980
 
 
 
@@ -929,7 +886,7 @@ index.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.177 seconds)
+   **Total running time of the script:** (0 minutes 5.555 seconds)
 
 
 .. _sphx_glr_download_auto_examples_python_plot_reproduce_nizamoglu2026.py:

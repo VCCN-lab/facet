@@ -186,6 +186,7 @@ axis.axvline(0, color="black", linestyle="--")
 axis.set_xlabel("lag (cells of the trace)")
 axis.set_ylabel("correlation")
 axis.set_title(clip, fontsize=10)
+figure.tight_layout()
 
 # %%
 # Expected-motion ratio

@@ -35,15 +35,6 @@
    "name": "subplots"
   }
  ],
- "shutil.copy": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "shutil",
-   "module_short": "shutil",
-   "name": "copy"
-  }
- ],
  "subprocess.run": [
   {
    "is_class": false,

@@ -85,7 +85,7 @@ for row, (source, matrices) in enumerate(sources.items()):
         axes[row, column].set_yticks(range(len(AUS)), AUS, fontsize=7)
 for axis in axes[-1]:
     axis.set_xlabel("frame")
-figure.colorbar(image, ax=axes, label="intensity (0-1)", shrink=0.6)
+colorbar = figure.colorbar(image, ax=axes, label="intensity (0-1)", shrink=0.6)
 
 # %%
 # Frame-wise classification
@@ -183,7 +183,7 @@ for axis, (detector, title) in zip(axes, (("openface", "OpenFace"), ("afar", "AF
     axis.set_xticks(range(len(AVATARS)), AVATARS)
     axis.set_yticks(range(len(ANIMATIONS)), ANIMATIONS)
     axis.set_title(f"{title}: AUC")
-figure.colorbar(image, ax=axes, label="AUC")
+colorbar = figure.colorbar(image, ax=axes, label="AUC")
 
 # %%
 # Fig. 2B and 2C give the two rates per avatar and per animation, averaged
@@ -252,7 +252,7 @@ for axis, (detector, title) in zip(axes, (("openface", "OpenFace"), ("afar", "AF
     axis.set_xticks(range(len(AVATARS)), AVATARS)
     axis.set_yticks(range(len(ANIMATIONS)), ANIMATIONS)
     axis.set_title(f"{title}: zero-lag r")
-figure.colorbar(image, ax=axes, label="r")
+colorbar = figure.colorbar(image, ax=axes, label="r")
 
 figure, axes = plt.subplots(1, 2, figsize=(14, 4), gridspec_kw={"width_ratios": [1, 3]})
 sns.barplot(
