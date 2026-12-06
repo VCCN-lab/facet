@@ -16,13 +16,20 @@ from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
 
-from .detectors import AUResult, OpenFace2Detector, OpenFace3Detector, PyAFARDetector, PyFeatDetector
+from .detectors import (
+    AFARMatlabDetector,
+    AUResult,
+    OpenFace2Detector,
+    OpenFace3Detector,
+    PyAFARDetector,
+    PyFeatDetector,
+)
 from .config import AU_NAMES, intensity_scale_max
 from ..data.bids_converter import is_bids_directory
 
 logger = logging.getLogger(__name__)
 
-DETECTOR_VERSIONS = ("openface2", "openface3", "pyafar", "pyfeat")
+DETECTOR_VERSIONS = ("openface2", "openface3", "pyafar", "pyfeat", "afar_matlab")
 
 VIDEO_EXTENSIONS = (".avi", ".mp4", ".mov", ".mkv", ".webm")
 
@@ -799,6 +806,16 @@ DETECTOR_PIPELINES = {
             "intensity (0-5 FACS scale), and rescaled intensity (0-1)."
         ),
     },
+    "afar_matlab": {
+        "Name": "AFAR",
+        "Version": "n/a",
+        "Description": (
+            "AU detection using the AFAR MATLAB toolbox (Z-Face, FETA and its AU models) through the "
+            "MATLAB Engine API; the toolbox reports no version. Produces per-frame AU probability (12 AUs, "
+            "0-1) as intensity, AU presence (0/1) derived from it at the configured intensity threshold, "
+            "and rescaled intensity (0-1), equal to the probability."
+        ),
+    },
 }
 
 
@@ -874,6 +891,7 @@ def _create_detector(detector_version, detector_config, config_overrides, extra_
         If ``detector_version`` names no known detector.
     """
     _detector_classes = {
+        "afar_matlab": AFARMatlabDetector,
         "openface2": OpenFace2Detector,
         "openface3": OpenFace3Detector,
         "pyafar": PyAFARDetector,
@@ -1117,9 +1135,10 @@ MODE_DESCRIPTIONS = {
 PROBABILITY_PRESENCE_DETECTORS = ("pyafar",)
 PROBABILITY_PRESENCE_DESCRIPTION = "AU occurrence probability (0-1) per frame"
 
-# OpenFace 3.0 and py-feat presence is 1 where the intensity is above the
-# configured intensity threshold.
-DERIVED_PRESENCE_DETECTORS = ("openface3", "pyfeat")
+# OpenFace 3.0, py-feat and AFAR (MATLAB) presence is 1 where the intensity is
+# above the configured intensity threshold. AFAR's intensity is the toolbox's
+# AU probability.
+DERIVED_PRESENCE_DETECTORS = ("openface3", "pyfeat", "afar_matlab")
 DERIVED_PRESENCE_DESCRIPTION = (
     "AU presence (0/1) per frame, derived from intensity: 1 where the AU's intensity is above the "
     "intensity threshold {threshold}, 0 elsewhere"

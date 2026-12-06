@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DETECTOR_NAMES = ["openface2", "openface3", "pyafar", "pyfeat"]
+DETECTOR_NAMES = ["openface2", "openface3", "pyafar", "pyfeat", "afar_matlab"]
 
 # Flags only py-feat reads, by their argparse destination.
 PYFEAT_ONLY_FLAGS = {"num_workers": "--num-workers", "output_size": "--output-size", "face_model": "--face-model"}
@@ -31,7 +31,7 @@ def _add_common_detect_args(parser: argparse.ArgumentParser) -> None:
         choices=DETECTOR_NAMES,
         default="openface2",
         metavar="NAME",
-        help="Detector to run: openface2, openface3, pyafar or pyfeat (default: openface2)",
+        help="Detector to run: openface2, openface3, pyafar, pyfeat or afar_matlab (default: openface2)",
     )
     parser.add_argument(
         "--output",
@@ -92,6 +92,22 @@ def _add_performance_args(parser: argparse.ArgumentParser) -> None:
     )
 
 
+def _add_afar_toolbox_arg(parser: argparse.ArgumentParser) -> None:
+    """Add ``--afar-toolbox``, the AFAR toolbox directory the afar_matlab detector runs.
+
+    Parameters
+    ----------
+    parser : argparse.ArgumentParser
+        The detection subcommand the argument is added to.
+    """
+    parser.add_argument(
+        "--afar-toolbox",
+        default=None,
+        metavar="DIR",
+        help="Directory of the AFAR MATLAB toolbox; afar_matlab only, which needs it",
+    )
+
+
 def _build_video_parser(subparsers: argparse._SubParsersAction) -> None:
     """Register the 'detect video' subcommand, which runs ``_run_detect_video``.
 
@@ -125,6 +141,7 @@ def _build_video_parser(subparsers: argparse._SubParsersAction) -> None:
         help="Process every Nth frame (default: 1)",
     )
     _add_performance_args(parser)
+    _add_afar_toolbox_arg(parser)
     parser.set_defaults(func=_run_detect_video)
 
 
@@ -152,6 +169,7 @@ def _build_images_parser(subparsers: argparse._SubParsersAction) -> None:
         metavar="N",
         help="Images per batch (default: all images in one batch)",
     )
+    _add_afar_toolbox_arg(parser)
     parser.set_defaults(func=_run_detect_images)
 
 
@@ -283,9 +301,10 @@ def _build_bids_parser(subparsers: argparse._SubParsersAction) -> None:
         choices=DETECTOR_NAMES,
         default="openface2",
         metavar="NAME",
-        help="Detector to run: openface2, openface3, pyafar or pyfeat (default: openface2)",
+        help="Detector to run: openface2, openface3, pyafar, pyfeat or afar_matlab (default: openface2)",
     )
     _add_performance_args(parser)
+    _add_afar_toolbox_arg(parser)
     parser.set_defaults(func=_run_detect_bids)
 
 
@@ -313,7 +332,7 @@ def _build_directory_parser(subparsers: argparse._SubParsersAction) -> None:
         choices=DETECTOR_NAMES,
         default="openface2",
         metavar="NAME",
-        help="Detector to run: openface2, openface3, pyafar or pyfeat (default: openface2)",
+        help="Detector to run: openface2, openface3, pyafar, pyfeat or afar_matlab (default: openface2)",
     )
     parser.add_argument(
         "--output",
@@ -334,6 +353,7 @@ def _build_directory_parser(subparsers: argparse._SubParsersAction) -> None:
         help="Overwrite existing output files (default: skip them with a warning)",
     )
     _add_performance_args(parser)
+    _add_afar_toolbox_arg(parser)
     parser.set_defaults(func=_run_detect_directory)
 
 
@@ -372,14 +392,16 @@ def _collect_extra_params(args: argparse.Namespace) -> dict:
     Returns
     -------
     dict
-        Dictionary of extra parameter overrides with keys ``output_size``
-        and/or ``detector`` when present.
+        Dictionary of extra parameter overrides with keys ``output_size``,
+        ``detector`` and/or ``toolbox_path`` when present.
     """
     extra = {}
     if getattr(args, "output_size", None) is not None:
         extra["output_size"] = args.output_size
     if getattr(args, "face_model", None) is not None:
         extra["detector"] = args.face_model
+    if getattr(args, "afar_toolbox", None) is not None:
+        extra["toolbox_path"] = args.afar_toolbox
     return extra
 
 
@@ -500,11 +522,36 @@ def _run_detect_images(args: argparse.Namespace) -> int:
     results = detect_aus_from_images(
         image_paths=list(args.images),
         detector=args.detector,
+        config=_afar_images_config(args),
         batch_size=args.batch_size,
         output_path=args.output,
     )
     print(f"Detected AUs in {len(results)} images")
     return 0
+
+
+def _afar_images_config(args: argparse.Namespace):
+    """Return the AFAR configuration with the toolbox of ``--afar-toolbox``, or None without it.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        The parsed command, for ``afar_toolbox``.
+
+    Returns
+    -------
+    DetectorConfig or None
+        ``AFAR_MATLAB_CONFIG`` with ``extra_params["toolbox_path"]`` set, or
+        None, which leaves the detector's own preset in force.
+    """
+    if args.afar_toolbox is None:
+        return None
+    from dataclasses import replace
+
+    from facet.au_detection.config import AFAR_MATLAB_CONFIG
+
+    extra_params = {**AFAR_MATLAB_CONFIG.extra_params, "toolbox_path": args.afar_toolbox}
+    return replace(AFAR_MATLAB_CONFIG, extra_params=extra_params)
 
 
 def _run_dataset_download(args: argparse.Namespace) -> int:
@@ -531,6 +578,59 @@ def _run_dataset_download(args: argparse.Namespace) -> int:
         result = download_publication_stimuli(save_dir=args.output, convert_to_bids=False)
 
     print(f"Downloaded publication stimuli to {result}")
+    return 0
+
+
+def _build_dataset_reference_parser(subparsers: argparse._SubParsersAction) -> None:
+    """Register the 'dataset reference' subcommand, which runs ``_run_dataset_reference``.
+
+    Parameters
+    ----------
+    subparsers : argparse._SubParsersAction
+        The subcommand group the parser is added to.
+    """
+    parser = subparsers.add_parser(
+        "reference",
+        help="Fetch the publication's reference results and rig ground truth from GitHub",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("data/AU_detection_MH_project"),
+        metavar="DIR",
+        help="Empty or absent directory the reference dataset is placed in "
+        "(default: ./data/AU_detection_MH_project)",
+    )
+    parser.add_argument(
+        "--bids-dir",
+        type=Path,
+        default=None,
+        metavar="PATH",
+        help="BIDS dataset to write the rig ground truth into, under derivatives/groundtruth (default: none)",
+    )
+    parser.set_defaults(func=_run_dataset_reference)
+
+
+def _run_dataset_reference(args: argparse.Namespace) -> int:
+    """Fetch the reference dataset of the publication and, with ``--bids-dir``, write its rig ground truth.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        The parsed command, for ``output`` and ``bids_dir``.
+
+    Returns
+    -------
+    int
+        Exit code: 0.
+    """
+    from facet.data import reference
+
+    dataset = reference.fetch_reference_analysis(args.output)
+    print(f"Fetched the reference results of the publication to {dataset}")
+    if args.bids_dir is not None:
+        count = reference.convert_reference_to_bids(dataset, args.bids_dir)
+        print(f"Wrote the rig ground truth of {count} clips to {args.bids_dir / 'derivatives' / 'groundtruth'}")
     return 0
 
 
@@ -592,6 +692,13 @@ def _build_displacement_parser(subparsers: argparse._SubParsersAction) -> None:
         dest="mean_scale",
         action="store_false",
         help="Skip dividing each clip's displacement matrix by its own mean",
+    )
+    parser.add_argument(
+        "--mapping",
+        default="facs",
+        choices=["facs", "region"],
+        help="Landmark map of each recording's expected-motion ratio: 'facs', the landmarks each AU moves "
+        "in FACS, or 'region', the brow and mouth regions of the publication (default: facs)",
     )
     parser.add_argument(
         "--output",
@@ -828,9 +935,11 @@ def _run_analyze_displacement(args: argparse.Namespace) -> int:
     """Compute each clip's landmark displacement matrix and the group summary from BIDS derivatives.
 
     Writes one displacement TSV per clip, a heatmap PNG per clip with
-    ``--plot``, and ``group_summary.json``, whose ``n_clips`` counts the
-    clips analyzed. A clip whose landmarks or head pose hold no value in
-    any frame, or whose reference frame holds NaN, is left out by
+    ``--plot``, ``group_summary.json``, whose ``n_clips`` counts the clips
+    analyzed, and ``expected_motion_ratios.tsv``, the expected-motion ratio
+    of each recording over the AUs its animation moves, under ``--mapping``.
+    A clip whose landmarks or head pose hold no value in any frame, or whose
+    reference frame holds NaN, is left out by
     :func:`~facet.au_detection.displacement_analysis.compute_displacement_matrices`
     with a warning naming it.
 
@@ -838,8 +947,8 @@ def _run_analyze_displacement(args: argparse.Namespace) -> int:
     ----------
     args : argparse.Namespace
         The parsed command, for ``bids_dir``, ``detector``,
-        ``reference_frame``, ``mean_scale``, ``output``, ``plot`` and
-        ``overwrite``.
+        ``reference_frame``, ``mean_scale``, ``mapping``, ``output``,
+        ``plot`` and ``overwrite``.
 
     Returns
     -------
@@ -858,7 +967,8 @@ def _run_analyze_displacement(args: argparse.Namespace) -> int:
     Warns
     -----
     UserWarning
-        Naming each clip left out, and each existing output file kept when
+        Naming each clip left out, each recording whose task names no AU
+        set the map covers, and each existing output file kept when
         ``overwrite`` is off.
     """
     from facet.au_detection.displacement_analysis import compute_displacement_matrices
@@ -904,7 +1014,71 @@ def _run_analyze_displacement(args: argparse.Namespace) -> int:
             json.dump(nan_to_none(summary), f, indent=2, allow_nan=False)
         print(f"Group summary saved to {summary_path}")
 
+    _save_expected_motion_ratios(matrices, getattr(args, "mapping", "facs"), output_dir, overwrite)
     return 0
+
+
+def _au_set_in_map(task: str, variant, mapping: str) -> bool:
+    """Return whether a recording's task names an AU set whose AUs all have landmarks in a map.
+
+    Parameters
+    ----------
+    task : str
+        Task label, e.g. ``"AU12"``.
+    variant : str or None
+        Variant label.
+    mapping : str
+        ``"facs"`` or ``"region"``.
+
+    Returns
+    -------
+    bool
+        True for ``AU<n>``, optionally with the ``brows`` variant, and
+        ``AUall`` with the ``brows`` variant, when the map covers every AU.
+    """
+    from facet.au_detection.displacement_analysis import REGION_LANDMARK_MAPPING, animation_au_ids
+    from facet.au_detection.landmarks import AU_LANDMARK_MAPPING
+
+    single = re.fullmatch(r"AU\d+", task) is not None
+    if variant not in (None, "brows") or not (single or (task == "AUall" and variant == "brows")):
+        return False
+    covered = REGION_LANDMARK_MAPPING if mapping == "region" else AU_LANDMARK_MAPPING
+    return all(au_id in covered for au_id in animation_au_ids(task, variant))
+
+
+def _save_expected_motion_ratios(matrices: dict, mapping: str, output_dir: Path, overwrite: bool) -> None:
+    """Write the expected-motion ratio of each recording whose AU set the map covers.
+
+    Parameters
+    ----------
+    matrices : dict
+        (subject, task, variant) to displacement matrix.
+    mapping : str
+        ``"facs"`` or ``"region"``.
+    output_dir : Path
+        Directory ``expected_motion_ratios.tsv`` is written to.
+    overwrite : bool
+        True to replace an existing file.
+
+    Warns
+    -----
+    UserWarning
+        Naming the recordings left out, whose task names no AU set the map
+        covers.
+    """
+    from facet.au_detection.displacement_analysis import animation_label, compute_expected_motion_ratios
+
+    covered = {key: matrix for key, matrix in matrices.items() if _au_set_in_map(key[1], key[2], mapping)}
+    left_out = sorted(f"sub-{s}_task-{animation_label(t, v)}" for s, t, v in matrices if (s, t, v) not in covered)
+    if left_out:
+        warnings.warn(
+            f"{', '.join(left_out)}: the task names no AU set the {mapping} map covers. These recordings get "
+            f"no expected-motion ratio.",
+            UserWarning,
+        )
+    if covered:
+        table = compute_expected_motion_ratios(covered, mapping=mapping)
+        _write_analysis_tsv(table, output_dir / "expected_motion_ratios.tsv", overwrite)
 
 
 def _run_dataset_create(args: argparse.Namespace) -> int:
@@ -999,11 +1173,14 @@ def build_parser() -> argparse.ArgumentParser:
     _build_bids_parser(detect_subparsers)
     _build_directory_parser(detect_subparsers)
 
-    dataset_parser = subparsers.add_parser("dataset", help="Download, create or convert a dataset")
+    dataset_parser = subparsers.add_parser(
+        "dataset", help="Download, create or convert a dataset, or fetch the reference results"
+    )
     dataset_subparsers = dataset_parser.add_subparsers(title="actions", dest="action")
     _build_dataset_download_parser(dataset_subparsers)
     _build_dataset_create_parser(dataset_subparsers)
     _build_dataset_convert_parser(dataset_subparsers)
+    _build_dataset_reference_parser(dataset_subparsers)
 
     analyze_parser = subparsers.add_parser("analyze", help="Analyze the derivatives of a BIDS dataset")
     analyze_subparsers = analyze_parser.add_subparsers(title="analysis type", dest="analysis_type")
@@ -1011,6 +1188,7 @@ def build_parser() -> argparse.ArgumentParser:
     _build_temporal_parser(analyze_subparsers)
     _build_compare_parser(analyze_subparsers)
     _build_metrics_parser(analyze_subparsers)
+    _build_alignment_parser(analyze_subparsers)
 
     return parser
 
@@ -1080,6 +1258,42 @@ def main() -> None:
     sys.exit(args.func(args))
 
 
+def _frame_unit_error(args: argparse.Namespace):
+    """Return the usage error of ``analyze metrics`` options that need each other, or None.
+
+    The rig ground truth is scored frame by frame, and the frame unit needs
+    it. The two thresholds apply to frame scoring alone.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Parsed command-line arguments.
+
+    Returns
+    -------
+    str or None
+        A message naming the option given without its counterpart, or None.
+    """
+    unit = getattr(args, "unit", None)
+    if unit is None:
+        return None
+    if args.truth == "rig" and unit != "frame":
+        return "--truth rig scores frame by frame and needs --unit frame."
+    if unit == "frame" and args.truth != "rig":
+        return "--unit frame scores each frame against a rig ground truth and needs --truth rig."
+    given = [
+        flag
+        for flag, value in (
+            ("--truth-threshold", args.truth_threshold),
+            ("--prediction-threshold", args.prediction_threshold),
+        )
+        if value is not None
+    ]
+    if unit == "clip" and given:
+        return f"{', '.join(given)} applies to --unit frame alone."
+    return None
+
+
 def _usage_error(args: argparse.Namespace):
     """Return the usage error a parsed command holds, or None.
 
@@ -1098,6 +1312,11 @@ def _usage_error(args: argparse.Namespace):
     refused = _pyfeat_only_flags_given(args)
     if refused:
         return f"{', '.join(refused)} is read by py-feat only and cannot be used with --detector {args.detector}."
+    if getattr(args, "afar_toolbox", None) is not None and args.detector != "afar_matlab":
+        return f"--afar-toolbox is read by afar_matlab only and cannot be used with --detector {args.detector}."
+    unit_error = _frame_unit_error(args)
+    if unit_error is not None:
+        return unit_error
     onset = getattr(args, "onset_threshold", None)
     offset = getattr(args, "offset_threshold", None)
     if onset is not None and offset is not None and offset > onset:
@@ -1121,8 +1340,10 @@ _BROW_AUS = (1, 2, 4)
 
 # Truth sources ``analyze metrics`` reads, each selected by name.
 # ``task-labels`` takes the animated action unit from the task label, a
-# naming convention of the publication clips.
-_TRUTH_SOURCES = ("task-labels",)
+# naming convention of the publication clips. ``rig`` reads each frame's rig
+# activation from derivatives/groundtruth, as ``facet dataset reference``
+# writes it.
+_TRUTH_SOURCES = ("task-labels", "rig")
 
 # The task labels ``task-labels`` reads: ``AU<n>`` and ``AUall``.
 _AU_TASK_LABEL = re.compile(r"AU(\d+|all)")
@@ -2245,8 +2466,30 @@ def _build_metrics_parser(subparsers: argparse._SubParsersAction) -> None:
         default="task-labels",
         choices=list(_TRUTH_SOURCES),
         help="Source of the ground truth; 'task-labels' reads the AUs each clip animated from its "
-        "task entity, plus AU1, AU2 and AU4 for variant-brows, as the publication clips encode them "
+        "task entity, plus AU1, AU2 and AU4 for variant-brows, as the publication clips encode them; "
+        "'rig' reads each frame's rig activation from derivatives/groundtruth and needs --unit frame "
         "(default: task-labels)",
+    )
+    parser.add_argument(
+        "--unit",
+        default="clip",
+        choices=["clip", "frame"],
+        help="What one observation is: 'clip' scores each AU over the clips; 'frame' scores each video "
+        "over all its frames and AUs, as the publication does, and needs --truth rig (default: clip)",
+    )
+    parser.add_argument(
+        "--truth-threshold",
+        type=float,
+        default=None,
+        metavar="X",
+        help="Rig activation above which a cell counts as active; --unit frame only (default: 0.2)",
+    )
+    parser.add_argument(
+        "--prediction-threshold",
+        type=float,
+        default=None,
+        metavar="X",
+        help="Rescaled intensity above which a cell counts as detected; --unit frame only (default: 0.2)",
     )
     parser.add_argument(
         "--min-frames",
@@ -2330,7 +2573,9 @@ _METRICS_COLUMNS = ["au_id", "au_name", "n_clips", "positives", "f1", "precision
 def _run_analyze_metrics(args: argparse.Namespace) -> int:
     """Score a detector's derivatives against the animated ground truth.
 
-    The ``task-labels`` truth source reads each clip's animated AU from its
+    With ``--unit frame``, :func:`_run_frame_metrics` scores each video
+    against its rig ground truth. The ``task-labels`` truth source reads
+    each clip's animated AU from its
     task label, ``task-AU<n>`` or ``task-AUall``. A clip with another task
     label ends the run before any output is written. Each AU is scored over
     the clips with a presence value for it; a clip without one is left out
@@ -2357,6 +2602,9 @@ def _run_analyze_metrics(args: argparse.Namespace) -> int:
     """
     from facet.au_detection.bids_processing import discover_derivative_clips
     from facet.au_detection.metrics import AUMetrics
+
+    if args.unit == "frame":
+        return _run_frame_metrics(args)
 
     derivatives = args.bids_dir / "derivatives" / f"facet-{args.detector}"
     clips = discover_derivative_clips(derivatives, subjects=args.subjects)
@@ -2590,6 +2838,355 @@ def _au_metric_rows(metrics, truth, predicted, scores, scorable: list) -> list:
             }
         )
     return rows
+
+
+# ---------------------------------------------------------------------------
+# analyze metrics --unit frame and analyze alignment
+#
+# Both pair each clip's rescaled intensities with its rig ground truth under
+# derivatives/groundtruth, as facet dataset reference writes it.
+# ---------------------------------------------------------------------------
+
+_RIG_SUFFIX = "_desc-rig_beh.tsv"
+_FRAME_METRIC_KEYS = ["TP", "FP", "TN", "FN", "TPR", "FPR", "F1", "AUC"]
+
+
+def _rig_truth_paths(bids_dir: Path) -> dict:
+    """Return each clip's rig ground-truth table under ``derivatives/groundtruth``, by stem.
+
+    Parameters
+    ----------
+    bids_dir : Path
+        Root of the BIDS dataset.
+
+    Returns
+    -------
+    dict of str to Path
+        The clip's filename up to ``_desc-`` to its rig table.
+    """
+    root = bids_dir / "derivatives" / "groundtruth"
+    paths = list(root.glob(f"sub-*/beh/*{_RIG_SUFFIX}")) + list(root.glob(f"sub-*/ses-*/beh/*{_RIG_SUFFIX}"))
+    return {path.name[: -len(_RIG_SUFFIX)]: path for path in sorted(paths)}
+
+
+def _rig_pairs(args: argparse.Namespace):
+    """Pair each detector clip's rescaled intensities with its rig ground truth.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        The parsed command, for ``bids_dir``, ``detector`` and ``subjects``.
+
+    Returns
+    -------
+    list of tuple or None
+        ``(stem, truth, prediction)`` per clip with a rig table, both tables
+        indexed by ``frame_id``; None, after printing why, when there is no
+        ground truth, no derivative, or no clip with both.
+
+    Warns
+    -----
+    UserWarning
+        Naming each detector clip without a rig table, which is left out.
+    """
+    from facet.au_detection.bids_processing import discover_derivative_clips
+
+    truth_paths = _rig_truth_paths(args.bids_dir)
+    if not truth_paths:
+        print(
+            f"No rig ground truth under {args.bids_dir / 'derivatives' / 'groundtruth'}. Write it with "
+            f"facet dataset reference --bids-dir {args.bids_dir}."
+        )
+        return None
+    derivatives = args.bids_dir / "derivatives" / f"facet-{args.detector}"
+    clips = discover_derivative_clips(derivatives, subjects=args.subjects)
+    if not clips:
+        print(f"No {args.detector} derivatives found under {derivatives}.")
+        return None
+    pairs = []
+    for _, stem, beh in clips:
+        if stem not in truth_paths:
+            warnings.warn(f"Clip {stem} has no rig ground truth and is left out.", UserWarning)
+            continue
+        truth = pd.read_csv(truth_paths[stem], sep="\t").set_index("frame_id")
+        prediction = pd.read_csv(beh / f"{stem}_desc-intensityRescaled_beh.tsv", sep="\t").set_index("frame_id")
+        pairs.append((stem, truth, prediction))
+    if not pairs:
+        print(f"No {args.detector} clip has a rig ground truth to compare with.")
+        return None
+    return pairs
+
+
+def _shared_aus(pairs: list) -> list:
+    """Return the AUs of the rig ground truth that every prediction reports, warning about the others.
+
+    Parameters
+    ----------
+    pairs : list of tuple
+        ``(stem, truth, prediction)`` per clip.
+
+    Returns
+    -------
+    list of str
+        AU column names, in the order of the first rig table.
+
+    Warns
+    -----
+    UserWarning
+        Naming the rig AUs some prediction does not report, which are left
+        out.
+    """
+    rig_aus = [column for column in pairs[0][1].columns if column.startswith("AU")]
+    shared = [au for au in rig_aus if all(_has_values(prediction, au) for _, _, prediction in pairs)]
+    missing = [au for au in rig_aus if au not in shared]
+    if missing:
+        warnings.warn(
+            f"The {', '.join(missing)} rig ground truth has no prediction in every clip and is left out.",
+            UserWarning,
+        )
+    return shared
+
+
+def _clip_cells(stem: str, truth, prediction, aus: list) -> tuple:
+    """Return a clip's truth and prediction over the frames both tables hold, warning about the rest.
+
+    Parameters
+    ----------
+    stem : str
+        The clip's filename up to ``_desc-``.
+    truth, prediction : pandas.DataFrame
+        Indexed by ``frame_id``.
+    aus : list of str
+        AU columns to keep.
+
+    Returns
+    -------
+    tuple of pandas.DataFrame
+        The two tables over the shared frames and ``aus``.
+
+    Warns
+    -----
+    UserWarning
+        When the two tables cover different frames, naming the clip.
+    """
+    frames = truth.index.intersection(prediction.index)
+    if len(frames) != len(truth.index) or len(frames) != len(prediction.index):
+        warnings.warn(
+            f"Clip {stem}: the ground truth covers {len(truth.index)} frames and the prediction "
+            f"{len(prediction.index)}; the {len(frames)} frames both cover are compared.",
+            UserWarning,
+        )
+    return truth.loc[frames, aus], prediction.loc[frames, aus]
+
+
+def _clip_entities(stem: str) -> dict:
+    """Return a clip's subject, task and variant from its filename stem.
+
+    Parameters
+    ----------
+    stem : str
+        The clip's filename up to ``_desc-``.
+
+    Returns
+    -------
+    dict
+        ``clip``, ``subject``, ``task`` and ``variant``, None where absent.
+    """
+    entities = dict(part.split("-", 1) for part in stem.split("_") if "-" in part)
+    return {
+        "clip": stem,
+        "subject": entities.get("sub"),
+        "task": entities.get("task"),
+        "variant": entities.get("variant"),
+    }
+
+
+def _run_frame_metrics(args: argparse.Namespace) -> int:
+    """Score each video's frames and AUs against its rig ground truth.
+
+    Each clip is scored with
+    :func:`~facet.au_detection.metrics.frame_classification_metrics` over
+    the AUs both sides report, on the rescaled intensities. Writes
+    ``frame_metrics.tsv``, one row per video, and ``summary.json``.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        The parsed command, for ``bids_dir``, ``detector``, ``subjects``,
+        ``truth_threshold``, ``prediction_threshold``, ``output`` and
+        ``overwrite``.
+
+    Returns
+    -------
+    int
+        Exit code: 0; 1, after printing why, when no clip pairs with a rig
+        ground truth.
+    """
+    from facet.au_detection.metrics import frame_classification_metrics
+
+    pairs = _rig_pairs(args)
+    if pairs is None:
+        return 1
+    aus = _shared_aus(pairs)
+    truth_threshold = 0.2 if args.truth_threshold is None else args.truth_threshold
+    prediction_threshold = 0.2 if args.prediction_threshold is None else args.prediction_threshold
+    rows = []
+    for stem, truth, prediction in pairs:
+        truth_cells, prediction_cells = _clip_cells(stem, truth, prediction, aus)
+        scores = frame_classification_metrics(truth_cells, prediction_cells, truth_threshold, prediction_threshold)
+        rows.append({**_clip_entities(stem), **scores})
+    table = pd.DataFrame(rows, columns=["clip", "subject", "task", "variant", *_FRAME_METRIC_KEYS])
+    summary = {
+        "detector": args.detector,
+        "truth": "rig",
+        "unit": "frame",
+        "truth_threshold": truth_threshold,
+        "prediction_threshold": prediction_threshold,
+        "n_clips": len(table),
+        "aus": aus,
+        **{f"mean_{key}": float(table[key].mean()) for key in ("TPR", "FPR", "F1", "AUC")},
+    }
+    output_dir = args.output or args.bids_dir / "derivatives" / f"facet-metrics-{args.detector}"
+    _write_analysis_tsv(table, output_dir / "frame_metrics.tsv", args.overwrite)
+    _write_analysis_json(summary, output_dir / "summary.json", args.overwrite)
+    print(
+        f"Scored {args.detector} frame by frame over {len(table)} clips against the rig; results in {output_dir}"
+    )
+    return 0
+
+
+def _build_alignment_parser(subparsers: argparse._SubParsersAction) -> None:
+    """Register the 'analyze alignment' subcommand, which runs ``_run_analyze_alignment``.
+
+    Parameters
+    ----------
+    subparsers : argparse._SubParsersAction
+        The subcommand group the parser is added to.
+    """
+    parser = subparsers.add_parser(
+        "alignment",
+        help="Correlate a detector's output with the rig ground truth over time",
+    )
+    _add_bids_dir_arg(parser)
+    _add_detector_arg(parser, "correlate")
+    _add_subjects_arg(parser, "correlate")
+    parser.add_argument(
+        "--max-lag",
+        type=_frame_count_or_zero,
+        default=None,
+        metavar="N",
+        help="Largest lag in the profiles, in cells of the trace (default: a quarter of the trace)",
+    )
+    _add_analysis_output_args(parser, "facet-alignment-<detector>")
+    parser.set_defaults(func=_run_analyze_alignment)
+
+
+def _frame_count_or_zero(value: str) -> int:
+    """Parse a whole number of at least 0 for an argparse option.
+
+    Parameters
+    ----------
+    value : str
+        The option's value.
+
+    Returns
+    -------
+    int
+        The number.
+
+    Raises
+    ------
+    argparse.ArgumentTypeError
+        If the value is not a whole number of at least 0.
+    """
+    if not value.isdigit():
+        raise argparse.ArgumentTypeError(f"expected a whole number of at least 0, got {value!r}")
+    return int(value)
+
+
+def _has_variance(truth, prediction) -> bool:
+    """Return whether two tables both vary over the cells they both hold a value for.
+
+    Parameters
+    ----------
+    truth, prediction : pandas.DataFrame
+        Frames by AUs.
+
+    Returns
+    -------
+    bool
+        False when either is constant over the shared cells.
+    """
+    truth_values, prediction_values = truth.to_numpy(dtype=float), prediction.to_numpy(dtype=float)
+    shared = ~np.isnan(truth_values) & ~np.isnan(prediction_values)
+    return all(
+        values.size > 0 and values.max() > values.min()
+        for values in (truth_values[shared], prediction_values[shared])
+    )
+
+
+def _run_analyze_alignment(args: argparse.Namespace) -> int:
+    """Correlate each video's prediction with its rig ground truth at every lag.
+
+    Each clip is correlated with
+    :func:`~facet.au_detection.temporal.cross_correlation_with_truth` over
+    the AUs both sides report, on the rescaled intensities. Writes
+    ``alignment.tsv`` with each video's zero-lag correlation,
+    ``lag_profiles.tsv`` with every lag, and ``summary.json``.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        The parsed command, for ``bids_dir``, ``detector``, ``subjects``,
+        ``max_lag``, ``output`` and ``overwrite``.
+
+    Returns
+    -------
+    int
+        Exit code: 0; 1, after printing why, when no clip pairs with a rig
+        ground truth or every paired clip is left out.
+
+    Warns
+    -----
+    UserWarning
+        Naming each clip whose truth or prediction has no variance, which
+        leaves its correlation undefined and is left out.
+    """
+    from facet.au_detection.temporal import cross_correlation_with_truth
+
+    pairs = _rig_pairs(args)
+    if pairs is None:
+        return 1
+    aus = _shared_aus(pairs)
+    rows, profiles = [], []
+    for stem, truth, prediction in pairs:
+        truth_cells, prediction_cells = _clip_cells(stem, truth, prediction, aus)
+        if not _has_variance(truth_cells, prediction_cells):
+            warnings.warn(
+                f"Clip {stem}: the truth or the prediction has no variance; it is left out.", UserWarning
+            )
+            continue
+        lags, correlation = cross_correlation_with_truth(truth_cells, prediction_cells, max_lag=args.max_lag)
+        rows.append({**_clip_entities(stem), "r": float(correlation[lags == 0][0])})
+        profiles.append(pd.DataFrame({"clip": stem, "lag": lags, "correlation": correlation}))
+    if not rows:
+        print("Every clip is left out, and no alignment was computed.")
+        return 1
+    table = pd.DataFrame(rows, columns=["clip", "subject", "task", "variant", "r"])
+    summary = {
+        "detector": args.detector,
+        "n_clips": len(table),
+        "aus": aus,
+        "max_lag": args.max_lag,
+        "mean_r": float(table["r"].mean()),
+        "median_r": float(table["r"].median()),
+    }
+    output_dir = args.output or args.bids_dir / "derivatives" / f"facet-alignment-{args.detector}"
+    _write_analysis_tsv(table, output_dir / "alignment.tsv", args.overwrite)
+    _write_analysis_tsv(pd.concat(profiles, ignore_index=True), output_dir / "lag_profiles.tsv", args.overwrite)
+    _write_analysis_json(summary, output_dir / "summary.json", args.overwrite)
+    print(f"Correlated {args.detector} with the rig over {len(table)} clips; results in {output_dir}")
+    return 0
 
 
 if __name__ == "__main__":

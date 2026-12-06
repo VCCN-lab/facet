@@ -11,6 +11,7 @@ from typing import List, Optional, Union, Dict
 import numpy as np
 
 from .detectors import (
+    AFARMatlabDetector,
     AUDetector,
     AUResult,
     OpenFace2Detector,
@@ -54,9 +55,12 @@ def _create_detector(
         return PyAFARDetector(config)
     elif name == "pyfeat":
         return PyFeatDetector(config)
+    elif name == "afar_matlab":
+        return AFARMatlabDetector(config)
     else:
         raise ValueError(
-            f"Unknown detector {name!r}; must be one of 'openface', 'openface2', 'openface3', 'pyafar', 'pyfeat'."
+            f"Unknown detector {name!r}; must be one of 'openface', 'openface2', 'openface3', 'pyafar', "
+            f"'pyfeat', 'afar_matlab'."
         )
 
 
@@ -172,7 +176,7 @@ def detect_aus_from_video(
     video_path : str or Path
         Path to video file.
     detector : str or AUDetector
-        Detector name ('openface' or 'openface2', 'openface3', 'pyafar', 'pyfeat')
+        Detector name ('openface' or 'openface2', 'openface3', 'pyafar', 'pyfeat', 'afar_matlab')
         or detector instance.
     config : DetectorConfig or None
         Configuration for a detector given by name. It replaces all of the

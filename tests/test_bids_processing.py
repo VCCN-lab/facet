@@ -48,9 +48,9 @@ CLIP = "sub-Ada_task-AU12_recording-video_beh.avi"
 STEM = "sub-Ada_task-AU12_recording-video_beh"
 N_FRAMES = 3
 
-NATIVE_SCALE = {"openface2": 5.0, "openface3": 1.0, "pyafar": 5.0, "pyfeat": 1.0}
+NATIVE_SCALE = {"openface2": 5.0, "openface3": 1.0, "pyafar": 5.0, "pyfeat": 1.0, "afar_matlab": 1.0}
 INTENSITY_UNITS = {5.0: "FACS (0-5)", 1.0: "0-1"}
-PIPELINE_NAMES = {"openface2": "OpenFace", "openface3": "OpenFace 3.0", "pyfeat": "py-feat"}
+PIPELINE_NAMES = {"openface2": "OpenFace", "openface3": "OpenFace 3.0", "pyfeat": "py-feat", "afar_matlab": "AFAR"}
 LANDMARK_POINTS = {"openface2": 68, "openface3": 98, "pyafar": 468, "pyfeat": 68}
 HEADPOSE_UNITS = {"openface2": "radians", "openface3": "radians", "pyafar": "degrees", "pyfeat": "degrees"}
 PRESENCE_UNITS = {
@@ -69,7 +69,8 @@ EMOTION_UNITS = {
     "openface3": {**{f"emotion_logit_{index}": "logit" for index in range(8)}, "emotion_index": "index"},
     "pyfeat": {name: "probability (0-1)" for name in NAMED_EMOTIONS},
 }
-DETECTORS = sorted(NATIVE_SCALE)
+# Detectors whose output carries landmarks and head pose, as _detector_results builds it
+DETECTORS = sorted(LANDMARK_POINTS)
 
 # ============================================================================
 # Fixtures and stand-ins
@@ -210,6 +211,7 @@ class _FakeDetectorClass:
 
 
 _DETECTOR_CLASS_NAMES = {
+    "afar_matlab": "AFARMatlabDetector",
     "openface2": "OpenFace2Detector",
     "openface3": "OpenFace3Detector",
     "pyfeat": "PyFeatDetector",
@@ -502,6 +504,25 @@ def test_process_bids_openface_writes_derivatives(bids_dataset, fake_detector):
     assert summary["videos_processed"] == 4
     assert summary["subjects"] == ["Ada", "Cooper"]
     assert len(summary["output_files"]) == 12
+
+
+def test_afar_matlab_outputs_describe_probabilities_and_derived_presence(tmp_path):
+    """Verify AFAR's probabilities are written as 0-1 intensity, with presence derived at the threshold.
+
+    The toolbox reports AUs alone, so only the three AU tables are written.
+    """
+    _write_directory_video_outputs(_au_only_results(), tmp_path / CLIP, tmp_path, "afar_matlab", False, 0.5)
+
+    presence = json.loads((tmp_path / f"{STEM}_desc-presence_beh.json").read_text())
+    intensity = json.loads((tmp_path / f"{STEM}_desc-intensity_beh.json").read_text())
+
+    assert "intensity threshold 0.5" in presence["Description"]
+    assert intensity["Columns"]["AU01"]["Units"] == "0-1"
+    assert sorted(path.name[len(STEM) + 1 :] for path in tmp_path.glob("*.tsv")) == [
+        "desc-intensityRescaled_beh.tsv",
+        "desc-intensity_beh.tsv",
+        "desc-presence_beh.tsv",
+    ]
 
 
 @pytest.mark.parametrize("fake_detector", ["openface2"], indirect=True)

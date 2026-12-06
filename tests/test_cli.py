@@ -1,9 +1,10 @@
 """Tests for the command-line interface.
 
-Covers what ``analyze temporal``, ``analyze compare`` and ``analyze metrics``
-parse to and write, the clips ``analyze displacement`` leaves out, the frame
-ids ``detect images`` writes, the input ``facet detect`` refuses, and running
-the module with ``python -m``. The analyses read derivatives and need no
+Covers what ``analyze temporal``, ``analyze compare``, ``analyze metrics`` and
+``analyze alignment`` parse to and write, the clips ``analyze displacement``
+leaves out and its ratio table, ``dataset reference``, the frame ids
+``detect images`` writes, the input ``facet detect`` refuses, and running the
+module with ``python -m``. The analyses read derivatives and need no
 detector installed. A BIDS dataset or a directory holding no video ends
 ``detect`` with an error. A flag that only py-feat reads is refused for the
 other detectors, with an error naming the flag, before any detection runs.
@@ -21,14 +22,18 @@ import pandas as pd
 import pytest
 from matplotlib.figure import Figure
 from scipy import stats
+from scipy.io import savemat
 
 from facet import cli
 from facet.au_detection import api, bids_processing, displacement_analysis
 from facet.au_detection.bids_processing import discover_derivative_clips, read_au_results
 from facet.au_detection.config import DetectorConfig
 from facet.au_detection.detectors import AUResult
-from facet.au_detection.temporal import TemporalAUAnalyzer
+from facet.au_detection.displacement_analysis import compute_displacement_matrices, compute_expected_motion_ratios
+from facet.au_detection.metrics import frame_classification_metrics
+from facet.au_detection.temporal import TemporalAUAnalyzer, cross_correlation_with_truth
 from facet.cli import build_parser
+from facet.data import reference
 
 _AUS = (1, 2, 6, 12)
 
@@ -932,6 +937,7 @@ _REQUIRED = {
     "temporal": ["--bids-dir", "ds"],
     "compare": ["--bids-dir", "ds", "--detectors", "openface2", "pyfeat"],
     "metrics": ["--bids-dir", "ds"],
+    "alignment": ["--bids-dir", "ds"],
 }
 
 _DEFAULTS = {
@@ -962,7 +968,18 @@ _DEFAULTS = {
         "detector": "openface2",
         "subjects": None,
         "truth": "task-labels",
+        "unit": "clip",
+        "truth_threshold": None,
+        "prediction_threshold": None,
         "min_frames": 1,
+        "output": None,
+        "overwrite": False,
+    },
+    "alignment": {
+        "bids_dir": Path("ds"),
+        "detector": "openface2",
+        "subjects": None,
+        "max_lag": None,
         "output": None,
         "overwrite": False,
     },
@@ -1014,9 +1031,9 @@ def test_analysis_options_convert_their_values():
 
 
 def test_every_detector_and_only_those_are_accepted():
-    """Verify each of the four detectors parses for temporal and metrics, and another is a usage error."""
-    for analysis in ("temporal", "metrics"):
-        for detector in ("openface2", "openface3", "pyafar", "pyfeat"):
+    """Verify each of the five detectors parses for every analysis, and another is a usage error."""
+    for analysis in ("temporal", "metrics", "alignment"):
+        for detector in ("openface2", "openface3", "pyafar", "pyfeat", "afar_matlab"):
             assert _settings(analysis, "--detector", detector)["detector"] == detector
         with pytest.raises(SystemExit):
             _settings(analysis, "--detector", "openface9")
@@ -1028,6 +1045,352 @@ def test_unsupported_analysis_options_are_usage_errors():
         _parse(["analyze", "compare", "--bids-dir", "ds", "--detectors", "openface2"])
     with pytest.raises(SystemExit):
         _settings("metrics", "--truth", "guess")
+    with pytest.raises(SystemExit):
+        _settings("metrics", "--unit", "video")
+
+
+def test_metrics_and_alignment_options_convert_their_values():
+    """Verify the frame-unit options of metrics and --max-lag of alignment parse to their types."""
+    settings = _settings(
+        "metrics", "--truth", "rig", "--unit", "frame", "--truth-threshold", "0.3", "--prediction-threshold", "0.5"
+    )
+
+    assert (settings["truth"], settings["unit"]) == ("rig", "frame")
+    assert (settings["truth_threshold"], settings["prediction_threshold"]) == (0.3, 0.5)
+    assert _settings("alignment", "--max-lag", "4")["max_lag"] == 4
+
+
+def test_displacement_parses_the_landmark_map():
+    """Verify --mapping defaults to the FACS map, accepts the region map, and refuses another."""
+    parse = build_parser().parse_args
+
+    assert parse(["analyze", "displacement", "--bids-dir", "ds"]).mapping == "facs"
+    assert parse(["analyze", "displacement", "--bids-dir", "ds", "--mapping", "region"]).mapping == "region"
+    with pytest.raises(SystemExit):
+        parse(["analyze", "displacement", "--bids-dir", "ds", "--mapping", "jaw"])
+
+
+# ---------------------------------------------------------------------------
+# analyze metrics against the rig ground truth, and analyze alignment
+# ---------------------------------------------------------------------------
+
+_RIG_AUS = ("AU01", "AU02", "AU12")
+
+
+def _rig_values(n_frames, shift):
+    """Return rig activation of AU01, AU02 and AU12 over the frames, peaking mid-clip, with AU01 delayed."""
+    ramp = np.concatenate([np.linspace(0, 1, n_frames // 2), np.linspace(1, 0, n_frames - n_frames // 2)])
+    return {"AU01": np.roll(ramp, shift), "AU02": np.zeros(n_frames), "AU12": ramp}
+
+
+def _write_rig(root, subject, stem, n_frames=20, shift=0):
+    """Write one clip's rig ground truth under derivatives/groundtruth and return it as a table."""
+    beh = root / "derivatives" / "groundtruth" / f"sub-{subject}" / "beh"
+    beh.mkdir(parents=True, exist_ok=True)
+    table = pd.DataFrame({"frame_id": np.arange(n_frames), **_rig_values(n_frames, shift)})
+    table.to_csv(beh / f"{stem}_desc-rig_beh.tsv", sep="\t", index=False)
+    return table
+
+
+def _write_prediction(root, detector, subject, stem, values):
+    """Write a clip's three AU tables from rescaled intensities per AU name, and return the rescaled table."""
+    n_frames = len(next(iter(values.values())))
+    beh = root / "derivatives" / f"facet-{detector}" / f"sub-{subject}" / "beh"
+    beh.mkdir(parents=True, exist_ok=True)
+    rescaled = pd.DataFrame({"frame_id": np.arange(n_frames), **values})
+    for mode, frame in (("presence", rescaled.gt(0.5).astype(float)), ("intensity", rescaled * 5)):
+        frame.assign(frame_id=np.arange(n_frames)).to_csv(
+            beh / f"{stem}_desc-{mode}_beh.tsv", sep="\t", index=False
+        )
+    rescaled.to_csv(beh / f"{stem}_desc-intensityRescaled_beh.tsv", sep="\t", index=False)
+    return rescaled
+
+
+@pytest.fixture
+def rig_dataset(tmp_path):
+    """Create two clips with rig ground truth and openface2 predictions that follow it with noise."""
+    root = tmp_path / "ds"
+    rng = np.random.default_rng(7)
+    clips = {}
+    for subject, stem, shift in (
+        ("Ada", _stem("Ada", "AU12"), 0),
+        ("Pia", f"{_stem('Pia', 'AU12')}_variant-brows", 2),
+    ):
+        truth = _write_rig(root, subject, stem, shift=shift)
+        noisy = {au: np.clip(truth[au] + rng.normal(0, 0.15, len(truth)), 0, 1) for au in _RIG_AUS}
+        clips[stem] = (truth, _write_prediction(root, "openface2", subject, stem, noisy))
+    return root, clips
+
+
+def _run_frame_metrics(root, *extra):
+    """Run frame-unit metrics against the rig and return the per-video table and the summary."""
+    argv = ["analyze", "metrics", "--bids-dir", str(root), "--truth", "rig", "--unit", "frame", *extra]
+    assert _invoke(argv) == 0
+    output = root / "derivatives" / "facet-metrics-openface2"
+    table = pd.read_csv(output / "frame_metrics.tsv", sep="\t").set_index("clip")
+    return table, json.loads((output / "summary.json").read_text())
+
+
+def test_frame_metrics_score_each_video_against_its_rig_ground_truth(rig_dataset):
+    """Verify one row per video, scored over its frames and AUs as frame_classification_metrics scores it."""
+    root, clips = rig_dataset
+
+    table, summary = _run_frame_metrics(root)
+
+    assert sorted(table.index) == sorted(clips)
+    for stem, (truth, rescaled) in clips.items():
+        expected = frame_classification_metrics(truth[list(_RIG_AUS)], rescaled[list(_RIG_AUS)])
+        for key in ("TP", "FP", "TN", "FN", "TPR", "FPR", "F1", "AUC"):
+            assert table.loc[stem, key] == pytest.approx(expected[key]), (stem, key)
+    assert table.loc[sorted(clips)[1], "variant"] == "brows"
+    assert summary["truth"] == "rig"
+    assert summary["unit"] == "frame"
+    assert (summary["truth_threshold"], summary["prediction_threshold"]) == (0.2, 0.2)
+    assert summary["n_clips"] == 2
+    assert summary["aus"] == list(_RIG_AUS)
+    assert summary["mean_AUC"] == pytest.approx(table["AUC"].mean())
+
+
+def test_frame_metrics_take_the_given_thresholds(rig_dataset):
+    """Verify --truth-threshold and --prediction-threshold set where each side counts as active."""
+    root, clips = rig_dataset
+
+    table, summary = _run_frame_metrics(root, "--truth-threshold", "0.4", "--prediction-threshold", "0.6")
+
+    stem = sorted(clips)[0]
+    truth, rescaled = clips[stem]
+    expected = frame_classification_metrics(
+        truth[list(_RIG_AUS)], rescaled[list(_RIG_AUS)], truth_threshold=0.4, prediction_threshold=0.6
+    )
+    assert (table.loc[stem, "TP"], table.loc[stem, "FP"]) == (expected["TP"], expected["FP"])
+    assert (summary["truth_threshold"], summary["prediction_threshold"]) == (0.4, 0.6)
+
+
+def test_frame_metrics_score_the_aus_both_sides_report(rig_dataset):
+    """Verify a rig AU the detector does not report is left out with a warning naming it."""
+    root, clips = rig_dataset
+    for stem, (truth, rescaled) in clips.items():
+        subject = stem.split("_")[0][4:]
+        _write_prediction(root, "openface2", subject, stem, {au: rescaled[au] for au in ("AU01", "AU12")})
+
+    with pytest.warns(UserWarning, match="AU02"):
+        _, summary = _run_frame_metrics(root, "--overwrite")
+
+    assert summary["aus"] == ["AU01", "AU12"]
+
+
+def test_frame_metrics_leave_out_a_video_without_ground_truth(rig_dataset):
+    """Verify a detector clip without a rig table is left out with a warning naming it."""
+    root, clips = rig_dataset
+    stem = _stem("Cooper", "AU12")
+    _write_prediction(root, "openface2", "Cooper", stem, {au: np.zeros(20) for au in _RIG_AUS})
+
+    with pytest.warns(UserWarning, match=stem):
+        table, _ = _run_frame_metrics(root)
+
+    assert stem not in table.index
+
+
+def test_frame_metrics_without_ground_truth_name_the_command_that_writes_it(capsys, rig_dataset):
+    """Verify a dataset without derivatives/groundtruth exits with 1, naming facet dataset reference."""
+    root, _ = rig_dataset
+    for path in sorted((root / "derivatives" / "groundtruth").rglob("*.tsv")):
+        path.unlink()
+
+    code = _invoke(["analyze", "metrics", "--bids-dir", str(root), "--truth", "rig", "--unit", "frame"])
+
+    assert code == 1
+    assert "facet dataset reference" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "extra, named",
+    [
+        (["--truth", "rig"], "--unit frame"),
+        (["--unit", "frame"], "--truth rig"),
+        (["--truth-threshold", "0.3"], "--truth-threshold"),
+        (["--prediction-threshold", "0.3"], "--prediction-threshold"),
+    ],
+    ids=["rig-without-frame", "frame-without-rig", "truth-threshold-for-clips", "prediction-threshold-for-clips"],
+)
+def test_frame_unit_options_belong_together(monkeypatch, capsys, rig_dataset, extra, named):
+    """Verify the rig truth and the frame unit need each other, and the thresholds need the frame unit."""
+    root, _ = rig_dataset
+
+    code = _main(monkeypatch, ["analyze", "metrics", "--bids-dir", str(root), *extra])
+
+    assert code == 2
+    assert named in capsys.readouterr().err
+
+
+def test_alignment_correlates_each_video_with_its_rig_ground_truth(rig_dataset):
+    """Verify alignment writes each video's zero-lag r and its lag profile over a quarter of the trace."""
+    root, clips = rig_dataset
+
+    assert _invoke(["analyze", "alignment", "--bids-dir", str(root)]) == 0
+
+    output = root / "derivatives" / "facet-alignment-openface2"
+    table = pd.read_csv(output / "alignment.tsv", sep="\t").set_index("clip")
+    profiles = pd.read_csv(output / "lag_profiles.tsv", sep="\t")
+    summary = json.loads((output / "summary.json").read_text())
+    for stem, (truth, rescaled) in clips.items():
+        lags, correlation = cross_correlation_with_truth(truth[list(_RIG_AUS)], rescaled[list(_RIG_AUS)])
+        assert table.loc[stem, "r"] == pytest.approx(correlation[lags == 0][0])
+        profile = profiles[profiles["clip"] == stem]
+        assert profile.lag.tolist() == lags.tolist()
+        np.testing.assert_allclose(profile.correlation, correlation)
+    assert lags.max() == 60 // 4
+    assert summary["n_clips"] == 2
+    assert summary["mean_r"] == pytest.approx(table["r"].mean())
+
+
+def test_alignment_takes_a_lag_limit(rig_dataset):
+    """Verify --max-lag sets the lag range of every profile."""
+    root, _ = rig_dataset
+
+    assert _invoke(["analyze", "alignment", "--bids-dir", str(root), "--max-lag", "2"]) == 0
+
+    profiles = pd.read_csv(root / "derivatives" / "facet-alignment-openface2" / "lag_profiles.tsv", sep="\t")
+    assert sorted(set(profiles.lag)) == [-2, -1, 0, 1, 2]
+
+
+def test_alignment_leaves_out_a_video_whose_prediction_has_no_variance(rig_dataset):
+    """Verify a clip whose detector output is constant is left out with a warning naming it."""
+    root, clips = rig_dataset
+    stem = sorted(clips)[0]
+    _write_prediction(root, "openface2", stem.split("_")[0][4:], stem, {au: np.zeros(20) for au in _RIG_AUS})
+
+    with pytest.warns(UserWarning, match=stem):
+        assert _invoke(["analyze", "alignment", "--bids-dir", str(root)]) == 0
+
+    table = pd.read_csv(root / "derivatives" / "facet-alignment-openface2" / "alignment.tsv", sep="\t")
+    assert stem not in set(table["clip"])
+
+
+# ---------------------------------------------------------------------------
+# analyze displacement: the expected-motion ratio of each recording
+# ---------------------------------------------------------------------------
+
+
+def test_displacement_tabulates_each_recordings_ratio_under_the_chosen_map(tmp_path):
+    """Verify expected_motion_ratios.tsv holds one row per recording, as compute_expected_motion_ratios gives."""
+    root = tmp_path / "ds"
+    derivatives = root / "derivatives" / "facet-openface2"
+    for subject, scale in (("Ada", 1), ("Bea", 2)):
+        _write_landmark_clip(derivatives / f"sub-{subject}" / "beh", _stem(subject, "AU12"), scale)
+
+    assert _invoke(["analyze", "displacement", "--bids-dir", str(root), "--mapping", "region"]) == 0
+
+    table = pd.read_csv(
+        root / "derivatives" / "facet-displacement-openface2" / "expected_motion_ratios.tsv", sep="\t"
+    )
+    expected = compute_expected_motion_ratios(compute_displacement_matrices(root), mapping="region")
+    assert table[["Avatar", "Animation"]].values.tolist() == [["Ada", "AU12"], ["Bea", "AU12"]]
+    np.testing.assert_allclose(table.ratio, expected.ratio)
+
+
+def test_displacement_ratio_table_leaves_out_a_task_without_an_au(tmp_path):
+    """Verify recordings whose task names no AU get no ratio row, with a warning naming the task."""
+    root = tmp_path / "ds"
+    derivatives = root / "derivatives" / "facet-openface2"
+    for subject, scale in (("Ada", 1), ("Bea", 2)):
+        for task in ("AU12", "smile"):
+            _write_landmark_clip(derivatives / f"sub-{subject}" / "beh", _stem(subject, task), scale)
+
+    with pytest.warns(UserWarning, match="smile"):
+        assert _invoke(["analyze", "displacement", "--bids-dir", str(root)]) == 0
+
+    table = pd.read_csv(
+        root / "derivatives" / "facet-displacement-openface2" / "expected_motion_ratios.tsv", sep="\t"
+    )
+    assert table[["Avatar", "Animation"]].values.tolist() == [["Ada", "AU12"], ["Bea", "AU12"]]
+
+
+# ---------------------------------------------------------------------------
+# facet dataset reference
+# ---------------------------------------------------------------------------
+
+
+def _fake_fetch(calls):
+    """Return a fetch_reference_analysis replacement that writes one rig matrix and records its target."""
+
+    def fetch(save_dir, commit=reference.REFERENCE_COMMIT):
+        """Write the rig matrix of Ada's AU12 clip under save_dir and return the dataset directory."""
+        calls.append(Path(save_dir))
+        dataset = Path(save_dir) / reference.REFERENCE_DATASET
+        (dataset / "sourcedata").mkdir(parents=True)
+        values = np.linspace(0, 1, 60 * 11).reshape(60, 11)
+        savemat(str(dataset / "sourcedata" / "Ada_actualValues_anim_AU12.mat"), {"actual_mat": values})
+        return dataset
+
+    return fetch
+
+
+def test_dataset_reference_fetches_into_the_output_directory(monkeypatch, capsys, tmp_path):
+    """Verify the reference dataset lands under --output and the command prints where."""
+    calls = []
+    monkeypatch.setattr(reference, "fetch_reference_analysis", _fake_fetch(calls))
+
+    assert _invoke(["dataset", "reference", "--output", str(tmp_path / "reference")]) == 0
+
+    assert calls == [tmp_path / "reference"]
+    assert str(tmp_path / "reference" / "ds-au_detection_mh") in capsys.readouterr().out
+
+
+def test_dataset_reference_writes_the_rig_ground_truth_into_a_bids_dataset(monkeypatch, tmp_path):
+    """Verify --bids-dir converts the fetched rig ground truth into that dataset's derivatives."""
+    monkeypatch.setattr(reference, "fetch_reference_analysis", _fake_fetch([]))
+    bids = tmp_path / "ds"
+    bids.mkdir()
+    (bids / "dataset_description.json").write_text(json.dumps({"Name": "ds", "BIDSVersion": "1.8.0"}))
+
+    argv = ["dataset", "reference", "--output", str(tmp_path / "reference"), "--bids-dir", str(bids)]
+    assert _invoke(argv) == 0
+
+    written = (
+        bids
+        / "derivatives"
+        / "groundtruth"
+        / "sub-Ada"
+        / "beh"
+        / "sub-Ada_task-AU12_recording-video_desc-rig_beh.tsv"
+    )
+    assert written.is_file()
+
+
+def test_dataset_reference_defaults_to_the_data_directory():
+    """Verify --output defaults to ./data/AU_detection_MH_project and --bids-dir to none."""
+    args = build_parser().parse_args(["dataset", "reference"])
+
+    assert args.output == Path("data/AU_detection_MH_project")
+    assert args.bids_dir is None
+
+
+# ---------------------------------------------------------------------------
+# AFAR through MATLAB
+# ---------------------------------------------------------------------------
+
+
+def test_the_afar_toolbox_reaches_the_detector(monkeypatch, detection_calls):
+    """Verify --afar-toolbox becomes the toolbox_path extra parameter of an afar_matlab run."""
+    code = _main(
+        monkeypatch, ["detect", "video", "clip.mp4", "--detector", "afar_matlab", "--afar-toolbox", "AFAR"]
+    )
+
+    assert code == 0
+    assert detection_calls[0][1]["detector"] == "afar_matlab"
+    assert detection_calls[0][1]["extra_params_overrides"]["toolbox_path"] == "AFAR"
+
+
+def test_the_afar_toolbox_is_refused_for_another_detector(monkeypatch, capsys, detection_calls):
+    """Verify --afar-toolbox with another detector is a usage error naming the flag, and nothing runs."""
+    code = _main(
+        monkeypatch, ["detect", "bids", "--bids-dir", "ds", "--detector", "pyfeat", "--afar-toolbox", "AFAR"]
+    )
+
+    assert code == 2
+    assert "--afar-toolbox" in capsys.readouterr().err
+    assert detection_calls == []
 
 
 # ---------------------------------------------------------------------------
