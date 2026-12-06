@@ -63,6 +63,27 @@ TRACKING_COLUMNS = ("confidence", "success")
 _FRAME_COLUMNS = ("frame", "face_id", "timestamp") + TRACKING_COLUMNS
 
 
+def _read_feature_extraction_csv(csv_path: Path) -> pd.DataFrame:
+    """Read a FeatureExtraction CSV, with a comma or a comma and a space between fields.
+
+    OpenFace 2.2.0 separates its header and values with ", ", and later
+    commits with ",". Both read to the same column names and values.
+
+    Parameters
+    ----------
+    csv_path : Path
+        The FeatureExtraction table.
+
+    Returns
+    -------
+    pandas.DataFrame
+        The table, with column names stripped of surrounding spaces.
+    """
+    df = pd.read_csv(csv_path, skipinitialspace=True)
+    df.columns = df.columns.str.strip()
+    return df
+
+
 def _require_tracking_columns(df: pd.DataFrame, csv_path: Path) -> pd.DataFrame:
     """Return ``df`` after checking it has OpenFace's tracking columns.
 
@@ -195,7 +216,9 @@ class OpenFaceCSVReader:
         if not self.csv_path.exists():
             raise FileNotFoundError(f"CSV file not found: {csv_path}")
 
-        self.df = _mask_lost_frames(_require_tracking_columns(pd.read_csv(self.csv_path), self.csv_path))
+        self.df = _mask_lost_frames(
+            _require_tracking_columns(_read_feature_extraction_csv(self.csv_path), self.csv_path)
+        )
         self.num_frames = len(self.df)
         self._clip_arrays = None
 

@@ -142,6 +142,8 @@ generate_container() {
   args+=(--run 'export DEBIAN_FRONTEND=noninteractive TZ=UTC')
 
   # --- System packages + C++ builds (OpenFace 2) or the base system packages ---
+  # OpenFace builds from its OpenFace_2.2.0 release tag, the version of the
+  # publication's analyses.
   if [[ "$detector" == "all" || "$detector" == "openface2" ]]; then
     args+=(--run 'apt-get update -qq && \
                    apt-get install -y -q --no-install-recommends \
@@ -162,7 +164,7 @@ generate_container() {
                      make install && ldconfig && \
                      rm -rf /opt/build && \
                    cd /opt && \
-                     git clone --depth 1 https://github.com/TadasBaltrusaitis/OpenFace.git && \
+                     git clone --depth 1 --branch OpenFace_2.2.0 https://github.com/TadasBaltrusaitis/OpenFace.git && \
                      cd OpenFace && bash download_models.sh && \
                      mkdir -p build && cd build && \
                      cmake -D CMAKE_BUILD_TYPE=RELEASE .. && \
