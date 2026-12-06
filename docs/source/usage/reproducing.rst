@@ -255,6 +255,8 @@ facet's NumPy, the Wilcoxon W of the two rates is 753.0 and 305.5. The paper's
 In the gallery,
 :ref:`sphx_glr_auto_examples_python_plot_reproduce_nizamoglu2026.py` reproduces
 every number and figure of the paper from the study's inputs and compares each
-with the study's results, and
+with the study's results.
 :ref:`sphx_glr_auto_examples_cli_plot_cli_reproduce_nizamoglu2026.py` runs the
-command-line analyses on facet's own detector runs.
+whole pipeline from the command line: it downloads the stimuli, runs OpenFace
+2.x and py-feat, and compares the analyses of facet's own detector runs with
+the paper.

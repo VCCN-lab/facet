@@ -2,22 +2,20 @@
 Command line: reproducing the publication
 =========================================
 
-This example runs the analyses of Nizamoğlu, Herholz and Dobs (2026) from the
-command line on facet's own detector runs, and sets the results next to the
-paper's.
+This example reproduces the analyses of Nizamoğlu, Herholz and Dobs (2026)
+from the videos on: it downloads the publication stimuli, runs the detectors,
+fetches the rig ground truth, and sets the results next to the paper's.
 
-``facet dataset reference`` fetches the study's reference results and writes
-its rig ground truth into a BIDS dataset. ``facet analyze metrics --truth rig
---unit frame``, ``facet analyze alignment`` and ``facet analyze displacement
---mapping region`` then score, correlate and measure the derivatives of the
-publication stimuli described in :ref:`examples_data`. The paper ran OpenFace
-2.2.0 and AFAR on Windows over 72 clips. Here facet's own detector runs cover
-the 70 clips of the Zenodo deposit, and their numbers come close to the
-paper's without matching them exactly.
+``facet dataset download`` fetches the 70 clips of the Zenodo deposit described
+in :ref:`examples_data`, and ``facet detect bids`` runs OpenFace 2.x from its
+image and py-feat on the host. ``facet dataset reference`` writes the study's
+rig ground truth into the dataset, and ``facet analyze metrics``,
+``facet analyze alignment`` and ``facet analyze displacement`` run the paper's
+analyses. The paper ran OpenFace 2.2.0 and AFAR on Windows over 72 clips, and
+the numbers here come close to the paper's without matching them exactly.
 """
 
 import json
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -26,30 +24,83 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 # %%
-# Rig ground truth
-# ----------------
-# Make a workspace dataset that links to the detector derivatives of the
-# stimuli. Then fetch the reference results into it and write the rig ground
-# truth under ``derivatives/groundtruth``.
+# Stimuli
+# -------
+# Start in an empty workspace and download the publication stimuli as a BIDS
+# dataset, about 147 MB.
 #
 # .. note::
 #
-#    The command fetches about 10 MB from GitHub at the commit the paper's
-#    results come from, and checks every file against its git blob SHA-1.
+#    You need the ``facet-openface2.sif`` image, which examples/README.rst
+#    shows you how to build, and a GPU for py-feat. Without a GPU, py-feat runs
+#    on the CPU and takes longer.
 
-# The first path that exists holds the dataset; the gallery runs from examples/cli.
-_DATA_CANDIDATES = (
-    Path("../data/ds-facet"),
-    Path("data/ds-facet"),
-    Path("examples/data/ds-facet"),
-)
-DATA_ROOT = next((path for path in _DATA_CANDIDATES if path.is_dir()), _DATA_CANDIDATES[0]).resolve()
 WORKSPACE = Path(tempfile.mkdtemp(prefix="facet-cli-paper-"))
-BIDS = WORKSPACE / "ds"
-(BIDS / "derivatives").mkdir(parents=True)
-shutil.copy(DATA_ROOT / "dataset_description.json", BIDS)
-for detector in ("openface2", "pyfeat"):
-    (BIDS / "derivatives" / f"facet-{detector}").symlink_to(DATA_ROOT / "derivatives" / f"facet-{detector}")
+BIDS = WORKSPACE / "ds-facet"
+
+# The first path that exists holds the image; examples/README.rst shows how to build it.
+_IMAGE_CANDIDATES = (
+    Path("../containers/facet-openface2.sif"),
+    Path("examples/containers/facet-openface2.sif"),
+)
+IMAGE = next((path for path in _IMAGE_CANDIDATES if path.is_file()), _IMAGE_CANDIDATES[0]).resolve()
+
+completed = subprocess.run(
+    ["facet", "dataset", "download", "--output", str(BIDS)],
+    capture_output=True,
+    text=True,
+    check=True,
+    cwd=WORKSPACE,
+)
+print(completed.stdout + completed.stderr)
+print(f"{len(list(BIDS.glob('sub-*/beh/*.avi')))} clips")
+
+# %%
+# Detection
+# ---------
+# Run OpenFace 2.x over every clip from its image, with the workspace mounted
+# at ``/data``. Each command prints a line per clip, and the last lines give
+# the counts of videos and files written.
+
+completed = subprocess.run(
+    [
+        "apptainer",
+        "run",
+        "--nv",
+        "--cleanenv",
+        "--bind",
+        f"{WORKSPACE}:/data",
+        IMAGE,
+        "detect",
+        "bids",
+        "--bids-dir",
+        f"/data/{BIDS.name}",
+        "--detector",
+        "openface2",
+    ],
+    capture_output=True,
+    text=True,
+    check=True,
+)
+print("\n".join(completed.stdout.splitlines()[-2:]))
+
+# %%
+# Then run py-feat on the host, the third detector of the paper.
+
+completed = subprocess.run(
+    ["facet", "detect", "bids", "--bids-dir", str(BIDS), "--detector", "pyfeat"],
+    capture_output=True,
+    text=True,
+    check=True,
+)
+print("\n".join(completed.stdout.splitlines()[-2:]))
+
+# %%
+# Rig ground truth
+# ----------------
+# The rig values of each clip come with the study's reference results, which
+# ``facet dataset reference`` fetches from GitHub. With ``--bids-dir``, it
+# writes them under ``derivatives/groundtruth`` of the dataset.
 
 completed = subprocess.run(
     ["facet", "dataset", "reference", "--output", str(WORKSPACE / "reference"), "--bids-dir", str(BIDS)],
@@ -64,7 +115,7 @@ print(completed.stdout + completed.stderr)
 # -------------------------
 # Score each video over its frames and AUs, both thresholds at 0.2:
 #
-# - ``--truth rig`` reads the rig activation of every frame.
+# - ``--truth rig`` takes the rig activation of every frame.
 # - ``--unit frame`` makes each cell of a video one observation.
 # - ``--truth-threshold`` and ``--prediction-threshold`` set where each side
 #   counts as active.
@@ -154,7 +205,6 @@ print(completed.stdout + completed.stderr)
 ratios = pd.read_csv(
     BIDS / "derivatives" / "facet-displacement-openface2" / "expected_motion_ratios.tsv", sep="\t"
 )
-print(f"ratio {ratios['ratio'].mean():.2f} ({ratios['ratio'].std():.2f}) over {len(ratios)} recordings")
 by_animation = ratios.groupby("Animation")["ratio"].mean()
 
 # %%
