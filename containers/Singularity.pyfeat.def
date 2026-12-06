@@ -64,7 +64,7 @@ mkdir -p /home/facet/facet_source/facet && touch /home/facet/facet_source/facet/
 
 cd /home/facet/facet_source && UV_PYTHON_INSTALL_DIR=/opt/uv-python uv venv --python 3.11 /opt/venv && UV_PROJECT_ENVIRONMENT=/opt/venv UV_PYTHON_INSTALL_DIR=/opt/uv-python uv sync --locked --no-cache --extra dev --extra gpu --extra notebook && rm -rf /root/.cache/uv /root/.cache/pip
 
-/opt/venv/bin/python -c "from feat import Detector; Detector()"
+TORCH_HOME=/home/facet/.cache/torch /opt/venv/bin/python -c "from feat import Detector; Detector()"
 
 find /opt/venv/lib/python3.11/site-packages -type d \( -name tests -o -name test \) -not -path "*/tensorflow/*" -prune -exec rm -rf {} +
 
@@ -204,7 +204,7 @@ printf '{ \
     { \
       "name": "run", \
       "kwds": { \
-        "command": "/opt/venv/bin/python -c \\"from feat import Detector; Detector\(\)\\"" \
+        "command": "TORCH_HOME=/home/facet/.cache/torch /opt/venv/bin/python -c \\"from feat import Detector; Detector\(\)\\"" \
       } \
     }, \
     { \

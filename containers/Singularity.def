@@ -112,7 +112,7 @@ sed -i "s/load_model(model_path)/load_model(model_path, compile=False)/g" /opt/v
 
 find /opt/venv/lib/python3.11/site-packages/nvidia -name "lib" -type d > /etc/ld.so.conf.d/nvidia-pip.conf && ldconfig
 
-/opt/venv/bin/python -c "from feat import Detector; Detector()"
+TORCH_HOME=/home/facet/.cache/torch /opt/venv/bin/python -c "from feat import Detector; Detector()"
 
 find /opt/venv/lib/python3.11/site-packages -type d \( -name tests -o -name test \) -not -path "*/tensorflow/*" -prune -exec rm -rf {} +
 
@@ -296,7 +296,7 @@ printf '{ \
     { \
       "name": "run", \
       "kwds": { \
-        "command": "/opt/venv/bin/python -c \\"from feat import Detector; Detector\(\)\\"" \
+        "command": "TORCH_HOME=/home/facet/.cache/torch /opt/venv/bin/python -c \\"from feat import Detector; Detector\(\)\\"" \
       } \
     }, \
     { \

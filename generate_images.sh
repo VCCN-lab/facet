@@ -238,10 +238,13 @@ generate_container() {
   fi
 
   # --- py-feat model pre-download + test directory cleanup ---
-  # py-feat 0.6.0 writes its weights into feat/resources inside the venv. The
-  # download runs as a separate step, and a failure aborts the build.
+  # py-feat 0.6.0 writes its weights into feat/resources inside the venv, and
+  # torchvision writes the ResNet-18 backbone of img2pose under TORCH_HOME. The
+  # step sets TORCH_HOME to the directory the image's environment names, where
+  # the read-only image holds the backbone at run time. The download runs as a
+  # separate step, and a failure aborts the build.
   if [[ "$detector" == "all" || "$detector" == "pyfeat" ]]; then
-    args+=(--run '/opt/venv/bin/python -c "from feat import Detector; Detector()"')
+    args+=(--run 'TORCH_HOME=/home/facet/.cache/torch /opt/venv/bin/python -c "from feat import Detector; Detector()"')
   fi
   # -prune stops find from descending into a directory it deletes.
   args+=(--run 'find /opt/venv/lib/python3.11/site-packages -type d \( -name tests -o -name test \) -not -path "*/tensorflow/*" -prune -exec rm -rf {} +')

@@ -87,7 +87,7 @@ RUN apt-get update -qq && \
                           rm -rf /var/lib/apt/lists/* /root/.cache/uv /root/.cache/pip
 RUN sed -i "s/load_model(model_path)/load_model(model_path, compile=False)/g" /opt/venv/lib/python3.11/site-packages/PyAFAR_GUI/adult_afar.py
 RUN find /opt/venv/lib/python3.11/site-packages/nvidia -name "lib" -type d > /etc/ld.so.conf.d/nvidia-pip.conf && ldconfig
-RUN /opt/venv/bin/python -c "from feat import Detector; Detector()"
+RUN TORCH_HOME=/home/facet/.cache/torch /opt/venv/bin/python -c "from feat import Detector; Detector()"
 RUN find /opt/venv/lib/python3.11/site-packages -type d \( -name tests -o -name test \) -not -path "*/tensorflow/*" -prune -exec rm -rf {} +
 COPY ["README.md", \
       "/home/facet/facet_source/README.md"]
@@ -271,7 +271,7 @@ RUN printf '{ \
     { \
       "name": "run", \
       "kwds": { \
-        "command": "/opt/venv/bin/python -c \\"from feat import Detector; Detector\(\)\\"" \
+        "command": "TORCH_HOME=/home/facet/.cache/torch /opt/venv/bin/python -c \\"from feat import Detector; Detector\(\)\\"" \
       } \
     }, \
     { \
