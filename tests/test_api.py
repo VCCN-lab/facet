@@ -26,6 +26,7 @@ from facet.au_detection.api import (
 from facet.au_detection.config import DetectorConfig
 from facet.au_detection.temporal import TemporalAUAnalyzer
 from facet.au_detection.detectors import (
+    AFARMatlabDetector,
     AUResult,
     OpenFace2Detector,
     OpenFace3Detector,
@@ -86,6 +87,7 @@ def noisy_results():
         (("OpenFace3",), OpenFace3Detector),
         (("pyafar",), PyAFARDetector),
         (("pyfeat",), PyFeatDetector),
+        (("afar_matlab", "AFAR_Matlab"), AFARMatlabDetector),
     ],
 )
 def test_create_detector_maps_each_name(tmp_path, names, expected):

@@ -6,7 +6,8 @@ and config overrides reach the detector that runs.
 CUDA request resolves to the CPU with a warning, for py-feat and PyAFAR
 alike. Overrides arrive after a detector is built: the BIDS and directory
 pipelines and the API replace ``detector.config``, and each detector reads
-its settings from the config in force.
+its settings from the config in force. ``NIZAMOGLU2026`` holds the settings of
+the publication's analyses.
 """
 
 import re
@@ -20,6 +21,7 @@ import pytest
 
 from facet.au_detection.config import (
     AFAR_MATLAB_CONFIG,
+    NIZAMOGLU2026,
     OPENFACE3_CONFIG,
     PYFEAT_CONFIG,
     DetectorConfig,
@@ -200,6 +202,17 @@ def test_a_replaced_config_moves_the_tool_paths_and_needs_initializing_again(tmp
     assert detector.is_initialized is False
 
 
+def test_the_afar_toolbox_path_reaches_the_matlab_detector(tmp_path):
+    """Verify the pipeline factory builds AFARMatlabDetector with the toolbox path given as an extra parameter."""
+    from facet.au_detection.bids_processing import _create_detector
+
+    detector = _create_detector("afar_matlab", None, None, {"toolbox_path": str(tmp_path / "AFAR")})
+
+    assert isinstance(detector, AFARMatlabDetector)
+    assert detector.config.extra_params["toolbox_path"] == str(tmp_path / "AFAR")
+    assert detector.config.intensity_threshold == AFAR_MATLAB_CONFIG.intensity_threshold
+
+
 def test_an_unknown_detector_name_is_refused():
     """Verify the pipeline factory raises ValueError for an unknown detector name."""
     from facet.au_detection.bids_processing import _create_detector
@@ -280,3 +293,32 @@ def test_a_negative_start_frame_or_a_stride_below_one_raises_naming_it(
         instance.detect_video(video, **{name: value})
 
     assert _names_value(raised.value, name, value, tmp_path), str(raised.value)
+
+
+def test_the_publication_preset_holds_the_papers_settings():
+    """Verify NIZAMOGLU2026 holds the 0.2 thresholds, the 11 AUs, the region map and the figure orders."""
+    assert NIZAMOGLU2026["truth_threshold"] == 0.2
+    assert NIZAMOGLU2026["prediction_threshold"] == 0.2
+    assert NIZAMOGLU2026["aus"] == [1, 2, 4, 6, 7, 10, 12, 14, 15, 17, 23]
+    assert NIZAMOGLU2026["landmark_mapping"] == "region"
+    assert NIZAMOGLU2026["avatars"] == ["Ada", "Pia", "Cooper", "Garry"]
+    assert NIZAMOGLU2026["animations"] == [
+        "AU01",
+        "AU02",
+        "AU04",
+        "AU06",
+        "AU07",
+        "AU10",
+        "AU12",
+        "AU14",
+        "AU15",
+        "AU17",
+        "AU23",
+        "browsAll",
+        "browsAU10",
+        "browsAU12",
+        "browsAU14",
+        "browsAU15",
+        "browsAU17",
+        "browsAU23",
+    ]

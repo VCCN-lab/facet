@@ -1,12 +1,14 @@
 """Tests for temporal dynamics analysis of Action Units.
 
-Covers ``TemporalAUAnalyzer`` and the result dataclasses in
-``facet.au_detection.temporal``.
+Covers ``TemporalAUAnalyzer``, the result dataclasses and the correlation of a
+prediction with its ground truth, ``cross_correlation_with_truth`` and
+``zero_lag_correlation_with_truth``, in ``facet.au_detection.temporal``.
 """
 
 import re
 
 import numpy as np
+import pandas as pd
 import pytest
 from scipy import signal, stats
 
@@ -15,6 +17,8 @@ from facet.au_detection.temporal import (
     CorrelationResult,
     OnsetOffsetResult,
     TemporalAUAnalyzer,
+    cross_correlation_with_truth,
+    zero_lag_correlation_with_truth,
 )
 
 
@@ -1079,3 +1083,115 @@ def test_a_gap_inside_an_activation_splits_it(analyzer, build):
     assert result.truncated_end == [True, False]
     np.testing.assert_allclose(result.onset_velocities, [0.5, np.nan])
     np.testing.assert_allclose(result.offset_velocities, [np.nan, -0.5])
+
+
+# ---------------------------------------------------------------------------
+# Correlation of a prediction with its ground truth
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def truth_and_prediction():
+    """Return a 12-frame, 3-AU ground truth and a noisy prediction of it."""
+    rng = np.random.default_rng(3)
+    truth = np.zeros((12, 3))
+    truth[2:8, 0] = [0.2, 0.5, 1.0, 1.0, 0.5, 0.2]
+    truth[4:10, 2] = [0.1, 0.4, 0.8, 0.8, 0.4, 0.1]
+    prediction = truth + rng.normal(0.0, 0.1, size=truth.shape)
+    return truth, prediction
+
+
+def _reference_profile(truth, prediction):
+    """Cross-correlate the column-major traces as the paper does: mean-centred, divided by n * sd1 * sd2."""
+    first, second = truth.flatten(order="F"), prediction.flatten(order="F")
+    correlation = signal.correlate(first - first.mean(), second - second.mean(), mode="full")
+    correlation = correlation / (first.size * first.std() * second.std())
+    return signal.correlation_lags(first.size, second.size, mode="full"), correlation
+
+
+def test_cross_correlation_with_truth_follows_the_column_major_trace(truth_and_prediction):
+    """Verify every lag matches the correlation of the traces that keep each AU's time course together.
+
+    The default lag range is a quarter of the trace, 36 // 4 = 9 cells.
+    """
+    truth, prediction = truth_and_prediction
+    expected_lags, expected = _reference_profile(truth, prediction)
+
+    lags, correlation = cross_correlation_with_truth(truth, prediction)
+
+    keep = np.abs(expected_lags) <= 9
+    np.testing.assert_array_equal(lags, expected_lags[keep])
+    np.testing.assert_allclose(correlation, expected[keep], rtol=0, atol=1e-12)
+
+
+def test_cross_correlation_with_truth_takes_a_lag_limit(truth_and_prediction):
+    """Verify ``max_lag`` sets the lag range, and a negative limit raises ValueError."""
+    truth, prediction = truth_and_prediction
+
+    lags, _ = cross_correlation_with_truth(truth, prediction, max_lag=2)
+
+    assert lags.tolist() == [-2, -1, 0, 1, 2]
+    with pytest.raises(ValueError, match="-1"):
+        cross_correlation_with_truth(truth, prediction, max_lag=-1)
+
+
+def test_zero_lag_correlation_with_truth_is_pearson_r_of_the_traces(truth_and_prediction):
+    """Verify the lag-0 value equals Pearson's r of the two flattened matrices."""
+    truth, prediction = truth_and_prediction
+
+    value = zero_lag_correlation_with_truth(truth, prediction)
+
+    assert value == pytest.approx(stats.pearsonr(truth.ravel(), prediction.ravel())[0], abs=1e-12)
+
+
+def test_zero_lag_correlation_with_truth_per_au_correlates_each_column(truth_and_prediction):
+    """Verify per_au gives Pearson's r per AU column, and NaN with a warning for a column with constant truth."""
+    truth, prediction = truth_and_prediction
+    truth_table = pd.DataFrame(truth, columns=["AU01", "AU02", "AU12"])
+    prediction_table = pd.DataFrame(prediction, columns=["AU01", "AU02", "AU12"])
+
+    with pytest.warns(UserWarning, match="AU02"):
+        values = zero_lag_correlation_with_truth(truth_table, prediction_table, per_au=True)
+
+    assert list(values.index) == ["AU01", "AU02", "AU12"]
+    assert values["AU01"] == pytest.approx(stats.pearsonr(truth[:, 0], prediction[:, 0])[0], abs=1e-12)
+    assert np.isnan(values["AU02"])
+
+
+def test_cross_correlation_with_truth_per_au_profiles_each_column(truth_and_prediction):
+    """Verify per_au returns one lag profile per AU over a quarter of the frames, 12 // 4 = 3 lags each way."""
+    truth, prediction = truth_and_prediction
+
+    with pytest.warns(UserWarning):
+        lags, profiles = cross_correlation_with_truth(truth, prediction, per_au=True)
+
+    assert lags.tolist() == [-3, -2, -1, 0, 1, 2, 3]
+    assert profiles.shape == (7, 3)
+    assert profiles.loc[0, 0] == pytest.approx(stats.pearsonr(truth[:, 0], prediction[:, 0])[0], abs=1e-12)
+
+
+def test_correlation_with_truth_leaves_out_cells_without_a_value(truth_and_prediction):
+    """Verify NaN cells of the prediction are left out with a warning, and lag 0 is r over the remaining cells."""
+    truth, prediction = truth_and_prediction
+    prediction[5, :] = np.nan
+    keep = ~np.isnan(prediction.ravel())
+
+    with pytest.warns(UserWarning, match="3 of 36"):
+        value = zero_lag_correlation_with_truth(truth, prediction)
+
+    assert value == pytest.approx(stats.pearsonr(truth.ravel()[keep], prediction.ravel()[keep])[0], abs=1e-12)
+
+
+def test_correlation_with_truth_rejects_a_constant_trace(truth_and_prediction):
+    """Verify a ground truth without variance raises ValueError, since the correlation is undefined."""
+    _, prediction = truth_and_prediction
+
+    with pytest.raises(ValueError, match="variance"):
+        zero_lag_correlation_with_truth(np.zeros((12, 3)), prediction)
+
+
+def test_correlation_with_truth_rejects_matrices_of_different_shapes(message_numbers):
+    """Verify shapes (12, 3) and (12, 2) raise ValueError naming both."""
+    with pytest.raises(ValueError) as error:
+        zero_lag_correlation_with_truth(np.ones((12, 3)), np.ones((12, 2)))
+    assert {12, 3, 2} <= message_numbers(error.value)

@@ -1,7 +1,8 @@
 """Tests for AU detection metrics and cross-detector comparison.
 
-Covers ``AUMetrics``, ``DetectorComparison`` and
-``normalize_au_name_for_comparison`` in ``facet.au_detection.metrics``.
+Covers ``AUMetrics``, ``DetectorComparison``,
+``normalize_au_name_for_comparison``, ``frame_classification_metrics`` and the
+module-level ``normalize_detector_outputs`` in ``facet.au_detection.metrics``.
 """
 
 import re
@@ -18,7 +19,9 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from facet.au_detection.metrics import (
     AUMetrics,
     DetectorComparison,
+    frame_classification_metrics,
     normalize_au_name_for_comparison,
+    normalize_detector_outputs,
 )
 
 
@@ -648,3 +651,139 @@ def test_normalize_au_name_for_comparison_standardizes_spellings():
     """Verify every accepted spelling maps onto the AU01 form."""
     spellings = ["AU1", "AU01", "AU_01", "au1", "1"]
     assert [normalize_au_name_for_comparison(raw) for raw in spellings] == ["AU01"] * len(spellings)
+
+
+# ---------------------------------------------------------------------------
+# False positive rate, frame-wise classification and the module-level normalization
+# ---------------------------------------------------------------------------
+
+
+def test_false_positive_rate_counts_detections_among_the_negatives(metrics):
+    """Verify FPR is FP / (FP + TN): one detection among four negatives gives 0.25."""
+    y_true = np.array([1, 1, 0, 0, 0, 0])
+    y_pred = np.array([1, 0, 1, 0, 0, 0])
+
+    assert metrics.compute_false_positive_rate(y_true, y_pred) == 0.25
+
+
+def test_false_positive_rate_without_negatives_is_nan_with_a_warning(metrics):
+    """Verify ground truth with no negative gives NaN and a warning, since FP + TN is 0."""
+    with pytest.warns(UserWarning, match="negative"):
+        rate = metrics.compute_false_positive_rate(np.ones(4), np.array([1, 0, 1, 0]))
+    assert np.isnan(rate)
+
+
+@pytest.fixture
+def frame_pair():
+    """Return a 4-frame, 2-AU truth and prediction with values on both sides of 0.2."""
+    truth = pd.DataFrame({"AU01": [0.0, 0.2, 0.5, 0.9], "AU12": [0.0, 0.0, 0.3, 0.1]})
+    prediction = pd.DataFrame({"AU01": [0.1, 0.3, 0.2, 0.8], "AU12": [0.25, 0.0, 0.6, 0.05]})
+    return truth, prediction
+
+
+def test_frame_classification_counts_every_cell_with_strict_thresholds(frame_pair):
+    """Verify cells above 0.2 count as active and a value of exactly 0.2 as inactive, over all 8 cells.
+
+    Truth is active in AU01 frames 2-3 and AU12 frame 2. The prediction is
+    active in AU01 frames 1 and 3 and AU12 frames 0 and 2.
+    """
+    truth, prediction = frame_pair
+
+    result = frame_classification_metrics(truth, prediction)
+
+    assert (result["TP"], result["FP"], result["TN"], result["FN"]) == (2, 2, 3, 1)
+    assert result["TPR"] == pytest.approx(2 / 3)
+    assert result["FPR"] == pytest.approx(2 / 5)
+    assert result["F1"] == pytest.approx(2 * 2 / (2 * 2 + 2 + 1))
+    labels = (truth.to_numpy() > 0.2).ravel()
+    assert result["AUC"] == pytest.approx(roc_auc_score(labels, prediction.to_numpy().ravel()))
+
+
+def test_frame_classification_takes_separate_thresholds(frame_pair):
+    """Verify the truth and the prediction are cut at their own thresholds."""
+    truth, prediction = frame_pair
+
+    result = frame_classification_metrics(truth, prediction, truth_threshold=0.2, prediction_threshold=0.5)
+
+    assert (result["TP"], result["FP"], result["TN"], result["FN"]) == (2, 0, 5, 1)
+
+
+def test_frame_classification_per_au_scores_each_column(frame_pair):
+    """Verify per_au gives one row per AU column, each scored over that column's frames."""
+    truth, prediction = frame_pair
+
+    table = frame_classification_metrics(truth, prediction, per_au=True)
+
+    assert list(table.index) == ["AU01", "AU12"]
+    assert table.loc["AU01", ["TP", "FP", "TN", "FN"]].tolist() == [1, 1, 1, 1]
+    assert table.loc["AU12", ["TP", "FP", "TN", "FN"]].tolist() == [1, 1, 2, 0]
+    assert table.loc["AU12", "FPR"] == pytest.approx(1 / 3)
+
+
+def test_frame_classification_selects_the_named_aus(frame_pair):
+    """Verify ``aus`` restricts the score to those columns of both tables."""
+    truth, prediction = frame_pair
+
+    result = frame_classification_metrics(truth, prediction, aus=["AU12"])
+
+    assert (result["TP"], result["FP"], result["TN"], result["FN"]) == (1, 1, 2, 0)
+
+
+def test_frame_classification_accepts_arrays():
+    """Verify two arrays of frames by AUs score the same as the tables they hold."""
+    truth = np.array([[0.0, 0.5], [0.9, 0.0]])
+    prediction = np.array([[0.3, 0.6], [0.1, 0.0]])
+
+    result = frame_classification_metrics(truth, prediction)
+
+    assert (result["TP"], result["FP"], result["TN"], result["FN"]) == (1, 1, 1, 1)
+
+
+def test_frame_classification_rejects_tables_of_different_aus(frame_pair):
+    """Verify tables whose AU columns differ raise ValueError naming the AUs one of them lacks."""
+    truth, prediction = frame_pair
+
+    with pytest.raises(ValueError, match="AU12"):
+        frame_classification_metrics(truth, prediction.drop(columns="AU12"))
+
+
+def test_frame_classification_rejects_arrays_of_different_shapes(message_numbers):
+    """Verify arrays of shapes (3, 2) and (2, 2) raise ValueError naming both shapes."""
+    with pytest.raises(ValueError) as error:
+        frame_classification_metrics(np.zeros((3, 2)), np.zeros((2, 2)))
+    assert {3, 2} <= message_numbers(error.value)
+
+
+def test_frame_classification_leaves_out_cells_without_a_value(frame_pair):
+    """Verify a NaN cell is left out of every count, with a warning naming how many cells were left out."""
+    truth, prediction = frame_pair
+    prediction.loc[2, "AU01"] = np.nan
+
+    with pytest.warns(UserWarning, match="1 of 8"):
+        result = frame_classification_metrics(truth, prediction)
+
+    assert result["TP"] + result["FP"] + result["TN"] + result["FN"] == 7
+    assert result["FN"] == 0
+
+
+def test_frame_classification_auc_is_nan_when_the_truth_has_one_class():
+    """Verify ground truth with no active cell gives an AUC of NaN with a warning; the counts stay defined."""
+    truth = np.zeros((3, 2))
+    prediction = np.array([[0.3, 0.0], [0.0, 0.1], [0.5, 0.0]])
+
+    with pytest.warns(UserWarning, match="one class"):
+        result = frame_classification_metrics(truth, prediction)
+
+    assert np.isnan(result["AUC"])
+    assert (result["FP"], result["TN"]) == (2, 4)
+
+
+def test_module_normalize_detector_outputs_matches_the_comparison_method(comparison):
+    """Verify the module-level function the paper cites returns what DetectorComparison's method returns."""
+    openface, afar = np.array([0.0, 2.5, 5.0]), np.array([0.1, 0.4, 0.9])
+
+    module_result = normalize_detector_outputs(openface, afar)
+    method_result = comparison.normalize_detector_outputs(openface, afar)
+
+    for left, right in zip(module_result, method_result):
+        np.testing.assert_array_equal(left, right)

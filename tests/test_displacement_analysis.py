@@ -4,7 +4,8 @@ Tests of the landmark displacement pipeline.
 Covers the 3D landmark and 6-DoF pose derivatives written by
 ``facet.au_detection.bids_processing``, ``facet.au_detection.displacement_analysis``
 (loading the derivatives, displacement matrices, pairwise correlations between
-avatars, the expected-motion ratio) and ``facet analyze displacement``.
+avatars, the expected-motion ratio under the FACS and the region map, the AU set
+of each animation) and ``facet analyze displacement``.
 """
 
 import json
@@ -22,8 +23,11 @@ from facet.au_detection.bids_processing import (
 )
 from facet.au_detection.detectors import AUResult
 from facet.au_detection.displacement_analysis import (
+    REGION_LANDMARK_MAPPING,
+    animation_au_ids,
     compute_displacement_matrices,
     compute_expected_motion_ratio,
+    compute_expected_motion_ratios,
     compute_pairwise_displacement_correlations,
     load_landmarks_3d_from_derivatives,
 )
@@ -462,6 +466,105 @@ def test_expected_motion_ratio_warns_when_contour_landmarks_are_dropped():
         result = compute_expected_motion_ratio(disp, au_id=17)
 
     assert result["ratio"] > 1.0
+
+
+# ============================================================================
+# The region map, AU sets and the per-recording ratio table
+# ============================================================================
+
+
+def test_region_map_assigns_the_brows_or_the_mouth_to_each_paper_au():
+    """Verify the region map gives within-face columns 0-9 to AU01-AU07 and 31-50 to AU10-AU23."""
+    brows, mouth = list(range(0, 10)), list(range(31, 51))
+
+    assert sorted(REGION_LANDMARK_MAPPING) == [1, 2, 4, 6, 7, 10, 12, 14, 15, 17, 23]
+    for au_id in (1, 2, 4, 6, 7):
+        assert list(REGION_LANDMARK_MAPPING[au_id]) == brows
+    for au_id in (10, 12, 14, 15, 17, 23):
+        assert list(REGION_LANDMARK_MAPPING[au_id]) == mouth
+
+
+@pytest.mark.parametrize(
+    "task, variant, au_ids",
+    [("AU12", None, (12,)), ("AU12", "brows", (1, 2, 4, 12)), ("AUall", "brows", (1, 2, 4))],
+)
+def test_animation_au_ids_lists_the_animated_aus(task, variant, au_ids):
+    """Verify a single-AU animation gives its AU, and a brows variant adds AU1, AU2 and AU4."""
+    assert animation_au_ids(task, variant) == au_ids
+
+
+@pytest.mark.parametrize("task, variant", [("AUall", None), ("AU12", "mouth"), ("smile", None)])
+def test_animation_au_ids_rejects_an_animation_without_a_defined_set(task, variant):
+    """Verify AUall without brows, an unknown variant and a non-AU task raise ValueError naming the task."""
+    with pytest.raises(ValueError, match=task):
+        animation_au_ids(task, variant)
+
+
+def test_expected_motion_ratio_with_the_region_map_uses_the_whole_region():
+    """Verify AU1 under the region map takes all ten brow columns, where the FACS map takes four."""
+    disp = np.full((60, 51), 1.0)
+    disp[:, 0:10] = 3.0
+
+    region = compute_expected_motion_ratio(disp, au_id=1, mapping="region")
+    facs = compute_expected_motion_ratio(disp, au_id=1)
+
+    assert region == pytest.approx({"mean_active": 3.0, "mean_inactive": 1.0, "ratio": 3.0})
+    assert facs["mean_active"] == pytest.approx(3.0)
+    assert facs["mean_inactive"] == pytest.approx((6 * 3.0 + 41 * 1.0) / 47)
+
+
+def test_expected_motion_ratio_takes_the_union_of_an_au_set():
+    """Verify AUs 1 and 12 under the region map count the brows and the mouth as active."""
+    disp = np.full((60, 51), 1.0)
+    disp[:, 0:10] = 2.0
+    disp[:, 31:51] = 4.0
+
+    result = compute_expected_motion_ratio(disp, au_id=(1, 12), mapping="region")
+
+    assert result == pytest.approx(
+        {"mean_active": (10 * 2.0 + 20 * 4.0) / 30, "mean_inactive": 1.0, "ratio": 100 / 30}
+    )
+
+
+def test_expected_motion_ratio_unions_the_facs_landmarks_of_an_au_set():
+    """Verify AUs 1 and 2 under the FACS map count columns 0, 1, 3-6, 8 and 9 as active."""
+    disp = np.full((60, 51), 1.0)
+    disp[:, [0, 1, 3, 4, 5, 6, 8, 9]] = 6.0
+
+    result = compute_expected_motion_ratio(disp, au_id=[1, 2])
+
+    assert result == pytest.approx({"mean_active": 6.0, "mean_inactive": 1.0, "ratio": 6.0})
+
+
+def test_expected_motion_ratio_rejects_an_unknown_mapping():
+    """Verify a mapping other than facs and region raises ValueError naming it."""
+    with pytest.raises(ValueError, match="'brows'"):
+        compute_expected_motion_ratio(np.ones((60, 51)), au_id=1, mapping="brows")
+
+
+def test_expected_motion_ratio_rejects_an_au_outside_the_region_map():
+    """Verify an AU the region map leaves out, such as AU25, raises ValueError naming it."""
+    with pytest.raises(ValueError, match="25"):
+        compute_expected_motion_ratio(np.ones((60, 51)), au_id=25, mapping="region")
+
+
+def test_expected_motion_ratios_tabulates_each_recording_with_its_au_set():
+    """Verify one row per recording, each scored over the AU set of its animation."""
+    brows = np.full((60, 51), 1.0)
+    brows[:, 0:10] = 2.0
+    mouth_and_brows = np.full((60, 51), 1.0)
+    mouth_and_brows[:, 0:10] = 3.0
+    mouth_and_brows[:, 31:51] = 3.0
+    matrices = {("Ada", "AUall", "brows"): brows, ("Pia", "AU12", "brows"): mouth_and_brows}
+
+    table = compute_expected_motion_ratios(matrices, mapping="region")
+
+    assert list(table.columns) == ["Avatar", "Animation", "mean_active", "mean_inactive", "ratio"]
+    assert table[["Avatar", "Animation"]].values.tolist() == [
+        ["Ada", "AUall_variant-brows"],
+        ["Pia", "AU12_variant-brows"],
+    ]
+    assert table.ratio.tolist() == pytest.approx([2.0, 3.0])
 
 
 # ============================================================================

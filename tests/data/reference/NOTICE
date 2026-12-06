@@ -1,0 +1,44 @@
+The files in this directory hold values from AU_detection_MH_project,
+https://github.com/VCCN-lab/AU_detection_MH_project, commit
+cf4b3e34afa0dff822a4f91de2d2550e28b13f91, taken from ds-au_detection_mh:
+
+- matrices.csv.gz: the rig ground truth and the OpenFace, AFAR and py-feat
+  predictions of four clips, from sourcedata/*.mat.
+- displacements.csv.gz: eight landmark displacement matrices, from
+  derivatives/landmark-displacement/.
+- landmark_mapping.csv: sourcedata/AU_landm_mapping.mat.
+- golden_classification.csv, golden_crosscorr.csv and golden_ratio.csv: rows of
+  derivatives/au-detection-metrics/.
+- golden_pairwise.csv: computed with pairwise_landmark_correlations and
+  drop_mirrored_pairs from au_detection_mh/analyses.py.
+
+They are redistributed under the license of that project:
+
+BSD 3-Clause License
+
+Copyright (c) 2025, the AU_detection_MH_project authors
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

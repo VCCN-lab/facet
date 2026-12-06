@@ -9,6 +9,7 @@ landmark sequence.
 """
 
 import re
+import warnings
 
 import numpy as np
 import pytest
@@ -519,6 +520,45 @@ def pose_inputs():
     rotation = np.array([[0.1, -0.2, 0.3], [0.0, 0.05, -0.15], [-0.3, 0.2, 0.1]])
     translation = np.array([[1.0e4, 1.0e4, 1.0e4], [9.999e3, 1.0e4, 1.0001e4], [1.0e4, 9.9995e3, 1.0e4]])
     return landmarks, rotation, translation
+
+
+def _openface_rotation(angles):
+    """Return OpenFace's rotation matrix of Euler angles (Rx, Ry, Rz), R = Rx @ Ry @ Rz.
+
+    The entries are those of ``Euler2RotationMatrix`` in OpenFace's
+    ``RotationHelpers.h``.
+    """
+    s1, s2, s3 = np.sin(angles)
+    c1, c2, c3 = np.cos(angles)
+    return np.array(
+        [
+            [c2 * c3, -c2 * s3, s2],
+            [c1 * s3 + c3 * s1 * s2, c1 * c3 - s1 * s2 * s3, -c2 * s1],
+            [s1 * s3 - c1 * c3 * s2, c3 * s1 + c1 * s2 * s3, c1 * c2],
+        ]
+    )
+
+
+@pytest.mark.parametrize("device", ["cpu", "cuda"])
+def test_inverse_affine_transform_undoes_openfaces_head_pose(device, pose_inputs):
+    """Verify landmarks rotated and translated by an OpenFace pose come back to their head-centred positions.
+
+    OpenFace reports the head pose as the angles of R = Rx @ Ry @ Rz and a
+    translation t. A head-centred landmark x lies at R @ x + t in camera space.
+    """
+    if device == "cuda":
+        pytest.importorskip("torch")
+    head = np.random.default_rng(1).uniform(-50.0, 50.0, size=(3, 5, 3))
+    _, rotation, translation = pose_inputs
+    camera = np.stack(
+        [head[frame] @ _openface_rotation(rotation[frame]).T + translation[frame] for frame in range(3)]
+    )
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        corrected = inverse_affine_transform(camera, rotation, translation, device=device)
+
+    np.testing.assert_allclose(corrected, head, rtol=0, atol=1e-9)
 
 
 def test_the_pytorch_route_without_cuda_warns_and_computes_in_float64(no_cuda, pose_inputs):
