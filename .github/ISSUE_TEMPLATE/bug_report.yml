@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in facet behaves differently from what its documentation says
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Face recordings, frames and participant-identifying data do not belong in
+        an issue. A description of the input is enough.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The command or code that ran, the expected result, and what occurred.
+      placeholder: |
+        Command or code:
+        Expected:
+        Got (full traceback if there was one):
+    validations:
+      required: true
+  - type: dropdown
+    id: detector
+    attributes:
+      label: Detector
+      options:
+        - openface2
+        - openface3
+        - pyafar
+        - pyfeat
+        - not detector-specific
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: facet version
+      description: "Output of `facet --version`"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python and OS
+      description: "Output of `uv run python -V`, and the operating system"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How facet was installed
+      options:
+        - from a clone with uv pip install -e .
+        - a container built with generate_images.sh
+        - other
+    validations:
+      required: true

@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below for work that uses facet."
+title: facet
+abstract: >-
+  Facial Action Coding and Evaluation Toolbox. facet runs four facial action
+  unit (AU) detectors through one Python API and one command line and writes
+  their output as BIDS derivatives. It analyzes that output over time, across
+  detectors and against ground truth, and computes pose-corrected landmark
+  displacement.
+type: software
+version: 0.1.0
+license: BSD-3-Clause
+repository-code: "https://github.com/VCCN-lab/facet"
+url: "https://VCCN-lab.github.io/facet"
+keywords:
+  - facial action coding
+  - action units
+  - FACS
+  - facial expression
+  - BIDS
+authors:
+  - given-names: Hilal
+    family-names: Nizamoğlu
+    orcid: "https://orcid.org/0000-0002-3723-5837"
+  - given-names: Peer
+    family-names: Herholz
+    orcid: "https://orcid.org/0000-0002-9840-6257"
+  - given-names: Katharina
+    family-names: Dobs
+preferred-citation:
+  type: article
+  title: >-
+    Benchmarking and Quantifying Facial Motion With Controlled Photorealistic
+    Avatars
+  year: 2026
+  journal: PsyArXiv
+  doi: 10.31234/osf.io/jpa6v_v2
+  url: "https://doi.org/10.31234/osf.io/jpa6v_v2"
+  authors:
+    - given-names: Hilal
+      family-names: Nizamoğlu
+      orcid: "https://orcid.org/0000-0002-3723-5837"
+    - given-names: Peer
+      family-names: Herholz
+      orcid: "https://orcid.org/0000-0002-9840-6257"
+    - given-names: Katharina
+      family-names: Dobs

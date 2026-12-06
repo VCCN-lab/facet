@@ -1,0 +1,24 @@
+# Files added to the source distribution beyond the facet package. The wheel
+# holds only the "facet*" packages ([tool.setuptools.packages.find]).
+
+include LICENSE
+include README.md
+include AUTHORS.rst
+include CHANGES.rst
+include CONTRIBUTING.rst
+include CITATION.cff
+include CODE_OF_CONDUCT.md
+include SECURITY.md
+
+# Container recipes and the lock file generate_images.sh reads.
+include uv.lock
+include generate_images.sh
+recursive-include containers *
+
+# Test fixtures and notes alongside the test modules.
+include tests/__init__.py
+include tests/conftest.py
+include tests/README.md
+
+prune docs/build
+prune examples/data

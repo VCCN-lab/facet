@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install the locked environment
+        run: uv sync --locked --extra dev
+
+      - name: Run flake8
+        run: uv run flake8 facet/ tests/ examples/
+
+      - name: Run black
+        run: uv run black --check --diff facet/ tests/ examples/
+
+      - name: Run codespell
+        run: uv run codespell
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install the locked environment
+        run: uv sync --locked --extra dev --python ${{ matrix.python-version }}
+
+      - name: Run tests
+        run: uv run pytest tests/ -m "not integration" -v --tb=short
+
+  integration-download:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install the locked environment
+        run: uv sync --locked --extra dev
+
+      # The Zenodo record is public; the download needs no credentials.
+      - name: Run the stimuli download integration test
+        run: uv run pytest tests/test_stimuli.py -m integration -v --tb=short

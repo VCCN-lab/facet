@@ -1,0 +1,154 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "facet-au"
+version = "0.1.0"
+description = "Facial Action Coding and Evaluation Toolbox for AU detection and analysis"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Hilal Nizamoğlu"},
+    {name = "Peer Herholz"},
+    {name = "Katharina Dobs"}
+]
+maintainers = [
+    {name = "VCCN Lab"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+keywords = ["facial action units", "AU detection", "facial expression", "computer vision", "affective computing"]
+
+dependencies = [
+    # Each pinned version has binary wheels for macOS, Linux and Windows on Python 3.11.
+    "numpy==1.26.4",
+    "scipy==1.11.4",
+    "pandas==2.2.0",
+    "opencv-python==4.9.0.80",
+    "scikit-image==0.22.0",
+    "scikit-learn==1.8.0",
+    "matplotlib==3.8.2",
+    "seaborn==0.13.1",
+    "tqdm==4.66.1",
+    "ffmpeg-python==0.2.0",
+    "py-feat==0.6.0",
+    "requests==2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "codespell>=2.2.0",
+    "ipython",
+]
+
+# torch and torchvision for the OpenFace 3.0 and PyAFAR detectors.
+# The --index-url given at install time selects the GPU or CPU build.
+# The installation docs give the install sequence.
+gpu = [
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+]
+
+# Enables the HDF5 branch of facet.utils.au_io.AUResultWriter.
+hdf5 = [
+    "h5py==3.16.0",
+]
+
+# Generates the container definition files via generate_images.sh.
+containers = [
+    "neurodocker==2.1.2",
+]
+
+# Provides a Jupyter kernel inside a container image.
+notebook = [
+    "ipykernel",
+]
+
+docs = [
+    "sphinx>=5.0.0",
+    "sphinx-rtd-theme>=1.2.0",
+    "numpydoc>=1.5.0",
+    "ipython",
+    "sphinx_copybutton",
+    "sphinx_gallery",
+    "sphinx-argparse",
+    "sphinx_design",
+    "sphinx_tabs",
+    'sphinx-jsonschema'
+]
+
+[project.scripts]
+facet = "facet.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/VCCN-lab/facet"
+Documentation = "https://VCCN-lab.github.io/facet"
+"Source Code" = "https://github.com/VCCN-lab/facet"
+"Bug Tracker" = "https://github.com/VCCN-lab/facet/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["facet*"]
+
+
+[tool.pytest.ini_options]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+pythonpath = ["."]
+# Integration tests download the dataset and need the detectors; select them
+# with -m integration, which overrides the -m given here.
+addopts = "-v --strict-markers --tb=short -m 'not integration'"
+markers = [
+    "integration: marks tests as integration tests",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+    "ignore::FutureWarning",
+]
+norecursedirs = [".git", ".tox", "dist", "build", "*.egg", "__pycache__", ".pytest_cache", ".venv", "venv", "env"]
+console_output_style = "progress"
+log_cli = false
+log_cli_level = "INFO"
+doctest_optionflags = ["NORMALIZE_WHITESPACE", "ELLIPSIS"]
+
+[tool.codespell]
+# Skips binary formats and notebooks. Decoded as text, binary files and the
+# base64 output images in notebooks yield only false positives.
+skip = ".git,.venv,build,dist,*.egg-info,uv.lock,docs/build,examples/data,*.ipynb,*.pdf,*.png,*.jpg,*.jpeg,*.gif,*.svg,*.sif,*.simg,*.mat,*.h5,*.hdf5,*.npy,*.npz"
+
+[tool.black]
+line-length = 115
+target-version = ["py311"]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+  | blib2to3-out
+  | tests/data
+)/
+'''

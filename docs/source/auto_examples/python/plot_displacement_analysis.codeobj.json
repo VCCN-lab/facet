@@ -1,0 +1,119 @@
+{
+ "AUVisualizer": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.au_detection.visualization",
+   "module_short": "facet.au_detection.visualization",
+   "name": "AUVisualizer"
+  }
+ ],
+ "AU_NAMES": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.au_detection.config",
+   "module_short": "facet.au_detection.config",
+   "name": "AU_NAMES"
+  }
+ ],
+ "Path": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "Path"
+  }
+ ],
+ "compute_displacement_matrices": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.au_detection.displacement_analysis",
+   "module_short": "facet.au_detection.displacement_analysis",
+   "name": "compute_displacement_matrices"
+  }
+ ],
+ "compute_expected_motion_ratio": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.au_detection.displacement_analysis",
+   "module_short": "facet.au_detection.displacement_analysis",
+   "name": "compute_expected_motion_ratio"
+  }
+ ],
+ "compute_pairwise_displacement_correlations": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.au_detection.displacement_analysis",
+   "module_short": "facet.au_detection.displacement_analysis",
+   "name": "compute_pairwise_displacement_correlations"
+  }
+ ],
+ "facet.au_detection.displacement_analysis.compute_displacement_matrices": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "facet.au_detection.displacement_analysis",
+   "module_short": "facet.au_detection.displacement_analysis",
+   "name": "compute_displacement_matrices"
+  }
+ ],
+ "facet.au_detection.displacement_analysis.compute_expected_motion_ratio": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "facet.au_detection.displacement_analysis",
+   "module_short": "facet.au_detection.displacement_analysis",
+   "name": "compute_expected_motion_ratio"
+  }
+ ],
+ "facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "facet.au_detection.displacement_analysis",
+   "module_short": "facet.au_detection.displacement_analysis",
+   "name": "compute_pairwise_displacement_correlations"
+  }
+ ],
+ "facet.au_detection.visualization.AUVisualizer": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "facet.au_detection.visualization",
+   "module_short": "facet.au_detection.visualization",
+   "name": "AUVisualizer"
+  }
+ ],
+ "np.nanmean": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "nanmean"
+  }
+ ],
+ "np.stack": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "stack"
+  }
+ ],
+ "plt.subplots": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "subplots"
+  }
+ ]
+}

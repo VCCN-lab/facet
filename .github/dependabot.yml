@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Tracks the GitHub Actions used by CI. Runtime dependencies are pinned
+  # exactly in pyproject.toml and resolved through uv.lock.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "ci"
+    labels:
+      - dependencies

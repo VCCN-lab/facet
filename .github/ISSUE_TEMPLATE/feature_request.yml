@@ -1,0 +1,30 @@
+name: Feature request
+description: A capability facet does not offer
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Goal
+      description: The analysis or workflow, and where facet stops short.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What facet would do, and a sketch of the API or command-line shape, if any.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround
+      description: Any workaround in use, including other tools.
+  - type: checkboxes
+    id: detector-licensing
+    attributes:
+      label: Proposed detector
+      options:
+        - label: The detector's license permits the proposed use
+          required: false

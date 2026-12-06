@@ -1,0 +1,65 @@
+{
+ "Path": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "Path"
+  }
+ ],
+ "facet.data.au_plots.plot_au_frequency_scatter": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "facet.data.au_plots",
+   "module_short": "facet.data.au_plots",
+   "name": "plot_au_frequency_scatter"
+  }
+ ],
+ "json.dumps": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "json",
+   "module_short": "json",
+   "name": "dumps"
+  }
+ ],
+ "json.loads": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "json",
+   "module_short": "json",
+   "name": "loads"
+  }
+ ],
+ "plot_au_frequency_scatter": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.data.au_plots",
+   "module_short": "facet.data.au_plots",
+   "name": "plot_au_frequency_scatter"
+  }
+ ],
+ "subprocess.run": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "subprocess",
+   "module_short": "subprocess",
+   "name": "run"
+  }
+ ],
+ "tempfile.mkdtemp": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "tempfile",
+   "module_short": "tempfile",
+   "name": "mkdtemp"
+  }
+ ]
+}

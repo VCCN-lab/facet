@@ -1,0 +1,123 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+*.cover
+.hypothesis/
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Tests (not needed in runtime image)
+tests/
+
+# Documentation (not needed in runtime image)
+docs/
+CONTRIBUTING.rst
+AUTHORS.rst
+
+# Examples (not needed in runtime image)
+examples/
+
+# CI/CD
+.github/
+
+# Docker & Singularity (don't copy build definitions into image)
+containers/
+# ...except the detector installer, which the definitions install from the
+# copied source tree into /usr/local/bin.
+!containers/facet-install-detector.sh
+Dockerfile
+Dockerfile.*
+Singularity.def
+Singularity.*.def
+*.sif
+.dockerignore
+generate_images.sh
+
+# Linter config
+.flake8
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# Data directories (don't copy large datasets into image)
+data/
+examples/data/
+*.h5
+*.hdf5
+*.mat
+*.npy
+*.npz
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# Markdown files other than the README
+*.md
+!README.md
+
+# Credentials / secrets (defensive)
+.env
+.env.*
+*.pem
+*.key
+*.crt
+secrets/
+
+# exclude local scripts
+run_*.sh

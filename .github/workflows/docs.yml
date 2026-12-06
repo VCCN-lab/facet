@@ -1,0 +1,56 @@
+name: docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build_docs:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install the locked environment
+        run: uv sync --locked --extra docs
+
+      - name: Build docs
+        run: uv run make -C docs clean html SPHINXOPTS="-W --keep-going"
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: site
+          path: docs/build/html
+
+  # Only this job can write to the repository, and pull requests never run it.
+  deploy:
+    needs: build_docs
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # pushes the built site to gh-pages
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: site
+          path: site
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Usage question
+    url: https://github.com/VCCN-lab/facet/issues/new
+    about: An issue describing what was run and what happened.
+  - name: Documentation
+    url: https://VCCN-lab.github.io/facet
+    about: Installation, usage, detector licenses, and the API reference.

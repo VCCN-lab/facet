@@ -1,0 +1,147 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+
+# Flask
+instance/
+.webassets-cache
+
+# Scrapy
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+docs/build/
+docs/source/generated/
+docs/source/gen_modules/
+docs/source/sg_execution_times.rst
+
+# The example gallery is tracked. It is generated on a machine with the
+# dataset and the detector containers; CI has neither. A docs build whose
+# copied sources match the committed .md5 stamps reuses the gallery without
+# executing the examples. The .ipynb exception below re-includes the gallery
+# notebooks, which the global *.ipynb pattern ignores.
+!docs/source/auto_examples/
+!docs/source/auto_examples/**
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+!docs/source/auto_examples/**/*.ipynb
+
+# pyenv
+.python-version
+
+# celery beat schedule file
+celerybeat-schedule
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDEs
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Data files. /data/ matches the root-level data directory alone and leaves
+# the facet/data/ package tracked.
+/data/
+datasets/
+# Example data is fetched or detected locally and never committed.
+examples/data/
+# The SIF images the container examples read. They are built or converted
+# locally, take several GB each, and are usually a symlink to images kept
+# elsewhere.
+examples/containers
+*.sif
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# Model checkpoints
+checkpoints/
+*.pth
+*.pt
+*.ckpt

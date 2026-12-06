@@ -1,0 +1,74 @@
+{
+ "Path": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "Path"
+  }
+ ],
+ "STANDARD_AU_SETS": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.au_detection.config",
+   "module_short": "facet.au_detection.config",
+   "name": "STANDARD_AU_SETS"
+  }
+ ],
+ "facet.au_detection.bids_processing.process_bids_openface": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "facet.au_detection.bids_processing",
+   "module_short": "facet.au_detection.bids_processing",
+   "name": "process_bids_openface"
+  }
+ ],
+ "pd.read_csv": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pandas",
+   "module_short": "pandas",
+   "name": "read_csv"
+  }
+ ],
+ "plt.subplots": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "subplots"
+  }
+ ],
+ "process_bids_openface": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.au_detection.bids_processing",
+   "module_short": "facet.au_detection.bids_processing",
+   "name": "process_bids_openface"
+  }
+ ],
+ "shutil.which": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "shutil",
+   "module_short": "shutil",
+   "name": "which"
+  }
+ ],
+ "subprocess.run": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "subprocess",
+   "module_short": "subprocess",
+   "name": "run"
+  }
+ ]
+}

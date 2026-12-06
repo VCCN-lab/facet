@@ -1,0 +1,128 @@
+{
+ "Path": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "Path"
+  }
+ ],
+ "convert_directory_to_bids": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.data.bids_converter",
+   "module_short": "facet.data.bids_converter",
+   "name": "convert_directory_to_bids"
+  }
+ ],
+ "create_bids_project": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.data.bids_converter",
+   "module_short": "facet.data.bids_converter",
+   "name": "create_bids_project"
+  }
+ ],
+ "facet.data.au_plots.plot_au_frequency_scatter": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "facet.data.au_plots",
+   "module_short": "facet.data.au_plots",
+   "name": "plot_au_frequency_scatter"
+  }
+ ],
+ "facet.data.bids_converter.convert_directory_to_bids": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "facet.data.bids_converter",
+   "module_short": "facet.data.bids_converter",
+   "name": "convert_directory_to_bids"
+  }
+ ],
+ "facet.data.bids_converter.create_bids_project": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "facet.data.bids_converter",
+   "module_short": "facet.data.bids_converter",
+   "name": "create_bids_project"
+  }
+ ],
+ "facet.data.bids_converter.is_bids_directory": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "facet.data.bids_converter",
+   "module_short": "facet.data.bids_converter",
+   "name": "is_bids_directory"
+  }
+ ],
+ "facet.data.stimuli.download_publication_stimuli": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "facet.data.stimuli",
+   "module_short": "facet.data.stimuli",
+   "name": "download_publication_stimuli"
+  }
+ ],
+ "is_bids_directory": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.data.bids_converter",
+   "module_short": "facet.data.bids_converter",
+   "name": "is_bids_directory"
+  }
+ ],
+ "json.dumps": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "json",
+   "module_short": "json",
+   "name": "dumps"
+  }
+ ],
+ "json.loads": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "json",
+   "module_short": "json",
+   "name": "loads"
+  }
+ ],
+ "pd.read_csv": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pandas",
+   "module_short": "pandas",
+   "name": "read_csv"
+  }
+ ],
+ "plot_au_frequency_scatter": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.data.au_plots",
+   "module_short": "facet.data.au_plots",
+   "name": "plot_au_frequency_scatter"
+  }
+ ],
+ "tempfile.mkdtemp": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "tempfile",
+   "module_short": "tempfile",
+   "name": "mkdtemp"
+  }
+ ]
+}
