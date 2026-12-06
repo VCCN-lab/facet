@@ -1,7 +1,8 @@
 """Tests for AU input/output helpers.
 
-Covers ``normalize_au_name``, ``OpenFaceCSVReader``, ``AFARMatReader`` and
-``AUResultWriter`` in ``facet.utils.au_io``.
+Covers ``normalize_au_name``, ``OpenFaceCSVReader``, ``AFARMatReader``,
+``AUResultWriter``, ``read_au_matrix`` and ``read_landmark_mapping`` in
+``facet.utils.au_io``.
 """
 
 import importlib.util
@@ -19,6 +20,8 @@ from facet.utils.au_io import (
     OpenFaceCSVReader,
     create_au_mat_files,
     normalize_au_name,
+    read_au_matrix,
+    read_landmark_mapping,
 )
 
 H5PY_MISSING = importlib.util.find_spec("h5py") is None
@@ -181,6 +184,26 @@ def test_openface_reader_clip_arrays(openface_csv, openface_reader):
     for series in intensities.values():
         assert series.shape == (12,)
     assert set(openface_reader.get_au_presence()) == set(OPENFACE_AU_PRESENCE_IDS)
+
+
+def test_openface_reader_reads_the_spaced_csv_of_openface_2_2_0(tmp_path, openface_csv):
+    """Verify a CSV written as OpenFace 2.2.0 writes it, with ", " between fields, reads like the plain one.
+
+    FeatureExtraction 2.2.0 separates both the header and the values with a
+    comma and a space, so its columns read as " confidence" or " AU12_r"
+    without stripping.
+    """
+    spaced = tmp_path / "sub-Ada_openface_2_2_0.csv"
+    lines = openface_csv.read_text().splitlines()
+    spaced.write_text("\n".join(", ".join(line.split(",")) for line in lines) + "\n")
+
+    plain, reader = OpenFaceCSVReader(openface_csv), OpenFaceCSVReader(spaced)
+
+    assert reader.num_frames == plain.num_frames
+    np.testing.assert_allclose(reader.get_landmarks_3d(), plain.get_landmarks_3d())
+    for au_id, values in plain.get_au_intensities().items():
+        np.testing.assert_allclose(reader.get_au_intensities()[au_id], values)
+    assert reader.get_frame_data(3)["confidence"] == plain.get_frame_data(3)["confidence"]
 
 
 def test_openface_reader_frame_data(openface_csv, openface_reader):
@@ -606,3 +629,75 @@ def test_create_au_mat_files_refuses_sources_sharing_no_au(tmp_path, openface_cs
 
     with pytest.raises(ValueError, match="share no"):
         create_au_mat_files(openface_csv, afar, tmp_path / "out", "Ada", "AU12")
+
+
+# ---------------------------------------------------------------------------
+# read_au_matrix and read_landmark_mapping
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def au_matrix_mat(tmp_path):
+    """Write a 5-frame, 3-AU matrix under the variable ``actual_mat`` and return the path and the values."""
+    path = tmp_path / "Ada_actualValues_anim_AU12.mat"
+    values = np.arange(15, dtype=float).reshape(5, 3) / 10
+    savemat(str(path), {"actual_mat": values})
+    return path, values
+
+
+def test_read_au_matrix_returns_frames_by_named_aus(au_matrix_mat):
+    """Verify the matrix loads as one row per frame and one AUxx column per AU id, in the given order."""
+    path, values = au_matrix_mat
+
+    table = read_au_matrix(path, "actual_mat", [1, 2, 12])
+
+    assert list(table.columns) == ["AU01", "AU02", "AU12"]
+    assert table.index.tolist() == list(range(5))
+    np.testing.assert_array_equal(table.to_numpy(), values)
+
+
+def test_read_au_matrix_names_the_variables_a_file_holds(au_matrix_mat):
+    """Verify a variable the file lacks raises ValueError naming it and the variables present."""
+    path, _ = au_matrix_mat
+
+    with pytest.raises(ValueError, match="'normed_OF_pred'.*'actual_mat'"):
+        read_au_matrix(path, "normed_OF_pred", [1, 2, 12])
+
+
+def test_read_au_matrix_rejects_an_au_list_that_does_not_fit_the_columns(au_matrix_mat, message_numbers):
+    """Verify two AU ids for a 3-column matrix raise ValueError naming the shape and the id count."""
+    path, _ = au_matrix_mat
+
+    with pytest.raises(ValueError) as error:
+        read_au_matrix(path, "actual_mat", [1, 2])
+    assert {5, 3, 2} <= message_numbers(error.value)
+
+
+def _mapping_mat(path, rows):
+    """Write an n x 3 cell array of label, name and 1-based landmark indices as ``AU_landm_mapping``."""
+    cells = np.empty((len(rows), 3), dtype=object)
+    for row, (label, name, indices) in enumerate(rows):
+        cells[row, 0] = np.array([label])
+        cells[row, 1] = np.array([name])
+        cells[row, 2] = np.array([indices], dtype=np.uint8)
+    savemat(str(path), {"AU_landm_mapping": cells})
+
+
+def test_read_landmark_mapping_returns_zero_based_indices_by_label(tmp_path):
+    """Verify each label maps to its landmark indices shifted from 1-based to 0-based."""
+    path = tmp_path / "AU_landm_mapping.mat"
+    _mapping_mat(path, [("AU01", "inner-EB-raiser", [1, 2, 3]), ("AU12", "lip-corner-puller", [32, 51])])
+
+    mapping = read_landmark_mapping(path)
+
+    assert list(mapping) == ["AU01", "AU12"]
+    np.testing.assert_array_equal(mapping["AU01"], [0, 1, 2])
+    np.testing.assert_array_equal(mapping["AU12"], [31, 50])
+
+
+def test_read_landmark_mapping_requires_the_mapping_variable(au_matrix_mat):
+    """Verify a file without ``AU_landm_mapping`` raises ValueError naming the variable."""
+    path, _ = au_matrix_mat
+
+    with pytest.raises(ValueError, match="AU_landm_mapping"):
+        read_landmark_mapping(path)
