@@ -31,7 +31,10 @@ def inverse_affine_transform(
     ``matlab/rigid_inverse_affine_transformation.m`` in the study's analysis
     code, https://github.com/VCCN-lab/AU_detection_MH_project. The
     transformation removes head rotation and translation and returns
-    pose-normalized landmark coordinates.
+    pose-normalized landmark coordinates. The rotation is built from the
+    Euler angles as OpenFace builds it from its head pose,
+    ``R = Rx @ Ry @ Rz``, and each frame's landmarks ``x`` map to
+    ``R.T @ (x - t)``.
 
     Parameters
     ----------
@@ -123,8 +126,8 @@ def inverse_affine_transform(
 def _inverse_affine_cpu(landmarks: np.ndarray, rotation: np.ndarray, translation: np.ndarray) -> np.ndarray:
     """Remove rigid head motion from 3D landmarks using NumPy (CPU).
 
-    Constructs per-frame rotation matrices from Euler angles using the
-    Tait-Bryan ZYX convention (Rz @ Ry @ Rx), then applies the inverse
+    Constructs per-frame rotation matrices from Euler angles in OpenFace's
+    XYZ convention (Rx @ Ry @ Rz), then applies the inverse
     rigid transformation: first undo translation, then undo rotation
     via the transposed rotation matrix (R^T = R^-1 for orthogonal R).
 
@@ -157,8 +160,8 @@ def _inverse_affine_cpu(landmarks: np.ndarray, rotation: np.ndarray, translation
 
         Rz = np.array([[np.cos(psi), -np.sin(psi), 0], [np.sin(psi), np.cos(psi), 0], [0, 0, 1]])
 
-        # Composite rotation: Tait-Bryan ZYX convention (extrinsic XYZ)
-        R = Rz @ Ry @ Rx
+        # Composite rotation: OpenFace's XYZ convention, as in its Euler2RotationMatrix
+        R = Rx @ Ry @ Rz
 
         # Rotation matrices are orthogonal, so R^-1 = R^T
         R_inv = R.T
@@ -193,7 +196,7 @@ def _stack_matrices(rows: list) -> np.ndarray:
 def _rotation_matrices(rotation: np.ndarray) -> np.ndarray:
     """Build the per-frame rotation matrices of the inverse affine transform.
 
-    Uses the Tait-Bryan ZYX convention (Rz @ Ry @ Rx) of
+    Uses OpenFace's XYZ convention (Rx @ Ry @ Rz) of
     ``_inverse_affine_cpu``, in float64.
 
     Parameters
@@ -213,13 +216,13 @@ def _rotation_matrices(rotation: np.ndarray) -> np.ndarray:
     rx = _stack_matrices([[ones, zeros, zeros], [zeros, cos[:, 0], -sin[:, 0]], [zeros, sin[:, 0], cos[:, 0]]])
     ry = _stack_matrices([[cos[:, 1], zeros, sin[:, 1]], [zeros, ones, zeros], [-sin[:, 1], zeros, cos[:, 1]]])
     rz = _stack_matrices([[cos[:, 2], -sin[:, 2], zeros], [sin[:, 2], cos[:, 2], zeros], [zeros, zeros, ones]])
-    return rz @ ry @ rx
+    return rx @ ry @ rz
 
 
 def _inverse_affine_torch(landmarks: np.ndarray, rotation: np.ndarray, translation: np.ndarray) -> np.ndarray:
     """Remove rigid head motion from 3D landmarks using PyTorch.
 
-    Same Tait-Bryan ZYX inverse transformation as the CPU version, in
+    Same inverse transformation, in OpenFace's XYZ convention, as the CPU version, in
     float64. Runs on the GPU when CUDA is available and on the CPU
     otherwise; all landmarks of all frames are transformed in one batched
     matrix multiply.
@@ -265,7 +268,7 @@ def _inverse_affine_torch(landmarks: np.ndarray, rotation: np.ndarray, translati
 def _inverse_affine_cupy(landmarks: np.ndarray, rotation: np.ndarray, translation: np.ndarray) -> np.ndarray:
     """Remove rigid head motion from 3D landmarks using CuPy (GPU).
 
-    Applies the Tait-Bryan ZYX inverse transformation of the CPU version to
+    Applies the inverse transformation of the CPU version, in OpenFace's XYZ convention, to
     CuPy arrays on the GPU.
 
     Parameters
@@ -303,7 +306,7 @@ def _inverse_affine_cupy(landmarks: np.ndarray, rotation: np.ndarray, translatio
 
         Rz = cp.array([[cp.cos(psi), -cp.sin(psi), 0], [cp.sin(psi), cp.cos(psi), 0], [0, 0, 1]])
 
-        R = Rz @ Ry @ Rx
+        R = Rx @ Ry @ Rz
         R_inv = R.T
         t = translation_c[frame_idx]
 

@@ -1,6 +1,6 @@
 """
-Read OpenFace CSV and AFAR MAT output, and write AU results as CSV, JSON,
-HDF5 or MAT.
+Read OpenFace CSV and AFAR MAT output, frames x AUs matrices and landmark maps
+stored in MAT files, and write AU results as CSV, JSON, HDF5 or MAT.
 """
 
 import math
@@ -568,6 +568,118 @@ def _frames_by_aus(aus: Any, n_aus: int, mat_path: Path) -> np.ndarray:
             f"of its {n_aus} AU names."
         )
     return values.reshape(-1, n_aus)
+
+
+def _mat_variable(mat_path: Union[str, Path], variable: str) -> np.ndarray:
+    """Load one variable of a MATLAB .mat file.
+
+    Parameters
+    ----------
+    mat_path : str or Path
+        The .mat file.
+    variable : str
+        Name of the variable to load.
+
+    Returns
+    -------
+    numpy.ndarray
+        The variable as ``loadmat`` returns it.
+
+    Raises
+    ------
+    FileNotFoundError
+        If ``mat_path`` does not exist.
+    ValueError
+        If the file holds no variable of that name, naming the variables it
+        holds.
+    """
+    if not Path(mat_path).is_file():
+        raise FileNotFoundError(f"MAT file not found: {mat_path}")
+    data = loadmat(str(mat_path))
+    if variable not in data:
+        present = [name for name in data if not name.startswith("__")]
+        raise ValueError(f"{mat_path} holds no variable {variable!r}; it holds {present}.")
+    return data[variable]
+
+
+def read_au_matrix(mat_path: Union[str, Path], variable: str, au_ids: List[int]) -> pd.DataFrame:
+    """
+    Read a frames x AUs matrix stored as one variable of a .mat file.
+
+    The study files of the publication store each clip's rig ground truth and
+    each detector's prediction this way, for example ``actual_mat`` or
+    ``normed_OF_pred``, with one column per AU and no AU names in the file.
+
+    Parameters
+    ----------
+    mat_path : str or Path
+        The .mat file.
+    variable : str
+        Name of the matrix variable.
+    au_ids : list of int
+        The AU of each column, in column order.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per frame, indexed from 0, and one column per AU, named
+        ``AU01`` and so on, in float64.
+
+    Raises
+    ------
+    FileNotFoundError
+        If ``mat_path`` does not exist.
+    ValueError
+        If the file holds no such variable, naming the variables it holds,
+        or if the variable is not a matrix with one column per AU id, naming
+        its shape and the number of ids.
+    """
+    values = np.asarray(_mat_variable(mat_path, variable), dtype=np.float64)
+    if values.ndim != 2 or values.shape[1] != len(au_ids):
+        raise ValueError(
+            f"{variable!r} in {mat_path} has shape {values.shape}, which does not give one column for each "
+            f"of the {len(au_ids)} AU ids."
+        )
+    return pd.DataFrame(values, columns=[normalize_au_name(au_id) for au_id in au_ids])
+
+
+def read_landmark_mapping(mat_path: Union[str, Path], variable: str = "AU_landm_mapping") -> Dict[str, np.ndarray]:
+    """
+    Read a landmark map stored as a cell array of label, name and landmark indices.
+
+    The publication's ``AU_landm_mapping.mat`` holds one row per animation:
+    its label, such as ``AU01`` or ``browsAU12``, a description, and the
+    1-based indices of the within-face landmarks the animation is expected
+    to move.
+
+    Parameters
+    ----------
+    mat_path : str or Path
+        The .mat file.
+    variable : str
+        Name of the cell-array variable.
+
+    Returns
+    -------
+    dict of str to numpy.ndarray
+        Each label's landmark indices, 0-based, in file order.
+
+    Raises
+    ------
+    FileNotFoundError
+        If ``mat_path`` does not exist.
+    ValueError
+        If the file holds no such variable, naming the variables it holds,
+        or if the variable is not a cell array of three columns, naming its
+        shape.
+    """
+    cells = _mat_variable(mat_path, variable)
+    if cells.dtype != object or cells.ndim != 2 or cells.shape[1] != 3:
+        raise ValueError(
+            f"{variable!r} in {mat_path} has shape {cells.shape}; a landmark map is a cell array with "
+            f"three columns: label, name and landmark indices."
+        )
+    return {str(np.ravel(label)[0]): np.ravel(indices).astype(int) - 1 for label, _, indices in cells}
 
 
 def nan_to_none(value: Any) -> Any:

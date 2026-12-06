@@ -1,8 +1,10 @@
 """
 AU-specific metrics for evaluation and classification.
 
-:class:`AUMetrics` scores AU predictions against ground truth, and
-:class:`DetectorComparison` compares the outputs of two detectors.
+:class:`AUMetrics` scores AU predictions against ground truth,
+:func:`frame_classification_metrics` scores every frame and AU of a recording
+against its ground truth, and :class:`DetectorComparison` compares the outputs
+of two detectors.
 """
 
 from typing import Dict, List, Tuple, Optional, Union
@@ -201,6 +203,243 @@ def _check_scale(values, scale, label):
         raise ValueError(f"{label} has values outside its scale {tuple(scale)}: {found}.")
 
 
+def _rate(numerator, denominator, name, cause):
+    """Divide two counts, giving NaN with a warning when the denominator is 0.
+
+    Parameters
+    ----------
+    numerator, denominator : int
+        The counts.
+    name : str
+        The rate, used in the warning.
+    cause : str
+        What a zero denominator means, used in the warning.
+
+    Returns
+    -------
+    float
+        ``numerator / denominator``, or NaN.
+
+    Warns
+    -----
+    UserWarning
+        When the denominator is 0.
+    """
+    if denominator == 0:
+        warnings.warn(f"{name} is undefined: the {cause}.", UserWarning, stacklevel=3)
+        return float("nan")
+    return numerator / denominator
+
+
+def _aligned_cells(truth, prediction, aus):
+    """Return the truth and prediction as matching float arrays of frames by AUs, with their column labels.
+
+    Parameters
+    ----------
+    truth, prediction : pandas.DataFrame or array_like
+        Frames by AUs. Two DataFrames are matched by column name.
+    aus : list or None
+        Columns of both DataFrames to keep; None keeps the columns of
+        ``truth``.
+
+    Returns
+    -------
+    tuple
+        ``(truth, prediction, labels)``: two arrays of one shape and one label
+        per column, the column names of DataFrames or the column positions
+        of arrays.
+
+    Raises
+    ------
+    ValueError
+        If DataFrames lack a column of ``aus`` or of ``truth``, naming it; if
+        ``aus`` is given for arrays; or if the arrays differ in shape or are
+        not 2-D, naming the shapes.
+    """
+    if isinstance(truth, pd.DataFrame) and isinstance(prediction, pd.DataFrame):
+        labels = list(truth.columns) if aus is None else list(aus)
+        for name, table in (("truth", truth), ("prediction", prediction)):
+            missing = [label for label in labels if label not in table.columns]
+            if missing:
+                raise ValueError(f"The {name} has no column for {missing}.")
+        return truth[labels].to_numpy(dtype=float), prediction[labels].to_numpy(dtype=float), labels
+    if aus is not None:
+        raise ValueError("aus selects columns by name, which needs truth and prediction as DataFrames.")
+    truth, prediction = np.asarray(truth, dtype=float), np.asarray(prediction, dtype=float)
+    if truth.shape != prediction.shape or truth.ndim != 2:
+        raise ValueError(
+            f"Truth {truth.shape} and prediction {prediction.shape} must be matrices of frames by AUs "
+            f"of the same shape."
+        )
+    return truth, prediction, list(range(truth.shape[1]))
+
+
+def _reported_cells(truth, prediction):
+    """Return the mask of cells that hold a value in both matrices, warning about the others.
+
+    Parameters
+    ----------
+    truth, prediction : numpy.ndarray
+        Matrices of one shape, NaN where a value is missing.
+
+    Returns
+    -------
+    numpy.ndarray
+        Boolean mask of the cells to score.
+
+    Warns
+    -----
+    UserWarning
+        When some cells hold NaN, naming how many of all cells are left out.
+    """
+    reported = ~np.isnan(truth) & ~np.isnan(prediction)
+    if not reported.all():
+        warnings.warn(
+            f"{int((~reported).sum())} of {reported.size} cells hold no value in the truth or the prediction "
+            f"and are left out.",
+            UserWarning,
+            stacklevel=3,
+        )
+    return reported
+
+
+def _cell_scores(truth, prediction, truth_threshold, prediction_threshold, label):
+    """Score flattened cells of a truth and a prediction.
+
+    Parameters
+    ----------
+    truth, prediction : numpy.ndarray
+        The cells to score, 1-D, without NaN.
+    truth_threshold, prediction_threshold : float
+        Values above these count as active.
+    label : str
+        What is scored, used in warnings.
+
+    Returns
+    -------
+    dict
+        ``TP``, ``FP``, ``TN``, ``FN``, ``TPR``, ``FPR``, ``F1`` and ``AUC``.
+    """
+    active = truth > truth_threshold
+    detected = prediction > prediction_threshold
+    tp, fp = int(np.sum(active & detected)), int(np.sum(~active & detected))
+    tn, fn = int(np.sum(~active & ~detected)), int(np.sum(active & ~detected))
+    return {
+        "TP": tp,
+        "FP": fp,
+        "TN": tn,
+        "FN": fn,
+        "TPR": _rate(tp, tp + fn, f"TPR of {label}", "ground truth has no active cell"),
+        "FPR": _rate(fp, fp + tn, f"FPR of {label}", "ground truth has no inactive cell"),
+        "F1": _rate(2 * tp, 2 * tp + fp + fn, f"F1 of {label}", "truth and prediction have no active cell"),
+        "AUC": _cell_auc(active, prediction, label),
+    }
+
+
+def _cell_auc(active, scores, label):
+    """Return the ROC AUC of continuous scores against binary labels, NaN with a warning for one class.
+
+    Parameters
+    ----------
+    active : numpy.ndarray
+        Binary ground truth labels.
+    scores : numpy.ndarray
+        Continuous prediction scores.
+    label : str
+        What is scored, used in the warning.
+
+    Returns
+    -------
+    float
+        The area under the ROC curve, or NaN.
+
+    Warns
+    -----
+    UserWarning
+        When the labels hold one class, which leaves the curve undefined.
+    """
+    if np.unique(active).size < 2:
+        warnings.warn(
+            f"ROC AUC of {label} is undefined: the ground truth holds one class.", UserWarning, stacklevel=3
+        )
+        return float("nan")
+    return float(roc_auc_score(active, scores))
+
+
+def frame_classification_metrics(
+    truth: Union[pd.DataFrame, np.ndarray],
+    prediction: Union[pd.DataFrame, np.ndarray],
+    truth_threshold: float = 0.2,
+    prediction_threshold: float = 0.2,
+    aus: Optional[List] = None,
+    per_au: bool = False,
+) -> Union[Dict[str, float], pd.DataFrame]:
+    """
+    Score a prediction against its ground truth over every frame and AU of a recording.
+
+    Each cell of the frames x AUs matrices is one observation. A cell is
+    active in the ground truth when its value is above ``truth_threshold``
+    and detected when the prediction is above ``prediction_threshold``; a
+    value equal to a threshold counts as inactive. The ROC AUC compares the
+    binarized ground truth with the continuous prediction. This is the
+    scoring of Nizamoğlu, Herholz & Dobs (2026), where both inputs lie on
+    0-1, both thresholds are 0.2, and one video gives one score over its
+    60 x 11 cells.
+
+    A cell that is NaN in either matrix, such as a frame the detector lost,
+    is left out with a warning.
+
+    Parameters
+    ----------
+    truth : pandas.DataFrame or array_like
+        Ground truth, frames by AUs, such as the rig activation on 0-1.
+    prediction : pandas.DataFrame or array_like
+        Detector output on the same frames and AUs, on the scale the
+        thresholds refer to. Two DataFrames are matched by column name.
+    truth_threshold : float
+        Ground truth value above which a cell is active.
+    prediction_threshold : float
+        Prediction value above which a cell is detected.
+    aus : list, optional
+        Columns to score, for DataFrames. None scores every column of
+        ``truth``.
+    per_au : bool
+        Score each AU column on its own.
+
+    Returns
+    -------
+    dict or pandas.DataFrame
+        ``TP``, ``FP``, ``TN`` and ``FN`` as integers, and ``TPR``, ``FPR``,
+        ``F1`` and ``AUC``. With ``per_au``, a DataFrame with these columns
+        and one row per AU, indexed by column name (or position, for
+        arrays). A rate whose denominator is 0, and the AUC of a ground truth
+        with one class, are NaN with a warning.
+
+    Raises
+    ------
+    ValueError
+        If the two inputs do not match: DataFrames lacking a column, naming
+        it, or arrays of different shapes, naming both.
+    """
+    truth, prediction, labels = _aligned_cells(truth, prediction, aus)
+    reported = _reported_cells(truth, prediction)
+    if not per_au:
+        return _cell_scores(
+            truth[reported], prediction[reported], truth_threshold, prediction_threshold, "all cells"
+        )
+    rows = [
+        _cell_scores(
+            truth[reported[:, column], column],
+            prediction[reported[:, column], column],
+            truth_threshold,
+            prediction_threshold,
+            str(label),
+        )
+        for column, label in enumerate(labels)
+    ]
+    return pd.DataFrame(rows, index=labels)
+
+
 class AUMetrics:
     """
     Metrics for evaluating AU detection performance.
@@ -265,6 +504,34 @@ class AUMetrics:
             y_true, y_pred, average=average, zero_division=np.nan
         )
         return float(precision), float(recall)
+
+    def compute_false_positive_rate(self, y_true: np.ndarray, y_pred: np.ndarray) -> float:
+        """
+        Compute the false positive rate, the share of the negatives predicted positive.
+
+        Parameters
+        ----------
+        y_true : np.ndarray
+            Ground truth binary labels.
+        y_pred : np.ndarray
+            Predicted binary labels.
+
+        Returns
+        -------
+        float
+            ``fp / (fp + tn)``. NaN when the ground truth has no negative.
+
+        Warns
+        -----
+        UserWarning
+            When the ground truth has no negative, which leaves the rate
+            undefined.
+        """
+        negatives = np.asarray(y_true) == 0
+        detected = np.asarray(y_pred) != 0
+        return _rate(
+            int(np.sum(negatives & detected)), int(np.sum(negatives)), "FPR", "ground truth has no negative"
+        )
 
     def compute_auc_roc(self, y_true: np.ndarray, y_score: np.ndarray, au_id: Optional[int] = None) -> float:
         """
@@ -1034,3 +1301,41 @@ def normalize_au_name_for_comparison(au_name: str) -> str:
         Normalized AU name (AU01 format).
     """
     return normalize_au_name(au_name, format="standard")
+
+
+def normalize_detector_outputs(
+    openface_data: np.ndarray,
+    afar_data: np.ndarray,
+    openface_scale: Tuple[float, float] = _OPENFACE_SCALE,
+    afar_scale: Tuple[float, float] = _AFAR_SCALE,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """
+    Rescale OpenFace intensities to 0-1 and check AFAR scores against their range.
+
+    This is the path ``facet.au_detection.metrics.normalize_detector_outputs``
+    that Nizamoğlu, Herholz & Dobs (2026) cite. It returns what
+    :meth:`DetectorComparison.normalize_detector_outputs` returns.
+
+    Parameters
+    ----------
+    openface_data : np.ndarray
+        OpenFace output data.
+    afar_data : np.ndarray
+        AFAR output data.
+    openface_scale : Tuple[float, float]
+        (min, max) for OpenFace scale.
+    afar_scale : Tuple[float, float]
+        (min, max) for AFAR scale.
+
+    Returns
+    -------
+    Tuple[np.ndarray, np.ndarray]
+        ``(normalized_openface, afar)``.
+
+    Raises
+    ------
+    ValueError
+        If an OpenFace value lies outside ``openface_scale`` or an AFAR value
+        outside ``afar_scale``, naming the values.
+    """
+    return DetectorComparison().normalize_detector_outputs(openface_data, afar_data, openface_scale, afar_scale)

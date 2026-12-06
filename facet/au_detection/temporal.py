@@ -4,7 +4,9 @@ Temporal dynamics analysis for Action Units.
 :class:`TemporalAUAnalyzer` detects onsets, offsets and apexes,
 cross-correlates AU pairs over a range of lags, measures synchrony across
 AUs, classifies activation patterns and computes transition matrices between
-AU states.
+AU states. :func:`cross_correlation_with_truth` and
+:func:`zero_lag_correlation_with_truth` correlate a prediction with its
+ground truth.
 
 A frame that does not report an AU, or reports it as NaN, is NaN in the
 extracted sequence. Such a frame is never active. An activation that reaches
@@ -18,14 +20,17 @@ non-NaN intensity for it, and from presence for an AU reported as presence
 alone. Each result records the signal in ``velocity_signal``.
 """
 
+import warnings
 from dataclasses import dataclass, field
 from itertools import combinations
-from typing import List, Dict, Optional, Tuple
+from typing import List, Dict, Optional, Tuple, Union
 import numpy as np
+import pandas as pd
 from scipy import signal, stats
 from scipy.ndimage import gaussian_filter1d
 
 from .detectors import AUResult
+from .metrics import _aligned_cells, _reported_cells
 
 
 @dataclass
@@ -1325,3 +1330,177 @@ def _duration_class(avg_duration, fps):
     if avg_duration < 4 * fps:
         return "macro"
     return "sustained"
+
+
+def _truth_lag_profile(truth, prediction, max_lag, label):
+    """Cross-correlate one truth trace with its prediction over the cells both hold a value for.
+
+    Parameters
+    ----------
+    truth, prediction : numpy.ndarray
+        1-D traces of equal length, NaN where a value is missing.
+    max_lag : int or None
+        Largest absolute lag; None uses a quarter of the trace length.
+    label : str
+        What is correlated, used in the error message.
+
+    Returns
+    -------
+    tuple of numpy.ndarray
+        ``(lags, correlation)`` for every lag up to ``max_lag``.
+
+    Raises
+    ------
+    ValueError
+        If either trace has no variance over the shared cells, naming
+        ``label``.
+    """
+    shared = ~np.isnan(truth) & ~np.isnan(prediction)
+    if _is_constant(truth[shared]) or _is_constant(prediction[shared]):
+        raise ValueError(
+            f"The correlation of {label} is undefined: the truth or the prediction has no variance over the "
+            f"{int(shared.sum())} cells both hold a value for."
+        )
+    correlation, lags = _shared_frame_cross_correlation(truth, prediction, shared)
+    max_lag = truth.size // 4 if max_lag is None else max_lag
+    keep = np.abs(lags) <= max_lag
+    return lags[keep], correlation[keep]
+
+
+def _per_au_profiles(truth, prediction, labels, max_lag):
+    """Cross-correlate each AU column of a truth with its prediction.
+
+    Parameters
+    ----------
+    truth, prediction : numpy.ndarray
+        Frames by AUs, NaN where a value is missing.
+    labels : list
+        One label per column.
+    max_lag : int or None
+        Largest absolute lag; None uses a quarter of the frame count.
+
+    Returns
+    -------
+    tuple
+        ``(lags, profiles)``: the lags and a DataFrame of one column per AU,
+        indexed by lag. A column whose truth or prediction has no variance
+        is NaN.
+
+    Warns
+    -----
+    UserWarning
+        For each AU whose correlation is undefined, naming it.
+    """
+    max_lag = truth.shape[0] // 4 if max_lag is None else max_lag
+    lags = np.arange(-max_lag, max_lag + 1)
+    profiles = pd.DataFrame(np.nan, index=lags, columns=labels)
+    for column, label in enumerate(labels):
+        shared = ~np.isnan(truth[:, column]) & ~np.isnan(prediction[:, column])
+        if _is_constant(truth[shared, column]) or _is_constant(prediction[shared, column]):
+            warnings.warn(
+                f"The correlation of {label} is undefined, as the truth or the prediction has no variance. "
+                f"It is NaN.",
+                UserWarning,
+                stacklevel=3,
+            )
+            continue
+        column_lags, correlation = _truth_lag_profile(truth[:, column], prediction[:, column], max_lag, label)
+        profiles[label] = pd.Series(correlation, index=column_lags)
+    return lags, profiles
+
+
+def cross_correlation_with_truth(
+    truth: Union[pd.DataFrame, np.ndarray],
+    prediction: Union[pd.DataFrame, np.ndarray],
+    max_lag: Optional[int] = None,
+    per_au: bool = False,
+) -> Tuple[np.ndarray, Union[np.ndarray, pd.DataFrame]]:
+    """
+    Cross-correlate a prediction with its ground truth over a range of lags.
+
+    Both frames x AUs matrices are flattened column by column, keeping each
+    AU's time course contiguous in the trace. Each trace is centred on its
+    mean, and the correlation at each lag is divided by the trace length and
+    the two population standard deviations. The value at lag 0 is Pearson's
+    r of the two traces. This is the temporal alignment of
+    Nizamoğlu, Herholz & Dobs (2026), with a default lag range of a quarter
+    of the trace. A positive lag means the prediction leads the truth.
+
+    A cell that is NaN in either matrix, such as a frame the detector lost,
+    is left out of every lag with a warning.
+
+    Parameters
+    ----------
+    truth : pandas.DataFrame or array_like
+        Ground truth, frames by AUs.
+    prediction : pandas.DataFrame or array_like
+        Detector output on the same frames and AUs. Two DataFrames are
+        matched by column name.
+    max_lag : int, optional
+        Largest absolute lag, at least 0. None uses a quarter of the trace
+        length, or of the frame count with ``per_au``.
+    per_au : bool
+        Correlate each AU column on its own.
+
+    Returns
+    -------
+    tuple
+        ``(lags, correlation)``: the lags from ``-max_lag`` to ``max_lag``,
+        and the correlation at each, an array, or with ``per_au`` a
+        DataFrame indexed by lag with one column per AU. An AU whose truth
+        or prediction has no variance is NaN with a warning.
+
+    Raises
+    ------
+    ValueError
+        If ``max_lag`` is negative, naming it; if the inputs do not match,
+        naming them; or, for the whole trace, if the truth or the prediction
+        has no variance.
+    """
+    if max_lag is not None and max_lag < 0:
+        raise ValueError(f"max_lag must be at least 0, got {max_lag}.")
+    truth, prediction, labels = _aligned_cells(truth, prediction, None)
+    _reported_cells(truth, prediction)
+    if per_au:
+        return _per_au_profiles(truth, prediction, labels, max_lag)
+    return _truth_lag_profile(
+        truth.flatten(order="F"), prediction.flatten(order="F"), max_lag, "the prediction with the truth"
+    )
+
+
+def zero_lag_correlation_with_truth(
+    truth: Union[pd.DataFrame, np.ndarray],
+    prediction: Union[pd.DataFrame, np.ndarray],
+    per_au: bool = False,
+) -> Union[float, pd.Series]:
+    """
+    Correlate a prediction with its ground truth at lag 0.
+
+    The value is Pearson's r of the two column-major traces, as in
+    :func:`cross_correlation_with_truth`; it is the zero-lag
+    cross-correlation of Nizamoğlu, Herholz & Dobs (2026).
+
+    Parameters
+    ----------
+    truth : pandas.DataFrame or array_like
+        Ground truth, frames by AUs.
+    prediction : pandas.DataFrame or array_like
+        Detector output on the same frames and AUs.
+    per_au : bool
+        Correlate each AU column on its own.
+
+    Returns
+    -------
+    float or pandas.Series
+        The correlation, or with ``per_au`` one value per AU, NaN with a
+        warning for an AU whose truth or prediction has no variance.
+
+    Raises
+    ------
+    ValueError
+        As :func:`cross_correlation_with_truth`.
+    """
+    _, correlation = cross_correlation_with_truth(truth, prediction, max_lag=0, per_au=per_au)
+    if per_au:
+        return correlation.loc[0]
+    return float(correlation[0])

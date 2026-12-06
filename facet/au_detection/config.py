@@ -1,4 +1,4 @@
-"""Configuration dataclass, per-detector presets and AU tables."""
+"""Configuration dataclass, per-detector presets, AU tables and the publication preset."""
 
 from dataclasses import dataclass, field
 from typing import Any, Dict
@@ -255,3 +255,37 @@ LANDMARK_REGIONS = {
 # Frames times landmarks above which device='auto' in
 # facet.au_detection.landmarks looks for a GPU
 DEVICE_AUTO_SELECT_THRESHOLD = 10000
+
+# Settings of the analyses in Nizamoğlu, Herholz & Dobs (2026), doi 10.31234/osf.io/jpa6v_v2:
+# - truth_threshold, prediction_threshold: a rig value or a detector output on 0-1
+#   above which a cell counts as active, for both the ground truth and the prediction
+# - aus: the 11 AUs the avatars animate, in the column order of the study's matrices
+# - landmark_mapping: the map of compute_expected_motion_ratio, the study's region map
+# - avatars, animations: the order of the avatars and animations in the paper's figures
+NIZAMOGLU2026 = {
+    "truth_threshold": 0.2,
+    "prediction_threshold": 0.2,
+    "aus": [1, 2, 4, 6, 7, 10, 12, 14, 15, 17, 23],
+    "landmark_mapping": "region",
+    "avatars": ["Ada", "Pia", "Cooper", "Garry"],
+    "animations": [
+        "AU01",
+        "AU02",
+        "AU04",
+        "AU06",
+        "AU07",
+        "AU10",
+        "AU12",
+        "AU14",
+        "AU15",
+        "AU17",
+        "AU23",
+        "browsAll",
+        "browsAU10",
+        "browsAU12",
+        "browsAU14",
+        "browsAU15",
+        "browsAU17",
+        "browsAU23",
+    ],
+}

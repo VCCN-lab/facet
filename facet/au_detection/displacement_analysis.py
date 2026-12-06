@@ -4,24 +4,37 @@ Within-face landmark displacement from BIDS derivatives, compared across avatars
 Loads 3D landmarks and 6-DoF pose written by OpenFace 2.x, computes a
 pose-corrected displacement matrix per clip, correlates those matrices
 between avatars performing the same animation, and computes an
-expected-motion ratio per AU.
+expected-motion ratio per AU, AU set or recording, under the FACS landmark map
+or the region map of the publication.
 """
 
 import warnings
 from itertools import combinations
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+from typing import Dict, Optional, Sequence, Tuple, Union
 
 import numpy as np
 import pandas as pd
 from scipy import stats
 
+from .config import LANDMARK_REGIONS
 from .landmarks import (
     AU_LANDMARK_MAPPING,
     WITHIN_FACE_INDICES,
     _check_reference_frame,
     compute_within_face_displacement,
 )
+
+# The landmark map of Nizamoğlu, Herholz & Dobs (2026), as columns of the
+# within-face matrix: the 10 brow landmarks for AU1, AU2, AU4, AU6 and AU7, and
+# the 20 mouth landmarks for AU10, AU12, AU14, AU15, AU17 and AU23. This is the
+# map of AU_landm_mapping.mat in the study's analysis code.
+_BROWS = [index - 17 for index in LANDMARK_REGIONS["eyebrows"]]
+_MOUTH = [index - 17 for index in LANDMARK_REGIONS["mouth"]]
+REGION_LANDMARK_MAPPING = {
+    **{au_id: _BROWS for au_id in (1, 2, 4, 6, 7)},
+    **{au_id: _MOUTH for au_id in (10, 12, 14, 15, 17, 23)},
+}
 
 
 def load_landmarks_3d_from_derivatives(
@@ -320,6 +333,45 @@ def animation_label(task: str, variant: Optional[str] = None) -> str:
     return task
 
 
+def animation_au_ids(task: str, variant: Optional[str] = None) -> Tuple[int, ...]:
+    """Return the AUs an animation of the publication stimuli moves.
+
+    A task ``AU<n>`` animates AU n. The ``brows`` variant adds the eyebrow
+    set, AU1, AU2 and AU4, and ``AUall`` with the ``brows`` variant animates
+    the eyebrow set alone.
+
+    Parameters
+    ----------
+    task : str
+        Task label, e.g. ``"AU12"`` or ``"AUall"``.
+    variant : str or None, optional
+        ``"brows"``, or ``None`` for a single-AU animation.
+
+    Returns
+    -------
+    tuple of int
+        The animated AUs in ascending order.
+
+    Raises
+    ------
+    ValueError
+        If the variant is neither ``None`` nor ``"brows"``, if ``AUall``
+        comes without the ``brows`` variant, or if the task names no AU,
+        naming the task and variant.
+    """
+    brows = (1, 2, 4)
+    single = task[2:].isdigit() and task.startswith("AU")
+    if variant not in (None, "brows") or not (single or (task == "AUall" and variant == "brows")):
+        raise ValueError(
+            f"Task {task!r} with variant {variant!r} names no animation of the publication stimuli; expected "
+            f"'AU<n>', optionally with variant 'brows', or 'AUall' with variant 'brows'."
+        )
+    if task == "AUall":
+        return brows
+    au_ids = {int(task[2:])} | (set(brows) if variant == "brows" else set())
+    return tuple(sorted(au_ids))
+
+
 def compute_pairwise_displacement_correlations(
     displacement_matrices: Dict[Tuple[str, str, Optional[str]], np.ndarray],
 ) -> pd.DataFrame:
@@ -470,32 +522,47 @@ def _require_same_shape(label, avatar_0, matrix_0, avatar_1, matrix_1):
 
 def compute_expected_motion_ratio(
     displacement_matrix: np.ndarray,
-    au_id: int,
+    au_id: Union[int, Sequence[int]],
+    mapping: str = "facs",
 ) -> Dict[str, float]:
     """
     Compute the ratio of displacement in an AU's landmarks to all other landmarks.
 
     The ratio divides the mean displacement of the AU's expected-to-be-active
     landmarks by the mean displacement of the remaining landmarks. A ratio
-    above 1 indicates greater activation in the AU's regions.
+    above 1 indicates greater activation in the AU's regions. For a set of
+    AUs, such as an animation that combines several, the active landmarks
+    are those of any AU in the set.
 
     The matrix holds the 51 within-face landmarks: the 68-point set without
-    its 17 face-contour points. AU landmark indices are therefore shifted by
-    -17. Contour points mapped to an AU lie outside the matrix, and the ratio
-    covers the AU's remaining landmarks. Two AUs are affected: AU17 loses 3
-    of its 6 landmarks, and AU26 loses 7 of its 17. Each emits a warning
-    naming how many were left out.
+    its 17 face-contour points, in index order. Two landmark maps are
+    available:
+
+    - ``"facs"``: :data:`~facet.au_detection.landmarks.AU_LANDMARK_MAPPING`,
+      the landmarks each AU moves in FACS, shifted by -17. Contour points
+      mapped to an AU lie outside the matrix, and the ratio covers the AU's
+      remaining landmarks. Two AUs are affected: AU17 loses 3 of its 6
+      landmarks, and AU26 loses 7 of its 17. Each emits a warning naming how
+      many were left out.
+    - ``"region"``: :data:`REGION_LANDMARK_MAPPING`, the map of Nizamoğlu,
+      Herholz & Dobs (2026), which assigns the 10 brow landmarks to AU1, AU2,
+      AU4, AU6 and AU7 and the 20 mouth landmarks to AU10, AU12, AU14, AU15,
+      AU17 and AU23.
 
     Both means leave out the NaN entries of the matrix, such as the frames
-    in which the detector lost the face.
+    in which the detector lost the face. Scaling the matrix by a constant,
+    as mean scaling does, leaves the ratio unchanged.
 
     Parameters
     ----------
     displacement_matrix : numpy.ndarray
         (n_frames, 51) displacement matrix (within-face), NaN in a lost
         frame.
-    au_id : int
-        AU identifier (e.g., 1 for AU01).
+    au_id : int or sequence of int
+        AU identifier (e.g., 1 for AU01), or the AUs of one animation, as
+        :func:`animation_au_ids` gives them.
+    mapping : {"facs", "region"}
+        Landmark map.
 
     Returns
     -------
@@ -505,27 +572,29 @@ def compute_expected_motion_ratio(
     Warns
     -----
     UserWarning
-        If some of the AU's mapped landmarks are face-contour points, which
-        the matrix does not hold. The ratio then covers the remaining
-        landmarks.
+        Under ``"facs"``, if some of an AU's mapped landmarks are
+        face-contour points, which the matrix does not hold. The ratio then
+        covers the remaining landmarks.
 
     Raises
     ------
     ValueError
-        If ``au_id`` has no landmark mapping, if every mapped landmark is a
-        face-contour point, if the AU's landmarks or the other landmarks
-        hold no value in any frame, or if the landmarks outside the mapping
-        show no displacement.
+        If ``mapping`` is unknown, naming it; if an AU has no landmarks in
+        the map, if every mapped landmark is a face-contour point, if the
+        AU's landmarks or the other landmarks hold no value in any frame, or
+        if the landmarks outside the mapping show no displacement.
     """
-    active_indices = _within_face_au_indices(au_id)
+    au_ids = [au_id] if np.isscalar(au_id) else list(au_id)
+    name = "AU" + "+".join(str(au) for au in au_ids)
+    active_indices = sorted(set().union(*(_mapped_indices(au, mapping) for au in au_ids)))
     inactive_indices = [idx for idx in range(51) if idx not in active_indices]
 
-    mean_active = _reported_mean(displacement_matrix[:, active_indices], f"AU{au_id}'s landmarks")
-    mean_inactive = _reported_mean(displacement_matrix[:, inactive_indices], f"the landmarks outside AU{au_id}")
+    mean_active = _reported_mean(displacement_matrix[:, active_indices], f"{name}'s landmarks")
+    mean_inactive = _reported_mean(displacement_matrix[:, inactive_indices], f"the landmarks outside {name}")
 
     if mean_inactive == 0:
         raise ValueError(
-            f"The landmarks outside AU{au_id}'s expected-to-be-active set show "
+            f"The landmarks outside {name}'s expected-to-be-active set show "
             f"no displacement, so the ratio is undefined."
         )
 
@@ -534,6 +603,76 @@ def compute_expected_motion_ratio(
         "mean_inactive": mean_inactive,
         "ratio": mean_active / mean_inactive,
     }
+
+
+def _mapped_indices(au_id, mapping):
+    """Return an AU's expected-to-be-active columns of the within-face matrix under a landmark map.
+
+    Parameters
+    ----------
+    au_id : int
+        AU identifier.
+    mapping : str
+        ``"facs"`` or ``"region"``.
+
+    Returns
+    -------
+    list of int
+        Column indices of the within-face matrix.
+
+    Raises
+    ------
+    ValueError
+        If ``mapping`` is unknown, naming it, or if the AU has no landmarks
+        in the region map, naming it and the mapped AUs.
+    """
+    if mapping == "facs":
+        return _within_face_au_indices(au_id)
+    if mapping != "region":
+        raise ValueError(f"Unknown landmark mapping {mapping!r}; expected 'facs' or 'region'.")
+    if au_id not in REGION_LANDMARK_MAPPING:
+        raise ValueError(
+            f"AU{au_id} has no landmarks in the region map, which maps AUs {sorted(REGION_LANDMARK_MAPPING)}."
+        )
+    return REGION_LANDMARK_MAPPING[au_id]
+
+
+def compute_expected_motion_ratios(
+    displacement_matrices: Dict[Tuple[str, str, Optional[str]], np.ndarray],
+    mapping: str = "facs",
+) -> pd.DataFrame:
+    """
+    Compute the expected-motion ratio of every recording over the AUs its animation moves.
+
+    Each recording's AU set comes from :func:`animation_au_ids`: the task's
+    AU, plus AU1, AU2 and AU4 for the brows variant.
+
+    Parameters
+    ----------
+    displacement_matrices : dict
+        Dict mapping (subject, task, variant) to (n_frames, 51) arrays, as
+        :func:`compute_displacement_matrices` returns it.
+    mapping : {"facs", "region"}
+        Landmark map, as in :func:`compute_expected_motion_ratio`.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per recording, sorted by subject, task and variant, with
+        columns ``Avatar``, ``Animation`` (as :func:`animation_label` names
+        it), ``mean_active``, ``mean_inactive`` and ``ratio``.
+
+    Raises
+    ------
+    ValueError
+        As :func:`animation_au_ids` and :func:`compute_expected_motion_ratio`.
+    """
+    rows = []
+    for subject, task, variant in sorted(displacement_matrices, key=lambda key: (key[0], key[1], key[2] or "")):
+        matrix = displacement_matrices[(subject, task, variant)]
+        ratio = compute_expected_motion_ratio(matrix, animation_au_ids(task, variant), mapping=mapping)
+        rows.append({"Avatar": subject, "Animation": animation_label(task, variant), **ratio})
+    return pd.DataFrame(rows, columns=["Avatar", "Animation", "mean_active", "mean_inactive", "ratio"])
 
 
 def _reported_mean(values, landmarks):
