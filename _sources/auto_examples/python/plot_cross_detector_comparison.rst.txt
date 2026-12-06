@@ -356,7 +356,7 @@ the animated action units.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.127 seconds)
+   **Total running time of the script:** (0 minutes 1.133 seconds)
 
 
 .. _sphx_glr_download_auto_examples_python_plot_cross_detector_comparison.py:

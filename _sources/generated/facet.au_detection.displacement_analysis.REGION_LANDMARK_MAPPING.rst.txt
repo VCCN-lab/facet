@@ -1,0 +1,6 @@
+﻿facet.au\_detection.displacement\_analysis.REGION\_LANDMARK\_MAPPING
+====================================================================
+
+.. currentmodule:: facet.au_detection.displacement_analysis
+
+.. autodata:: REGION_LANDMARK_MAPPING

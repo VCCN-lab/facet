@@ -1,0 +1,6 @@
+﻿facet.au\_detection.displacement\_analysis.compute\_expected\_motion\_ratios
+============================================================================
+
+.. currentmodule:: facet.au_detection.displacement_analysis
+
+.. autofunction:: compute_expected_motion_ratios

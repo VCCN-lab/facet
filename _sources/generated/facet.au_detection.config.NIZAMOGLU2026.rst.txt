@@ -1,0 +1,6 @@
+﻿facet.au\_detection.config.NIZAMOGLU2026
+========================================
+
+.. currentmodule:: facet.au_detection.config
+
+.. autodata:: NIZAMOGLU2026

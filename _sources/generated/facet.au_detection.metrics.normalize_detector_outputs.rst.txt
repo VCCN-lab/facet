@@ -1,0 +1,6 @@
+﻿facet.au\_detection.metrics.normalize\_detector\_outputs
+========================================================
+
+.. currentmodule:: facet.au_detection.metrics
+
+.. autofunction:: normalize_detector_outputs

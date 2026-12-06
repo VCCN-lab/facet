@@ -1,0 +1,6 @@
+﻿facet.data.reference.reference\_entities
+========================================
+
+.. currentmodule:: facet.data.reference
+
+.. autofunction:: reference_entities

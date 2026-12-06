@@ -481,7 +481,7 @@ cross-correlation and the synchrony are available from Python only.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.733 seconds)
+   **Total running time of the script:** (0 minutes 0.734 seconds)
 
 
 .. _sphx_glr_download_auto_examples_python_plot_temporal_dynamics.py:

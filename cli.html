@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Command line reference &mdash; facet 0.1.0 documentation</title>
+  <title>Command line reference &mdash; facet 0.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -20,7 +20,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/documentation_options.js?v=a58bc63e"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -151,6 +151,16 @@
 <li class="toctree-l4"><a class="reference internal" href="usage/utilities.html#batch-video-processing">Batch video processing</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="usage/reproducing.html">Reproducing the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#reference-data">Reference data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#frame-wise-classification">Frame-wise classification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#temporal-alignment">Temporal alignment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#landmark-displacement">Landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#cross-avatar-consistency">Cross-avatar consistency</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#expected-motion-ratio">Expected-motion ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#statistics">Statistics</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#examples-by-topic">Examples by topic</a></li>
@@ -166,7 +176,7 @@
 <li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#au-coverage">AU coverage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#id2">Detector selection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#installation-per-detector">Installation per detector</a></li>
-<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#further-detector-classes">Further detector classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#ensemble-detector">Ensemble detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#detector-licenses">Detector licenses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#see-also">See also</a></li>
 </ul>
@@ -210,6 +220,14 @@
 <li class="toctree-l2"><a class="reference internal" href="detectors/pyafar.html#see-also">See also</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="detectors/afar_matlab.html">AFAR (MATLAB)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="detectors/afar_matlab.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/afar_matlab.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/afar_matlab.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/afar_matlab.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/afar_matlab.html#citation-and-license">Citation and license</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
@@ -231,6 +249,7 @@
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_cross_detector_comparison.html">Analysis: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_au_metrics.html">Analysis: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_visualization.html">Visualization: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_reproduce_nizamoglu2026.html">Reproducing the publication</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="auto_examples/cli/index.html">Command-line examples</a><ul>
@@ -246,6 +265,7 @@
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_compare.html">Command line: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_metrics.html">Command line: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_visualization.html">Command line: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_reproduce_nizamoglu2026.html">Command line: reproducing the publication</a></li>
 </ul>
 </li>
 </ul>
@@ -283,6 +303,7 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.PYAFAR_INTENSITY_AUS.html">facet.au_detection.config.PYAFAR_INTENSITY_AUS</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.AU_NAMES.html">facet.au_detection.config.AU_NAMES</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.LANDMARK_REGIONS.html">facet.au_detection.config.LANDMARK_REGIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.NIZAMOGLU2026.html">facet.au_detection.config.NIZAMOGLU2026</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.temporal">Temporal analysis</a><ul>
@@ -290,6 +311,8 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.OnsetOffsetResult.html">facet.au_detection.temporal.OnsetOffsetResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.CorrelationResult.html">facet.au_detection.temporal.CorrelationResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.TemporalPattern.html">facet.au_detection.temporal.TemporalPattern</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.cross_correlation_with_truth.html">facet.au_detection.temporal.cross_correlation_with_truth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.zero_lag_correlation_with_truth.html">facet.au_detection.temporal.zero_lag_correlation_with_truth</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.landmarks">Landmark analysis</a><ul>
@@ -310,6 +333,8 @@
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.metrics">Metrics and detector comparison</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.DetectorComparison.html">facet.au_detection.metrics.DetectorComparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.AUMetrics.html">facet.au_detection.metrics.AUMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.frame_classification_metrics.html">facet.au_detection.metrics.frame_classification_metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.normalize_detector_outputs.html">facet.au_detection.metrics.normalize_detector_outputs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.normalize_au_name_for_comparison.html">facet.au_detection.metrics.normalize_au_name_for_comparison</a></li>
 </ul>
 </li>
@@ -336,7 +361,10 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.compute_displacement_matrices.html">facet.au_detection.displacement_analysis.compute_displacement_matrices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html">facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.animation_label.html">facet.au_detection.displacement_analysis.animation_label</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.animation_au_ids.html">facet.au_detection.displacement_analysis.animation_au_ids</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratios.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING.html">facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives.html">facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives</a></li>
 </ul>
 </li>
@@ -368,6 +396,17 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.data.stimuli.ZENODO_RECORD_ID.html">facet.data.stimuli.ZENODO_RECORD_ID</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.data.reference">Reference results of the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.fetch_reference_analysis.html">facet.data.reference.fetch_reference_analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.load_reference_matrices.html">facet.data.reference.load_reference_matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.load_reference_displacements.html">facet.data.reference.load_reference_displacements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.convert_reference_to_bids.html">facet.data.reference.convert_reference_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.reference_entities.html">facet.data.reference.reference_entities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.reference_animation.html">facet.data.reference.reference_animation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.REFERENCE_REPOSITORY.html">facet.data.reference.REFERENCE_REPOSITORY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.REFERENCE_COMMIT.html">facet.data.reference.REFERENCE_COMMIT</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.data.au_plots">AU coverage figures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.data.au_plots.plot_au_distribution.html">facet.data.au_plots.plot_au_distribution</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.data.au_plots.plot_au_frequency_scatter.html">facet.data.au_plots.plot_au_frequency_scatter</a></li>
@@ -385,6 +424,8 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.nan_to_none.html">facet.utils.au_io.nan_to_none</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.normalize_au_name.html">facet.utils.au_io.normalize_au_name</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.create_au_mat_files.html">facet.utils.au_io.create_au_mat_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.read_au_matrix.html">facet.utils.au_io.read_au_matrix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.read_landmark_mapping.html">facet.utils.au_io.read_landmark_mapping</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.utils.video_utils">Video processing</a><ul>
@@ -438,6 +479,10 @@
 <li class="toctree-l4"><a class="reference internal" href="#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#reference-results">Reference results</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#analyses">Analyses</a><ul>
@@ -457,6 +502,10 @@
 <li class="toctree-l4"><a class="reference internal" href="#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#alignment-with-the-ground-truth">Alignment with the ground truth</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -471,13 +520,20 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="release-history.html">Release history</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="release-history.html#version-0-1-0-unreleased">Version 0.1.0 (unreleased)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-history.html#version-0-1-1-2026-12-06">Version 0.1.1 (2026-12-06)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#reproducing-the-publication">Reproducing the publication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#detectors">Detectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#packaging-and-documentation">Packaging and documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="release-history.html#version-0-1-0-2026-12-06">Version 0.1.0 (2026-12-06)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#detection">Detection</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#missing-values">Missing values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#temporal-analysis">Temporal analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#metrics-and-comparison">Metrics and comparison</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#pipeline-api-and-command-line">Pipeline, API and command line</a></li>
-<li class="toctree-l3"><a class="reference internal" href="release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#id1">Command line</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#analysis">Analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#outputs">Outputs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#containers">Containers</a></li>
@@ -568,11 +624,12 @@ prints its help and exits zero.</p>
 </section>
 <section id="detection">
 <h2>Detection<a class="headerlink" href="#detection" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">facet</span> <span class="pre">detect</span></code> runs one of the four detectors over a video, a list of
+<p><code class="docutils literal notranslate"><span class="pre">facet</span> <span class="pre">detect</span></code> runs one of the five detectors over a video, a list of
 images, a BIDS dataset or a directory of videos. You pick the detector with
 <code class="docutils literal notranslate"><span class="pre">--detector</span></code>: <code class="docutils literal notranslate"><span class="pre">openface2</span></code>, which is the default, <code class="docutils literal notranslate"><span class="pre">openface3</span></code>,
-<code class="docutils literal notranslate"><span class="pre">pyafar</span></code> or <code class="docutils literal notranslate"><span class="pre">pyfeat</span></code>. <a class="reference internal" href="detectors/overview.html#detector-capabilities"><span class="std std-ref">Detector comparison</span></a> lists the outputs of
-each one.</p>
+<code class="docutils literal notranslate"><span class="pre">pyafar</span></code>, <code class="docutils literal notranslate"><span class="pre">pyfeat</span></code> or <code class="docutils literal notranslate"><span class="pre">afar_matlab</span></code>. <a class="reference internal" href="detectors/overview.html#detector-capabilities"><span class="std std-ref">Detector comparison</span></a> lists
+the outputs of each one. For <code class="docutils literal notranslate"><span class="pre">afar_matlab</span></code>, name the AFAR toolbox directory
+with <code class="docutils literal notranslate"><span class="pre">--afar-toolbox</span></code>, as <a class="reference internal" href="detectors/afar_matlab.html#afar-matlab"><span class="std std-ref">AFAR (MATLAB)</span></a> describes.</p>
 <p>Use <code class="docutils literal notranslate"><span class="pre">--device</span></code> to choose where py-feat, OpenFace 3.0 and PyAFAR run:
 <code class="docutils literal notranslate"><span class="pre">cuda</span></code>, which is the default, <code class="docutils literal notranslate"><span class="pre">cpu</span></code> or <code class="docutils literal notranslate"><span class="pre">mps</span></code>. If you ask for <code class="docutils literal notranslate"><span class="pre">cuda</span></code>
 on a machine where CUDA is not available, the detector warns you and falls
@@ -583,7 +640,8 @@ set how many frames py-feat and PyAFAR process at once.</p>
 <p><code class="docutils literal notranslate"><span class="pre">--num-workers</span></code>, <code class="docutils literal notranslate"><span class="pre">--output-size</span></code> and <code class="docutils literal notranslate"><span class="pre">--face-model</span></code> apply to py-feat
 alone, and their help below says how each one affects the speed or
 accuracy of a run. Pass one of them with another detector and the command
-stops with a usage error that names the flag, before detection runs.</p>
+stops with a usage error that names the flag, before detection runs.
+<code class="docutils literal notranslate"><span class="pre">--afar-toolbox</span></code> works the same way for <code class="docutils literal notranslate"><span class="pre">afar_matlab</span></code>.</p>
 </div>
 <p>In the gallery, one example covers each detector:
 <a class="reference internal" href="auto_examples/cli/plot_cli_openface2_extraction.html#sphx-glr-auto-examples-cli-plot-cli-openface2-extraction-py"><span class="std std-ref">Command line: OpenFace 2.x AU detection</span></a>,
@@ -617,6 +675,7 @@ and one image.</p>
                           <span class="p">[</span><span class="o">--</span><span class="n">start</span><span class="o">-</span><span class="n">frame</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">end</span><span class="o">-</span><span class="n">frame</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">stride</span> <span class="n">N</span><span class="p">]</span>
                           <span class="p">[</span><span class="o">--</span><span class="n">batch</span><span class="o">-</span><span class="n">size</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">num</span><span class="o">-</span><span class="n">workers</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">device</span> <span class="n">DEV</span><span class="p">]</span>
                           <span class="p">[</span><span class="o">--</span><span class="n">output</span><span class="o">-</span><span class="n">size</span> <span class="n">PX</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">face</span><span class="o">-</span><span class="n">model</span> <span class="n">MODEL</span><span class="p">]</span>
+                          <span class="p">[</span><span class="o">--</span><span class="n">afar</span><span class="o">-</span><span class="n">toolbox</span> <span class="n">DIR</span><span class="p">]</span>
                           <span class="n">VIDEO</span>
 </pre></div>
 </div>
@@ -632,8 +691,8 @@ and one image.</p>
 <h4>Named Arguments<a class="headerlink" href="#facet.cli-build_parser-named-arguments" title="Link to this heading"></a></h4>
 <dl class="option-list">
 <dt><kbd>--detector</kbd></dt>
-<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat</p>
-<p>Detector to run: openface2, openface3, pyafar or pyfeat (default: openface2)</p>
+<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat, afar_matlab</p>
+<p>Detector to run: openface2, openface3, pyafar, pyfeat or afar_matlab (default: openface2)</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">'openface2'</span></code></p>
 </dd>
 <dt><kbd>--output</kbd></dt>
@@ -667,6 +726,9 @@ and one image.</p>
 <dd><p>Possible choices: retinaface, faceboxes, mtcnn, img2pose</p>
 <p>Face detection model; py-feat only (default: retinaface). faceboxes runs faster, retinaface more accurately</p>
 </dd>
+<dt><kbd>--afar-toolbox</kbd></dt>
+<dd><p>Directory of the AFAR MATLAB toolbox; afar_matlab only, which needs it</p>
+</dd>
 </dl>
 </section>
 </section>
@@ -686,7 +748,7 @@ counted from 0 across batches.</p>
 <a class="reference internal" href="auto_examples/cli/plot_cli_basic_detection.html#sphx-glr-auto-examples-cli-plot-cli-basic-detection-py"><span class="std std-ref">Command line: single video and images</span></a> runs one video
 and one image.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">facet</span> <span class="n">detect</span> <span class="n">images</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">detector</span> <span class="n">NAME</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">output</span> <span class="n">PATH</span><span class="p">]</span>
-                           <span class="p">[</span><span class="o">--</span><span class="n">batch</span><span class="o">-</span><span class="n">size</span> <span class="n">N</span><span class="p">]</span>
+                           <span class="p">[</span><span class="o">--</span><span class="n">batch</span><span class="o">-</span><span class="n">size</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">afar</span><span class="o">-</span><span class="n">toolbox</span> <span class="n">DIR</span><span class="p">]</span>
                            <span class="n">IMAGE</span> <span class="p">[</span><span class="n">IMAGE</span> <span class="o">...</span><span class="p">]</span>
 </pre></div>
 </div>
@@ -702,8 +764,8 @@ and one image.</p>
 <h4>Named Arguments<a class="headerlink" href="#facet.cli-build_parser-named-arguments" title="Link to this heading"></a></h4>
 <dl class="option-list">
 <dt><kbd>--detector</kbd></dt>
-<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat</p>
-<p>Detector to run: openface2, openface3, pyafar or pyfeat (default: openface2)</p>
+<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat, afar_matlab</p>
+<p>Detector to run: openface2, openface3, pyafar, pyfeat or afar_matlab (default: openface2)</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">'openface2'</span></code></p>
 </dd>
 <dt><kbd>--output</kbd></dt>
@@ -711,6 +773,9 @@ and one image.</p>
 </dd>
 <dt><kbd>--batch-size</kbd></dt>
 <dd><p>Images per batch (default: all images in one batch)</p>
+</dd>
+<dt><kbd>--afar-toolbox</kbd></dt>
+<dd><p>Directory of the AFAR MATLAB toolbox; afar_matlab only, which needs it</p>
 </dd>
 </dl>
 </section>
@@ -747,7 +812,7 @@ dataset and a flat directory.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">facet</span> <span class="n">detect</span> <span class="n">bids</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">--</span><span class="n">bids</span><span class="o">-</span><span class="nb">dir</span> <span class="n">PATH</span> <span class="p">[</span><span class="o">--</span><span class="n">subjects</span> <span class="n">LABEL</span> <span class="p">[</span><span class="n">LABEL</span> <span class="o">...</span><span class="p">]]</span>
                          <span class="p">[</span><span class="o">--</span><span class="n">detector</span> <span class="n">NAME</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">batch</span><span class="o">-</span><span class="n">size</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">num</span><span class="o">-</span><span class="n">workers</span> <span class="n">N</span><span class="p">]</span>
                          <span class="p">[</span><span class="o">--</span><span class="n">device</span> <span class="n">DEV</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">output</span><span class="o">-</span><span class="n">size</span> <span class="n">PX</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">face</span><span class="o">-</span><span class="n">model</span> <span class="n">MODEL</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">face</span><span class="o">-</span><span class="n">model</span> <span class="n">MODEL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">afar</span><span class="o">-</span><span class="n">toolbox</span> <span class="n">DIR</span><span class="p">]</span>
 </pre></div>
 </div>
 <section id="facet.cli-build_parser-named-arguments">
@@ -760,8 +825,8 @@ dataset and a flat directory.</p>
 <dd><p>Subject labels to process, without the ‘sub-’ prefix (default: all)</p>
 </dd>
 <dt><kbd>--detector</kbd></dt>
-<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat</p>
-<p>Detector to run: openface2, openface3, pyafar or pyfeat (default: openface2)</p>
+<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat, afar_matlab</p>
+<p>Detector to run: openface2, openface3, pyafar, pyfeat or afar_matlab (default: openface2)</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">'openface2'</span></code></p>
 </dd>
 <dt><kbd>--batch-size</kbd></dt>
@@ -780,6 +845,9 @@ dataset and a flat directory.</p>
 <dt><kbd>--face-model</kbd></dt>
 <dd><p>Possible choices: retinaface, faceboxes, mtcnn, img2pose</p>
 <p>Face detection model; py-feat only (default: retinaface). faceboxes runs faster, retinaface more accurately</p>
+</dd>
+<dt><kbd>--afar-toolbox</kbd></dt>
+<dd><p>Directory of the AFAR MATLAB toolbox; afar_matlab only, which needs it</p>
 </dd>
 </dl>
 </section>
@@ -816,7 +884,7 @@ dataset and a flat directory.</p>
                               <span class="p">[</span><span class="o">--</span><span class="n">output</span> <span class="n">DIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">name</span> <span class="n">NAME</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">overwrite</span><span class="p">]</span>
                               <span class="p">[</span><span class="o">--</span><span class="n">batch</span><span class="o">-</span><span class="n">size</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">num</span><span class="o">-</span><span class="n">workers</span> <span class="n">N</span><span class="p">]</span>
                               <span class="p">[</span><span class="o">--</span><span class="n">device</span> <span class="n">DEV</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">output</span><span class="o">-</span><span class="n">size</span> <span class="n">PX</span><span class="p">]</span>
-                              <span class="p">[</span><span class="o">--</span><span class="n">face</span><span class="o">-</span><span class="n">model</span> <span class="n">MODEL</span><span class="p">]</span>
+                              <span class="p">[</span><span class="o">--</span><span class="n">face</span><span class="o">-</span><span class="n">model</span> <span class="n">MODEL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">afar</span><span class="o">-</span><span class="n">toolbox</span> <span class="n">DIR</span><span class="p">]</span>
 </pre></div>
 </div>
 <section id="facet.cli-build_parser-named-arguments">
@@ -826,8 +894,8 @@ dataset and a flat directory.</p>
 <dd><p>Directory holding the videos</p>
 </dd>
 <dt><kbd>--detector</kbd></dt>
-<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat</p>
-<p>Detector to run: openface2, openface3, pyafar or pyfeat (default: openface2)</p>
+<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat, afar_matlab</p>
+<p>Detector to run: openface2, openface3, pyafar, pyfeat or afar_matlab (default: openface2)</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">'openface2'</span></code></p>
 </dd>
 <dt><kbd>--output</kbd></dt>
@@ -857,6 +925,9 @@ dataset and a flat directory.</p>
 <dt><kbd>--face-model</kbd></dt>
 <dd><p>Possible choices: retinaface, faceboxes, mtcnn, img2pose</p>
 <p>Face detection model; py-feat only (default: retinaface). faceboxes runs faster, retinaface more accurately</p>
+</dd>
+<dt><kbd>--afar-toolbox</kbd></dt>
+<dd><p>Directory of the AFAR MATLAB toolbox; afar_matlab only, which needs it</p>
 </dd>
 </dl>
 </section>
@@ -1016,6 +1087,44 @@ error.</p>
 </dl>
 </section>
 </section>
+<section id="reference-results">
+<h3>Reference results<a class="headerlink" href="#reference-results" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">facet</span> <span class="pre">dataset</span> <span class="pre">reference</span></code> fetches the reference results of the publication
+from GitHub, at the commit its results come from. To fetch them and write the
+rig ground truth into a dataset, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>facet<span class="w"> </span>dataset<span class="w"> </span>reference<span class="w"> </span>--output<span class="w"> </span>./data/AU_detection_MH_project<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--bids-dir<span class="w"> </span>./data/ds-facet
+</pre></div>
+</div>
+<p>Here’s what’s in this call:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--output</span></code> is the directory the reference dataset goes to. It must be
+empty or absent.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--bids-dir</span></code> names a BIDS dataset. The command writes each clip’s rig
+ground truth into its <code class="docutils literal notranslate"><span class="pre">derivatives/groundtruth</span></code>.</p></li>
+</ul>
+<p>The command checks every file against its git blob SHA-1 and writes nothing
+unless all of them pass. If <code class="docutils literal notranslate"><span class="pre">derivatives/groundtruth</span></code> already holds tables,
+the command ends with an error naming it.</p>
+<p>Python equivalent: <a class="reference internal" href="usage/reproducing.html#reproducing-publication"><span class="std std-ref">Reproducing the publication</span></a>. The gallery example
+<a class="reference internal" href="auto_examples/cli/plot_cli_reproduce_nizamoglu2026.html#sphx-glr-auto-examples-cli-plot-cli-reproduce-nizamoglu2026-py"><span class="std std-ref">Command line: reproducing the publication</span></a> runs it
+before the analyses of the publication.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">facet</span> <span class="n">dataset</span> <span class="n">reference</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">output</span> <span class="n">DIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">bids</span><span class="o">-</span><span class="nb">dir</span> <span class="n">PATH</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="facet.cli-build_parser-named-arguments">
+<h4>Named Arguments<a class="headerlink" href="#facet.cli-build_parser-named-arguments" title="Link to this heading"></a></h4>
+<dl class="option-list">
+<dt><kbd>--output</kbd></dt>
+<dd><p>Empty or absent directory the reference dataset is placed in (default: ./data/AU_detection_MH_project)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">data/AU_detection_MH_project</span></code></p>
+</dd>
+<dt><kbd>--bids-dir</kbd></dt>
+<dd><p>BIDS dataset to write the rig ground truth into, under derivatives/groundtruth (default: none)</p>
+</dd>
+</dl>
+</section>
+</section>
 </section>
 <section id="analyses">
 <h2>Analyses<a class="headerlink" href="#analyses" title="Link to this heading"></a></h2>
@@ -1055,6 +1164,11 @@ with <code class="docutils literal notranslate"><span class="pre">n/a</span></co
 <p>For every recording, task and variant, the command saves one TSV. With
 <code class="docutils literal notranslate"><span class="pre">--plot</span></code> it adds the heatmap PNGs, and it always creates a
 <code class="docutils literal notranslate"><span class="pre">group_summary.json</span></code>, whose <code class="docutils literal notranslate"><span class="pre">n_clips</span></code> is the number of clips analyzed.
+<code class="docutils literal notranslate"><span class="pre">expected_motion_ratios.tsv</span></code> holds the expected-motion ratio of each
+recording over the AUs its animation moves. <code class="docutils literal notranslate"><span class="pre">--mapping</span></code> picks the landmark
+map: <code class="docutils literal notranslate"><span class="pre">facs</span></code>, the default, or <code class="docutils literal notranslate"><span class="pre">region</span></code>, the brow and mouth regions of the
+publication. A recording whose task names no AU set the map covers gets no
+row, and a warning names it.
 If displacement matrices of one animation differ in size, the command ends
 with an error naming the animation. A dataset with one subject fails at the
 summary step, after the TSVs are written, because a pairwise correlation
@@ -1064,7 +1178,8 @@ needs at least two subjects per animation.</p>
 matrices and the group summary.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">facet</span> <span class="n">analyze</span> <span class="n">displacement</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">--</span><span class="n">bids</span><span class="o">-</span><span class="nb">dir</span> <span class="n">PATH</span> <span class="p">[</span><span class="o">--</span><span class="n">detector</span> <span class="n">NAME</span><span class="p">]</span>
                                   <span class="p">[</span><span class="o">--</span><span class="n">reference</span><span class="o">-</span><span class="n">frame</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">mean</span><span class="o">-</span><span class="n">scale</span><span class="p">]</span>
-                                  <span class="p">[</span><span class="o">--</span><span class="n">output</span> <span class="n">PATH</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">plot</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">overwrite</span><span class="p">]</span>
+                                  <span class="p">[</span><span class="o">--</span><span class="n">mapping</span> <span class="p">{</span><span class="n">facs</span><span class="p">,</span><span class="n">region</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">output</span> <span class="n">PATH</span><span class="p">]</span>
+                                  <span class="p">[</span><span class="o">--</span><span class="n">plot</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">overwrite</span><span class="p">]</span>
 </pre></div>
 </div>
 <section id="facet.cli-build_parser-named-arguments">
@@ -1085,6 +1200,11 @@ matrices and the group summary.</p>
 <dt><kbd>--no-mean-scale</kbd></dt>
 <dd><p>Skip dividing each clip’s displacement matrix by its own mean</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">True</span></code></p>
+</dd>
+<dt><kbd>--mapping</kbd></dt>
+<dd><p>Possible choices: facs, region</p>
+<p>Landmark map of each recording’s expected-motion ratio: ‘facs’, the landmarks each AU moves in FACS, or ‘region’, the brow and mouth regions of the publication (default: facs)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'facs'</span></code></p>
 </dd>
 <dt><kbd>--output</kbd></dt>
 <dd><p>Output directory (default: &lt;bids-dir&gt;/derivatives/facet-displacement-&lt;detector&gt;)</p>
@@ -1179,7 +1299,7 @@ apexes and the group summary.</p>
 <dd><p>Root directory of the BIDS dataset</p>
 </dd>
 <dt><kbd>--detector</kbd></dt>
-<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat</p>
+<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat, afar_matlab</p>
 <p>Detector whose derivatives to read (default: openface2)</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">'openface2'</span></code></p>
 </dd>
@@ -1265,7 +1385,7 @@ correlations between two detectors.</p>
 <dd><p>Root directory of the BIDS dataset</p>
 </dd>
 <dt><kbd>--detectors</kbd></dt>
-<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat</p>
+<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat, afar_matlab</p>
 <p>Two detectors whose derivatives to compare</p>
 </dd>
 <dt><kbd>--subjects</kbd></dt>
@@ -1298,9 +1418,9 @@ score OpenFace 2.x against the AU each clip animates, run:</p>
 <span class="w">    </span>--truth<span class="w"> </span>task-labels
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">--truth</span></code> names the source of the ground truth. <code class="docutils literal notranslate"><span class="pre">task-labels</span></code> is the only
-source: the AU each clip animated, taken from its <code class="docutils literal notranslate"><span class="pre">task</span></code> entity, where the
-publication stimuli encode it. An eyebrow variant (<code class="docutils literal notranslate"><span class="pre">variant-brows</span></code>) adds
+<p><code class="docutils literal notranslate"><span class="pre">--truth</span></code> names the source of the ground truth. <code class="docutils literal notranslate"><span class="pre">task-labels</span></code> is the AU
+each clip animated, taken from its <code class="docutils literal notranslate"><span class="pre">task</span></code> entity, where the publication
+stimuli encode it. An eyebrow variant (<code class="docutils literal notranslate"><span class="pre">variant-brows</span></code>) adds
 AU1, AU2 and AU4. A <code class="docutils literal notranslate"><span class="pre">task-AUall</span></code> clip counts as animating AU1, AU2 and AU4
 only.</p>
 <p>The command scores the publication stimuli and datasets whose clips are named
@@ -1324,13 +1444,35 @@ without a defined value is <code class="docutils literal notranslate"><span clas
 presence of at least 0.5 for a clip to count as a positive prediction. Raise
 it when a few stray frames should not make a clip positive. A value below 1
 is a usage error naming it.</p>
-<p>Python equivalent: <a class="reference internal" href="usage/metrics.html#au-metrics"><span class="std std-ref">Detection metrics</span></a>. The gallery example
-<a class="reference internal" href="auto_examples/cli/plot_cli_metrics.html#sphx-glr-auto-examples-cli-plot-cli-metrics-py"><span class="std std-ref">Command line: ground-truth scoring</span></a> scores a detector
-against the animated AUs.</p>
+<p>To score every frame of each video against its rig activation, as the
+publication does, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>facet<span class="w"> </span>analyze<span class="w"> </span>metrics<span class="w"> </span>--bids-dir<span class="w"> </span>./data/ds-facet<span class="w"> </span>--detector<span class="w"> </span>openface2<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--truth<span class="w"> </span>rig<span class="w"> </span>--unit<span class="w"> </span>frame
+</pre></div>
+</div>
+<p>Here’s what’s in this call:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--truth</span> <span class="pre">rig</span></code> takes the ground truth from <code class="docutils literal notranslate"><span class="pre">derivatives/groundtruth</span></code>,
+which <code class="docutils literal notranslate"><span class="pre">facet</span> <span class="pre">dataset</span> <span class="pre">reference</span></code> writes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--unit</span> <span class="pre">frame</span></code> makes each cell of a video’s frames and AUs one
+observation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--truth-threshold</span></code> and <code class="docutils literal notranslate"><span class="pre">--prediction-threshold</span></code>, both 0.2 by default,
+set where the rig and the rescaled intensity count as active.</p></li>
+</ul>
+<p>The command saves <code class="docutils literal notranslate"><span class="pre">frame_metrics.tsv</span></code>, with each video’s counts, TPR, FPR,
+F1 and AUC, and <code class="docutils literal notranslate"><span class="pre">summary.json</span></code> with their means. It scores the AUs the rig
+and every prediction report, and a warning names the rig AUs it leaves out.
+A clip without rig ground truth is left out with a warning. <code class="docutils literal notranslate"><span class="pre">--truth</span> <span class="pre">rig</span></code>
+and <code class="docutils literal notranslate"><span class="pre">--unit</span> <span class="pre">frame</span></code> need each other, and the two thresholds apply to
+<code class="docutils literal notranslate"><span class="pre">--unit</span> <span class="pre">frame</span></code> alone; any other combination is a usage error.</p>
+<p>Python equivalent: <a class="reference internal" href="usage/metrics.html#au-metrics"><span class="std std-ref">Detection metrics</span></a> and <a class="reference internal" href="usage/reproducing.html#reproducing-publication"><span class="std std-ref">Reproducing the publication</span></a>. The
+gallery example <a class="reference internal" href="auto_examples/cli/plot_cli_metrics.html#sphx-glr-auto-examples-cli-plot-cli-metrics-py"><span class="std std-ref">Command line: ground-truth scoring</span></a> scores
+a detector against the animated AUs.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">facet</span> <span class="n">analyze</span> <span class="n">metrics</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">--</span><span class="n">bids</span><span class="o">-</span><span class="nb">dir</span> <span class="n">PATH</span> <span class="p">[</span><span class="o">--</span><span class="n">detector</span> <span class="n">NAME</span><span class="p">]</span>
                              <span class="p">[</span><span class="o">--</span><span class="n">subjects</span> <span class="n">LABEL</span> <span class="p">[</span><span class="n">LABEL</span> <span class="o">...</span><span class="p">]]</span>
-                             <span class="p">[</span><span class="o">--</span><span class="n">truth</span> <span class="p">{</span><span class="n">task</span><span class="o">-</span><span class="n">labels</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">frames</span> <span class="n">N</span><span class="p">]</span>
-                             <span class="p">[</span><span class="o">--</span><span class="n">output</span> <span class="n">DIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">overwrite</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">truth</span> <span class="p">{</span><span class="n">task</span><span class="o">-</span><span class="n">labels</span><span class="p">,</span><span class="n">rig</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">unit</span> <span class="p">{</span><span class="n">clip</span><span class="p">,</span><span class="n">frame</span><span class="p">}]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">truth</span><span class="o">-</span><span class="n">threshold</span> <span class="n">X</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">prediction</span><span class="o">-</span><span class="n">threshold</span> <span class="n">X</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">frames</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">output</span> <span class="n">DIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">overwrite</span><span class="p">]</span>
 </pre></div>
 </div>
 <section id="facet.cli-build_parser-named-arguments">
@@ -1340,7 +1482,7 @@ against the animated AUs.</p>
 <dd><p>Root directory of the BIDS dataset</p>
 </dd>
 <dt><kbd>--detector</kbd></dt>
-<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat</p>
+<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat, afar_matlab</p>
 <p>Detector whose derivatives to score (default: openface2)</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">'openface2'</span></code></p>
 </dd>
@@ -1348,9 +1490,20 @@ against the animated AUs.</p>
 <dd><p>Subject labels to score, without the ‘sub-’ prefix (default: all)</p>
 </dd>
 <dt><kbd>--truth</kbd></dt>
-<dd><p>Possible choices: task-labels</p>
-<p>Source of the ground truth; ‘task-labels’ reads the AUs each clip animated from its task entity, plus AU1, AU2 and AU4 for variant-brows, as the publication clips encode them (default: task-labels)</p>
+<dd><p>Possible choices: task-labels, rig</p>
+<p>Source of the ground truth; ‘task-labels’ reads the AUs each clip animated from its task entity, plus AU1, AU2 and AU4 for variant-brows, as the publication clips encode them; ‘rig’ reads each frame’s rig activation from derivatives/groundtruth and needs –unit frame (default: task-labels)</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">'task-labels'</span></code></p>
+</dd>
+<dt><kbd>--unit</kbd></dt>
+<dd><p>Possible choices: clip, frame</p>
+<p>What one observation is: ‘clip’ scores each AU over the clips; ‘frame’ scores each video over all its frames and AUs, as the publication does, and needs –truth rig (default: clip)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'clip'</span></code></p>
+</dd>
+<dt><kbd>--truth-threshold</kbd></dt>
+<dd><p>Rig activation above which a cell counts as active; –unit frame only (default: 0.2)</p>
+</dd>
+<dt><kbd>--prediction-threshold</kbd></dt>
+<dd><p>Rescaled intensity above which a cell counts as detected; –unit frame only (default: 0.2)</p>
 </dd>
 <dt><kbd>--min-frames</kbd></dt>
 <dd><p>Frames with presence of at least 0.5 an AU needs for a positive prediction in a clip (default: 1)</p>
@@ -1358,6 +1511,54 @@ against the animated AUs.</p>
 </dd>
 <dt><kbd>--output</kbd></dt>
 <dd><p>Output directory (default: &lt;bids-dir&gt;/derivatives/facet-metrics-&lt;detector&gt;)</p>
+</dd>
+<dt><kbd>--overwrite</kbd></dt>
+<dd><p>Overwrite existing output files (default: skip them with a warning)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="alignment-with-the-ground-truth">
+<h3>Alignment with the ground truth<a class="headerlink" href="#alignment-with-the-ground-truth" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">facet</span> <span class="pre">analyze</span> <span class="pre">alignment</span></code> correlates each video’s rescaled intensities with
+its rig activation from <code class="docutils literal notranslate"><span class="pre">derivatives/groundtruth</span></code>, over the lags of the
+whole trace. To correlate OpenFace 2.x with the rig, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>facet<span class="w"> </span>analyze<span class="w"> </span>alignment<span class="w"> </span>--bids-dir<span class="w"> </span>./data/ds-facet<span class="w"> </span>--detector<span class="w"> </span>openface2
+</pre></div>
+</div>
+<p>The command flattens both matrices column by column and saves
+<code class="docutils literal notranslate"><span class="pre">alignment.tsv</span></code>, with each video’s zero-lag correlation, <code class="docutils literal notranslate"><span class="pre">lag_profiles.tsv</span></code>
+with the correlation at every lag, and <code class="docutils literal notranslate"><span class="pre">summary.json</span></code>. <code class="docutils literal notranslate"><span class="pre">--max-lag</span></code> sets the
+lag range, a quarter of the trace by default. A clip whose truth or prediction
+has no variance is left out with a warning.</p>
+<p>Python equivalent: <a class="reference internal" href="usage/reproducing.html#reproducing-publication"><span class="std std-ref">Reproducing the publication</span></a>. The gallery example
+<a class="reference internal" href="auto_examples/cli/plot_cli_reproduce_nizamoglu2026.html#sphx-glr-auto-examples-cli-plot-cli-reproduce-nizamoglu2026-py"><span class="std std-ref">Command line: reproducing the publication</span></a>
+correlates OpenFace 2.x with the rig.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">facet</span> <span class="n">analyze</span> <span class="n">alignment</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">--</span><span class="n">bids</span><span class="o">-</span><span class="nb">dir</span> <span class="n">PATH</span> <span class="p">[</span><span class="o">--</span><span class="n">detector</span> <span class="n">NAME</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">subjects</span> <span class="n">LABEL</span> <span class="p">[</span><span class="n">LABEL</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="nb">max</span><span class="o">-</span><span class="n">lag</span> <span class="n">N</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">output</span> <span class="n">DIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">overwrite</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="facet.cli-build_parser-named-arguments">
+<h4>Named Arguments<a class="headerlink" href="#facet.cli-build_parser-named-arguments" title="Link to this heading"></a></h4>
+<dl class="option-list">
+<dt><kbd>--bids-dir</kbd></dt>
+<dd><p>Root directory of the BIDS dataset</p>
+</dd>
+<dt><kbd>--detector</kbd></dt>
+<dd><p>Possible choices: openface2, openface3, pyafar, pyfeat, afar_matlab</p>
+<p>Detector whose derivatives to correlate (default: openface2)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'openface2'</span></code></p>
+</dd>
+<dt><kbd>--subjects</kbd></dt>
+<dd><p>Subject labels to correlate, without the ‘sub-’ prefix (default: all)</p>
+</dd>
+<dt><kbd>--max-lag</kbd></dt>
+<dd><p>Largest lag in the profiles, in cells of the trace (default: a quarter of the trace)</p>
+</dd>
+<dt><kbd>--output</kbd></dt>
+<dd><p>Output directory (default: &lt;bids-dir&gt;/derivatives/facet-alignment-&lt;detector&gt;)</p>
 </dd>
 <dt><kbd>--overwrite</kbd></dt>
 <dd><p>Overwrite existing output files (default: skip them with a warning)</p>

@@ -75,7 +75,7 @@ Clone the GitHub repository. If you want a release, check out its tag:
 
     git clone https://github.com/VCCN-lab/facet.git
     cd facet
-    git checkout v0.1.0    # optional: a tagged release
+    git checkout v0.1.1    # optional: a tagged release
 
 Create a virtual environment with ``uv venv`` and activate it:
 
@@ -200,6 +200,10 @@ brackets after the path, as in ``uv pip install -e ".[gpu,hdf5]"``, or pass
        ``sphinx_copybutton``, ``sphinx_gallery``, ``sphinx-argparse``,
        ``sphinx_design``, ``sphinx_tabs``, ``sphinx-jsonschema``
      - Building this documentation.
+   * - ``paper``
+     - ``pingouin==0.5.5``
+     - The statistical tests of :ref:`reproducing_publication`. pingouin is
+       licensed under GPL-3.0, and no other extra installs it.
 
 .. _verifying_installation:
 

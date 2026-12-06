@@ -1,0 +1,6 @@
+﻿facet.data.reference.convert\_reference\_to\_bids
+=================================================
+
+.. currentmodule:: facet.data.reference
+
+.. autofunction:: convert_reference_to_bids

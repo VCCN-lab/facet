@@ -135,31 +135,31 @@ files. The listing shows the project's directories, which
     Processed 3 videos.
     Output files: 18
     Project directory: /tmp/facet-cli-batch-XXXXXXXX/out/ds-Batch
-    /path/to/code/facet/.venv/lib/python3.11/site-packages/feat/face_detectors/Retinaface/Retinaface_test.py:70: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+    /path/to/venvs/facet/lib/python3.11/site-packages/feat/face_detectors/Retinaface/Retinaface_test.py:70: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       pretrained_dict = torch.load(
-    /path/to/code/facet/.venv/lib/python3.11/site-packages/feat/detector.py:224: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+    /path/to/venvs/facet/lib/python3.11/site-packages/feat/detector.py:224: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       checkpoint = torch.load(
-    /path/to/code/facet/.venv/lib/python3.11/site-packages/feat/facepose_detectors/img2pose/img2pose_test.py:105: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+    /path/to/venvs/facet/lib/python3.11/site-packages/feat/facepose_detectors/img2pose/img2pose_test.py:105: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       checkpoint = torch.load(model_path, map_location=self.device)
-    /path/to/code/facet/.venv/lib/python3.11/site-packages/feat/emo_detectors/ResMaskNet/resmasknet_test.py:718: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+    /path/to/venvs/facet/lib/python3.11/site-packages/feat/emo_detectors/ResMaskNet/resmasknet_test.py:718: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       torch.load(
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:12<00:12, 12.04s/it]
-    100%|██████████| 2/2 [00:20<00:00,  9.69s/it]
-    100%|██████████| 2/2 [00:20<00:00, 10.06s/it]
+     50%|█████     | 1/2 [00:14<00:14, 14.36s/it]
+    100%|██████████| 2/2 [00:23<00:00, 11.31s/it]
+    100%|██████████| 2/2 [00:23<00:00, 11.79s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU02_recording-video_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.41s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.36s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.71s/it]
+     50%|█████     | 1/2 [00:13<00:13, 13.03s/it]
+    100%|██████████| 2/2 [00:20<00:00,  9.78s/it]
+    100%|██████████| 2/2 [00:20<00:00, 10.31s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU12_recording-video_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:12<00:12, 12.11s/it]
-    100%|██████████| 2/2 [00:21<00:00, 10.37s/it]
-    100%|██████████| 2/2 [00:21<00:00, 10.66s/it]
+     50%|█████     | 1/2 [00:11<00:11, 11.87s/it]
+    100%|██████████| 2/2 [00:20<00:00,  9.96s/it]
+    100%|██████████| 2/2 [00:20<00:00, 10.29s/it]
 
     /tmp/facet-cli-batch-XXXXXXXX/out
     /tmp/facet-cli-batch-XXXXXXXX/out/ds-Batch
@@ -271,115 +271,115 @@ run.
     Processing: sub-Ada_task-AUall_recording-video_variant-brows_beh.avi
     Processed 17 videos for 1 subjects.
     Output files: 102
-    /path/to/code/facet/.venv/lib/python3.11/site-packages/feat/face_detectors/Retinaface/Retinaface_test.py:70: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+    /path/to/venvs/facet/lib/python3.11/site-packages/feat/face_detectors/Retinaface/Retinaface_test.py:70: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       pretrained_dict = torch.load(
-    /path/to/code/facet/.venv/lib/python3.11/site-packages/feat/detector.py:224: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+    /path/to/venvs/facet/lib/python3.11/site-packages/feat/detector.py:224: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       checkpoint = torch.load(
-    /path/to/code/facet/.venv/lib/python3.11/site-packages/feat/facepose_detectors/img2pose/img2pose_test.py:105: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+    /path/to/venvs/facet/lib/python3.11/site-packages/feat/facepose_detectors/img2pose/img2pose_test.py:105: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       checkpoint = torch.load(model_path, map_location=self.device)
-    /path/to/code/facet/.venv/lib/python3.11/site-packages/feat/emo_detectors/ResMaskNet/resmasknet_test.py:718: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+    /path/to/venvs/facet/lib/python3.11/site-packages/feat/emo_detectors/ResMaskNet/resmasknet_test.py:718: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
       torch.load(
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:12<00:12, 12.58s/it]
-    100%|██████████| 2/2 [00:21<00:00, 10.60s/it]
-    100%|██████████| 2/2 [00:21<00:00, 10.92s/it]
+     50%|█████     | 1/2 [00:13<00:13, 13.63s/it]
+    100%|██████████| 2/2 [00:21<00:00, 10.18s/it]
+    100%|██████████| 2/2 [00:21<00:00, 10.72s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU02_recording-video_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.21s/it]
-    100%|██████████| 2/2 [00:21<00:00, 10.64s/it]
-    100%|██████████| 2/2 [00:21<00:00, 10.76s/it]
+     50%|█████     | 1/2 [00:11<00:11, 11.19s/it]
+    100%|██████████| 2/2 [00:19<00:00,  9.22s/it]
+    100%|██████████| 2/2 [00:19<00:00,  9.56s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU04_recording-video_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:10<00:10, 10.98s/it]
-    100%|██████████| 2/2 [00:18<00:00,  8.90s/it]
-    100%|██████████| 2/2 [00:18<00:00,  9.25s/it]
+     50%|█████     | 1/2 [00:11<00:11, 11.12s/it]
+    100%|██████████| 2/2 [00:18<00:00,  8.86s/it]
+    100%|██████████| 2/2 [00:18<00:00,  9.24s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU06_recording-video_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.08s/it]
-    100%|██████████| 2/2 [00:18<00:00,  9.08s/it]
-    100%|██████████| 2/2 [00:18<00:00,  9.42s/it]
+     50%|█████     | 1/2 [00:11<00:11, 11.34s/it]
+    100%|██████████| 2/2 [00:25<00:00, 12.79s/it]
+    100%|██████████| 2/2 [00:25<00:00, 12.61s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU07_recording-video_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.44s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.55s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.88s/it]
+     50%|█████     | 1/2 [00:10<00:10, 10.74s/it]
+    100%|██████████| 2/2 [00:18<00:00,  8.85s/it]
+    100%|██████████| 2/2 [00:18<00:00,  9.20s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU10_recording-video_variant-brows_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.65s/it]
-    100%|██████████| 2/2 [00:18<00:00,  8.88s/it]
-    100%|██████████| 2/2 [00:18<00:00,  9.34s/it]
+     50%|█████     | 1/2 [00:11<00:11, 11.50s/it]
+    100%|██████████| 2/2 [00:19<00:00,  9.36s/it]
+    100%|██████████| 2/2 [00:19<00:00,  9.72s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU12_recording-video_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.38s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.25s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.61s/it]
+     50%|█████     | 1/2 [00:16<00:16, 16.28s/it]
+    100%|██████████| 2/2 [00:23<00:00, 10.94s/it]
+    100%|██████████| 2/2 [00:23<00:00, 11.79s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU12_recording-video_variant-brows_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.03s/it]
-    100%|██████████| 2/2 [00:18<00:00,  9.04s/it]
-    100%|██████████| 2/2 [00:18<00:00,  9.38s/it]
+     50%|█████     | 1/2 [00:11<00:11, 11.33s/it]
+    100%|██████████| 2/2 [00:18<00:00,  9.02s/it]
+    100%|██████████| 2/2 [00:18<00:00,  9.42s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU14_recording-video_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.35s/it]
-    100%|██████████| 2/2 [00:18<00:00,  8.61s/it]
-    100%|██████████| 2/2 [00:18<00:00,  9.06s/it]
+     50%|█████     | 1/2 [00:11<00:11, 11.55s/it]
+    100%|██████████| 2/2 [00:20<00:00, 10.07s/it]
+    100%|██████████| 2/2 [00:20<00:00, 10.34s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU14_recording-video_variant-brows_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:10<00:10, 10.99s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.65s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.89s/it]
+     50%|█████     | 1/2 [00:11<00:11, 11.62s/it]
+    100%|██████████| 2/2 [00:20<00:00, 10.22s/it]
+    100%|██████████| 2/2 [00:20<00:00, 10.47s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU15_recording-video_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:12<00:12, 12.82s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.24s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.81s/it]
+     50%|█████     | 1/2 [00:10<00:10, 10.84s/it]
+    100%|██████████| 2/2 [00:18<00:00,  8.91s/it]
+    100%|██████████| 2/2 [00:18<00:00,  9.25s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU15_recording-video_variant-brows_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.32s/it]
-    100%|██████████| 2/2 [00:20<00:00, 10.12s/it]
-    100%|██████████| 2/2 [00:20<00:00, 10.34s/it]
+     50%|█████     | 1/2 [00:13<00:13, 13.54s/it]
+    100%|██████████| 2/2 [00:23<00:00, 11.19s/it]
+    100%|██████████| 2/2 [00:23<00:00, 11.58s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU17_recording-video_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:14<00:14, 14.80s/it]
-    100%|██████████| 2/2 [00:22<00:00, 10.63s/it]
-    100%|██████████| 2/2 [00:22<00:00, 11.30s/it]
+     50%|█████     | 1/2 [00:18<00:18, 18.16s/it]
+    100%|██████████| 2/2 [00:26<00:00, 12.39s/it]
+    100%|██████████| 2/2 [00:26<00:00, 13.30s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU17_recording-video_variant-brows_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.00s/it]
-    100%|██████████| 2/2 [00:18<00:00,  8.81s/it]
-    100%|██████████| 2/2 [00:18<00:00,  9.18s/it]
+     50%|█████     | 1/2 [00:13<00:13, 13.08s/it]
+    100%|██████████| 2/2 [00:20<00:00,  9.75s/it]
+    100%|██████████| 2/2 [00:20<00:00, 10.28s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU23_recording-video_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.28s/it]
-    100%|██████████| 2/2 [00:21<00:00, 10.77s/it]
-    100%|██████████| 2/2 [00:21<00:00, 10.88s/it]
+     50%|█████     | 1/2 [00:11<00:11, 11.89s/it]
+    100%|██████████| 2/2 [00:19<00:00,  9.11s/it]
+    100%|██████████| 2/2 [00:19<00:00,  9.58s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU23_recording-video_variant-brows_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:11<00:11, 11.48s/it]
-    100%|██████████| 2/2 [00:18<00:00,  8.99s/it]
-    100%|██████████| 2/2 [00:18<00:00,  9.40s/it]
+     50%|█████     | 1/2 [00:15<00:15, 15.34s/it]
+    100%|██████████| 2/2 [00:22<00:00, 10.73s/it]
+    100%|██████████| 2/2 [00:22<00:00, 11.46s/it]
     INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AUall_recording-video_variant-brows_beh.avi
 
       0%|          | 0/2 [00:00<?, ?it/s]
-     50%|█████     | 1/2 [00:10<00:10, 10.76s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.66s/it]
-    100%|██████████| 2/2 [00:19<00:00,  9.86s/it]
+     50%|█████     | 1/2 [00:14<00:14, 14.83s/it]
+    100%|██████████| 2/2 [00:22<00:00, 10.40s/it]
+    100%|██████████| 2/2 [00:22<00:00, 11.11s/it]
 
 
 
@@ -443,7 +443,7 @@ that change it.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (6 minutes 57.966 seconds)
+   **Total running time of the script:** (7 minutes 24.803 seconds)
 
 
 .. _sphx_glr_download_auto_examples_cli_plot_cli_batch_processing.py:

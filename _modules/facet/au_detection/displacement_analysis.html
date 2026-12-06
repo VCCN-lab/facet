@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>facet.au_detection.displacement_analysis &mdash; facet 0.1.0 documentation</title>
+  <title>facet.au_detection.displacement_analysis &mdash; facet 0.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -19,7 +19,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../_static/documentation_options.js?v=a58bc63e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -148,6 +148,16 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#batch-video-processing">Batch video processing</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/reproducing.html">Reproducing the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#reference-data">Reference data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#frame-wise-classification">Frame-wise classification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#temporal-alignment">Temporal alignment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#landmark-displacement">Landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#cross-avatar-consistency">Cross-avatar consistency</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#expected-motion-ratio">Expected-motion ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#statistics">Statistics</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../usage.html#examples-by-topic">Examples by topic</a></li>
@@ -163,7 +173,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#au-coverage">AU coverage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#id2">Detector selection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#installation-per-detector">Installation per detector</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#further-detector-classes">Further detector classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#ensemble-detector">Ensemble detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#detector-licenses">Detector licenses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#see-also">See also</a></li>
 </ul>
@@ -207,6 +217,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#see-also">See also</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/afar_matlab.html">AFAR (MATLAB)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#citation-and-license">Citation and license</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
@@ -228,6 +246,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_cross_detector_comparison.html">Analysis: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_au_metrics.html">Analysis: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_visualization.html">Visualization: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_reproduce_nizamoglu2026.html">Reproducing the publication</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/cli/index.html">Command-line examples</a><ul>
@@ -243,6 +262,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_compare.html">Command line: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_metrics.html">Command line: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_visualization.html">Command line: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_reproduce_nizamoglu2026.html">Command line: reproducing the publication</a></li>
 </ul>
 </li>
 </ul>
@@ -280,6 +300,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.PYAFAR_INTENSITY_AUS.html">facet.au_detection.config.PYAFAR_INTENSITY_AUS</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.AU_NAMES.html">facet.au_detection.config.AU_NAMES</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.LANDMARK_REGIONS.html">facet.au_detection.config.LANDMARK_REGIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.NIZAMOGLU2026.html">facet.au_detection.config.NIZAMOGLU2026</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.temporal">Temporal analysis</a><ul>
@@ -287,6 +308,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.OnsetOffsetResult.html">facet.au_detection.temporal.OnsetOffsetResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.CorrelationResult.html">facet.au_detection.temporal.CorrelationResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.TemporalPattern.html">facet.au_detection.temporal.TemporalPattern</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.cross_correlation_with_truth.html">facet.au_detection.temporal.cross_correlation_with_truth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.zero_lag_correlation_with_truth.html">facet.au_detection.temporal.zero_lag_correlation_with_truth</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.landmarks">Landmark analysis</a><ul>
@@ -307,6 +330,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.metrics">Metrics and detector comparison</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.DetectorComparison.html">facet.au_detection.metrics.DetectorComparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.AUMetrics.html">facet.au_detection.metrics.AUMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.frame_classification_metrics.html">facet.au_detection.metrics.frame_classification_metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.normalize_detector_outputs.html">facet.au_detection.metrics.normalize_detector_outputs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.normalize_au_name_for_comparison.html">facet.au_detection.metrics.normalize_au_name_for_comparison</a></li>
 </ul>
 </li>
@@ -333,7 +358,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_displacement_matrices.html">facet.au_detection.displacement_analysis.compute_displacement_matrices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html">facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.animation_label.html">facet.au_detection.displacement_analysis.animation_label</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.animation_au_ids.html">facet.au_detection.displacement_analysis.animation_au_ids</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratios.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING.html">facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives.html">facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives</a></li>
 </ul>
 </li>
@@ -365,6 +393,17 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.stimuli.ZENODO_RECORD_ID.html">facet.data.stimuli.ZENODO_RECORD_ID</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.reference">Reference results of the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.fetch_reference_analysis.html">facet.data.reference.fetch_reference_analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.load_reference_matrices.html">facet.data.reference.load_reference_matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.load_reference_displacements.html">facet.data.reference.load_reference_displacements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.convert_reference_to_bids.html">facet.data.reference.convert_reference_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.reference_entities.html">facet.data.reference.reference_entities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.reference_animation.html">facet.data.reference.reference_animation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.REFERENCE_REPOSITORY.html">facet.data.reference.REFERENCE_REPOSITORY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.REFERENCE_COMMIT.html">facet.data.reference.REFERENCE_COMMIT</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.au_plots">AU coverage figures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.au_plots.plot_au_distribution.html">facet.data.au_plots.plot_au_distribution</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.au_plots.plot_au_frequency_scatter.html">facet.data.au_plots.plot_au_frequency_scatter</a></li>
@@ -382,6 +421,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.nan_to_none.html">facet.utils.au_io.nan_to_none</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.normalize_au_name.html">facet.utils.au_io.normalize_au_name</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.create_au_mat_files.html">facet.utils.au_io.create_au_mat_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.read_au_matrix.html">facet.utils.au_io.read_au_matrix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.read_landmark_mapping.html">facet.utils.au_io.read_landmark_mapping</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.utils.video_utils">Video processing</a><ul>
@@ -435,6 +476,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#reference-results">Reference results</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../cli.html#analyses">Analyses</a><ul>
@@ -454,6 +499,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#alignment-with-the-ground-truth">Alignment with the ground truth</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -468,13 +517,20 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Release history</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-unreleased">Version 0.1.0 (unreleased)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-1-2026-12-06">Version 0.1.1 (2026-12-06)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#reproducing-the-publication">Reproducing the publication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#detectors">Detectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#packaging-and-documentation">Packaging and documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-2026-12-06">Version 0.1.0 (2026-12-06)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#detection">Detection</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#missing-values">Missing values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#temporal-analysis">Temporal analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#metrics-and-comparison">Metrics and comparison</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#pipeline-api-and-command-line">Pipeline, API and command line</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#id1">Command line</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#analysis">Analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#outputs">Outputs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#containers">Containers</a></li>
@@ -515,24 +571,37 @@
 <span class="sd">Loads 3D landmarks and 6-DoF pose written by OpenFace 2.x, computes a</span>
 <span class="sd">pose-corrected displacement matrix per clip, correlates those matrices</span>
 <span class="sd">between avatars performing the same animation, and computes an</span>
-<span class="sd">expected-motion ratio per AU.</span>
+<span class="sd">expected-motion ratio per AU, AU set or recording, under the FACS landmark map</span>
+<span class="sd">or the region map of the publication.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">LANDMARK_REGIONS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.landmarks</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">AU_LANDMARK_MAPPING</span><span class="p">,</span>
     <span class="n">WITHIN_FACE_INDICES</span><span class="p">,</span>
     <span class="n">_check_reference_frame</span><span class="p">,</span>
     <span class="n">compute_within_face_displacement</span><span class="p">,</span>
 <span class="p">)</span>
+
+<span class="c1"># The landmark map of Nizamoğlu, Herholz &amp; Dobs (2026), as columns of the</span>
+<span class="c1"># within-face matrix: the 10 brow landmarks for AU1, AU2, AU4, AU6 and AU7, and</span>
+<span class="c1"># the 20 mouth landmarks for AU10, AU12, AU14, AU15, AU17 and AU23. This is the</span>
+<span class="c1"># map of AU_landm_mapping.mat in the study&#39;s analysis code.</span>
+<span class="n">_BROWS</span> <span class="o">=</span> <span class="p">[</span><span class="n">index</span> <span class="o">-</span> <span class="mi">17</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">LANDMARK_REGIONS</span><span class="p">[</span><span class="s2">&quot;eyebrows&quot;</span><span class="p">]]</span>
+<span class="n">_MOUTH</span> <span class="o">=</span> <span class="p">[</span><span class="n">index</span> <span class="o">-</span> <span class="mi">17</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">LANDMARK_REGIONS</span><span class="p">[</span><span class="s2">&quot;mouth&quot;</span><span class="p">]]</span>
+<span class="n">REGION_LANDMARK_MAPPING</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="o">**</span><span class="p">{</span><span class="n">au_id</span><span class="p">:</span> <span class="n">_BROWS</span> <span class="k">for</span> <span class="n">au_id</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">)},</span>
+    <span class="o">**</span><span class="p">{</span><span class="n">au_id</span><span class="p">:</span> <span class="n">_MOUTH</span> <span class="k">for</span> <span class="n">au_id</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">23</span><span class="p">)},</span>
+<span class="p">}</span>
 
 
 <div class="viewcode-block" id="load_landmarks_3d_from_derivatives">
@@ -840,6 +909,48 @@
 
 
 
+<div class="viewcode-block" id="animation_au_ids">
+<a class="viewcode-back" href="../../../generated/facet.au_detection.displacement_analysis.animation_au_ids.html#facet.au_detection.displacement_analysis.animation_au_ids">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">animation_au_ids</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">variant</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the AUs an animation of the publication stimuli moves.</span>
+
+<span class="sd">    A task ``AU&lt;n&gt;`` animates AU n. The ``brows`` variant adds the eyebrow</span>
+<span class="sd">    set, AU1, AU2 and AU4, and ``AUall`` with the ``brows`` variant animates</span>
+<span class="sd">    the eyebrow set alone.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    task : str</span>
+<span class="sd">        Task label, e.g. ``&quot;AU12&quot;`` or ``&quot;AUall&quot;``.</span>
+<span class="sd">    variant : str or None, optional</span>
+<span class="sd">        ``&quot;brows&quot;``, or ``None`` for a single-AU animation.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of int</span>
+<span class="sd">        The animated AUs in ascending order.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the variant is neither ``None`` nor ``&quot;brows&quot;``, if ``AUall``</span>
+<span class="sd">        comes without the ``brows`` variant, or if the task names no AU,</span>
+<span class="sd">        naming the task and variant.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">brows</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">single</span> <span class="o">=</span> <span class="n">task</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="n">task</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;AU&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">variant</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;brows&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span><span class="n">single</span> <span class="ow">or</span> <span class="p">(</span><span class="n">task</span> <span class="o">==</span> <span class="s2">&quot;AUall&quot;</span> <span class="ow">and</span> <span class="n">variant</span> <span class="o">==</span> <span class="s2">&quot;brows&quot;</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Task </span><span class="si">{</span><span class="n">task</span><span class="si">!r}</span><span class="s2"> with variant </span><span class="si">{</span><span class="n">variant</span><span class="si">!r}</span><span class="s2"> names no animation of the publication stimuli; expected &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;&#39;AU&lt;n&gt;&#39;, optionally with variant &#39;brows&#39;, or &#39;AUall&#39; with variant &#39;brows&#39;.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">task</span> <span class="o">==</span> <span class="s2">&quot;AUall&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">brows</span>
+    <span class="n">au_ids</span> <span class="o">=</span> <span class="p">{</span><span class="nb">int</span><span class="p">(</span><span class="n">task</span><span class="p">[</span><span class="mi">2</span><span class="p">:])}</span> <span class="o">|</span> <span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">brows</span><span class="p">)</span> <span class="k">if</span> <span class="n">variant</span> <span class="o">==</span> <span class="s2">&quot;brows&quot;</span> <span class="k">else</span> <span class="nb">set</span><span class="p">())</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">au_ids</span><span class="p">))</span></div>
+
+
+
 <div class="viewcode-block" id="compute_pairwise_displacement_correlations">
 <a class="viewcode-back" href="../../../generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html#facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">compute_pairwise_displacement_correlations</span><span class="p">(</span>
@@ -995,32 +1106,47 @@
 <a class="viewcode-back" href="../../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html#facet.au_detection.displacement_analysis.compute_expected_motion_ratio">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">compute_expected_motion_ratio</span><span class="p">(</span>
     <span class="n">displacement_matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">au_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">au_id</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
+    <span class="n">mapping</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;facs&quot;</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Compute the ratio of displacement in an AU&#39;s landmarks to all other landmarks.</span>
 
 <span class="sd">    The ratio divides the mean displacement of the AU&#39;s expected-to-be-active</span>
 <span class="sd">    landmarks by the mean displacement of the remaining landmarks. A ratio</span>
-<span class="sd">    above 1 indicates greater activation in the AU&#39;s regions.</span>
+<span class="sd">    above 1 indicates greater activation in the AU&#39;s regions. For a set of</span>
+<span class="sd">    AUs, such as an animation that combines several, the active landmarks</span>
+<span class="sd">    are those of any AU in the set.</span>
 
 <span class="sd">    The matrix holds the 51 within-face landmarks: the 68-point set without</span>
-<span class="sd">    its 17 face-contour points. AU landmark indices are therefore shifted by</span>
-<span class="sd">    -17. Contour points mapped to an AU lie outside the matrix, and the ratio</span>
-<span class="sd">    covers the AU&#39;s remaining landmarks. Two AUs are affected: AU17 loses 3</span>
-<span class="sd">    of its 6 landmarks, and AU26 loses 7 of its 17. Each emits a warning</span>
-<span class="sd">    naming how many were left out.</span>
+<span class="sd">    its 17 face-contour points, in index order. Two landmark maps are</span>
+<span class="sd">    available:</span>
+
+<span class="sd">    - ``&quot;facs&quot;``: :data:`~facet.au_detection.landmarks.AU_LANDMARK_MAPPING`,</span>
+<span class="sd">      the landmarks each AU moves in FACS, shifted by -17. Contour points</span>
+<span class="sd">      mapped to an AU lie outside the matrix, and the ratio covers the AU&#39;s</span>
+<span class="sd">      remaining landmarks. Two AUs are affected: AU17 loses 3 of its 6</span>
+<span class="sd">      landmarks, and AU26 loses 7 of its 17. Each emits a warning naming how</span>
+<span class="sd">      many were left out.</span>
+<span class="sd">    - ``&quot;region&quot;``: :data:`REGION_LANDMARK_MAPPING`, the map of Nizamoğlu,</span>
+<span class="sd">      Herholz &amp; Dobs (2026), which assigns the 10 brow landmarks to AU1, AU2,</span>
+<span class="sd">      AU4, AU6 and AU7 and the 20 mouth landmarks to AU10, AU12, AU14, AU15,</span>
+<span class="sd">      AU17 and AU23.</span>
 
 <span class="sd">    Both means leave out the NaN entries of the matrix, such as the frames</span>
-<span class="sd">    in which the detector lost the face.</span>
+<span class="sd">    in which the detector lost the face. Scaling the matrix by a constant,</span>
+<span class="sd">    as mean scaling does, leaves the ratio unchanged.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    displacement_matrix : numpy.ndarray</span>
 <span class="sd">        (n_frames, 51) displacement matrix (within-face), NaN in a lost</span>
 <span class="sd">        frame.</span>
-<span class="sd">    au_id : int</span>
-<span class="sd">        AU identifier (e.g., 1 for AU01).</span>
+<span class="sd">    au_id : int or sequence of int</span>
+<span class="sd">        AU identifier (e.g., 1 for AU01), or the AUs of one animation, as</span>
+<span class="sd">        :func:`animation_au_ids` gives them.</span>
+<span class="sd">    mapping : {&quot;facs&quot;, &quot;region&quot;}</span>
+<span class="sd">        Landmark map.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -1030,27 +1156,29 @@
 <span class="sd">    Warns</span>
 <span class="sd">    -----</span>
 <span class="sd">    UserWarning</span>
-<span class="sd">        If some of the AU&#39;s mapped landmarks are face-contour points, which</span>
-<span class="sd">        the matrix does not hold. The ratio then covers the remaining</span>
-<span class="sd">        landmarks.</span>
+<span class="sd">        Under ``&quot;facs&quot;``, if some of an AU&#39;s mapped landmarks are</span>
+<span class="sd">        face-contour points, which the matrix does not hold. The ratio then</span>
+<span class="sd">        covers the remaining landmarks.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If ``au_id`` has no landmark mapping, if every mapped landmark is a</span>
-<span class="sd">        face-contour point, if the AU&#39;s landmarks or the other landmarks</span>
-<span class="sd">        hold no value in any frame, or if the landmarks outside the mapping</span>
-<span class="sd">        show no displacement.</span>
+<span class="sd">        If ``mapping`` is unknown, naming it; if an AU has no landmarks in</span>
+<span class="sd">        the map, if every mapped landmark is a face-contour point, if the</span>
+<span class="sd">        AU&#39;s landmarks or the other landmarks hold no value in any frame, or</span>
+<span class="sd">        if the landmarks outside the mapping show no displacement.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">active_indices</span> <span class="o">=</span> <span class="n">_within_face_au_indices</span><span class="p">(</span><span class="n">au_id</span><span class="p">)</span>
+    <span class="n">au_ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">au_id</span><span class="p">]</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">au_id</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">au_id</span><span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;AU&quot;</span> <span class="o">+</span> <span class="s2">&quot;+&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">au</span><span class="p">)</span> <span class="k">for</span> <span class="n">au</span> <span class="ow">in</span> <span class="n">au_ids</span><span class="p">)</span>
+    <span class="n">active_indices</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">()</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">_mapped_indices</span><span class="p">(</span><span class="n">au</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span> <span class="k">for</span> <span class="n">au</span> <span class="ow">in</span> <span class="n">au_ids</span><span class="p">)))</span>
     <span class="n">inactive_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">idx</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">51</span><span class="p">)</span> <span class="k">if</span> <span class="n">idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">active_indices</span><span class="p">]</span>
 
-    <span class="n">mean_active</span> <span class="o">=</span> <span class="n">_reported_mean</span><span class="p">(</span><span class="n">displacement_matrix</span><span class="p">[:,</span> <span class="n">active_indices</span><span class="p">],</span> <span class="sa">f</span><span class="s2">&quot;AU</span><span class="si">{</span><span class="n">au_id</span><span class="si">}</span><span class="s2">&#39;s landmarks&quot;</span><span class="p">)</span>
-    <span class="n">mean_inactive</span> <span class="o">=</span> <span class="n">_reported_mean</span><span class="p">(</span><span class="n">displacement_matrix</span><span class="p">[:,</span> <span class="n">inactive_indices</span><span class="p">],</span> <span class="sa">f</span><span class="s2">&quot;the landmarks outside AU</span><span class="si">{</span><span class="n">au_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">mean_active</span> <span class="o">=</span> <span class="n">_reported_mean</span><span class="p">(</span><span class="n">displacement_matrix</span><span class="p">[:,</span> <span class="n">active_indices</span><span class="p">],</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;s landmarks&quot;</span><span class="p">)</span>
+    <span class="n">mean_inactive</span> <span class="o">=</span> <span class="n">_reported_mean</span><span class="p">(</span><span class="n">displacement_matrix</span><span class="p">[:,</span> <span class="n">inactive_indices</span><span class="p">],</span> <span class="sa">f</span><span class="s2">&quot;the landmarks outside </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">mean_inactive</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;The landmarks outside AU</span><span class="si">{</span><span class="n">au_id</span><span class="si">}</span><span class="s2">&#39;s expected-to-be-active set show &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;The landmarks outside </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;s expected-to-be-active set show &quot;</span>
             <span class="sa">f</span><span class="s2">&quot;no displacement, so the ratio is undefined.&quot;</span>
         <span class="p">)</span>
 
@@ -1059,6 +1187,79 @@
         <span class="s2">&quot;mean_inactive&quot;</span><span class="p">:</span> <span class="n">mean_inactive</span><span class="p">,</span>
         <span class="s2">&quot;ratio&quot;</span><span class="p">:</span> <span class="n">mean_active</span> <span class="o">/</span> <span class="n">mean_inactive</span><span class="p">,</span>
     <span class="p">}</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_mapped_indices</span><span class="p">(</span><span class="n">au_id</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return an AU&#39;s expected-to-be-active columns of the within-face matrix under a landmark map.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    au_id : int</span>
+<span class="sd">        AU identifier.</span>
+<span class="sd">    mapping : str</span>
+<span class="sd">        ``&quot;facs&quot;`` or ``&quot;region&quot;``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of int</span>
+<span class="sd">        Column indices of the within-face matrix.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``mapping`` is unknown, naming it, or if the AU has no landmarks</span>
+<span class="sd">        in the region map, naming it and the mapped AUs.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">mapping</span> <span class="o">==</span> <span class="s2">&quot;facs&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_within_face_au_indices</span><span class="p">(</span><span class="n">au_id</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">mapping</span> <span class="o">!=</span> <span class="s2">&quot;region&quot;</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown landmark mapping </span><span class="si">{</span><span class="n">mapping</span><span class="si">!r}</span><span class="s2">; expected &#39;facs&#39; or &#39;region&#39;.&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">au_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">REGION_LANDMARK_MAPPING</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;AU</span><span class="si">{</span><span class="n">au_id</span><span class="si">}</span><span class="s2"> has no landmarks in the region map, which maps AUs </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">REGION_LANDMARK_MAPPING</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">REGION_LANDMARK_MAPPING</span><span class="p">[</span><span class="n">au_id</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="compute_expected_motion_ratios">
+<a class="viewcode-back" href="../../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratios.html#facet.au_detection.displacement_analysis.compute_expected_motion_ratios">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_expected_motion_ratios</span><span class="p">(</span>
+    <span class="n">displacement_matrices</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="n">mapping</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;facs&quot;</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the expected-motion ratio of every recording over the AUs its animation moves.</span>
+
+<span class="sd">    Each recording&#39;s AU set comes from :func:`animation_au_ids`: the task&#39;s</span>
+<span class="sd">    AU, plus AU1, AU2 and AU4 for the brows variant.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    displacement_matrices : dict</span>
+<span class="sd">        Dict mapping (subject, task, variant) to (n_frames, 51) arrays, as</span>
+<span class="sd">        :func:`compute_displacement_matrices` returns it.</span>
+<span class="sd">    mapping : {&quot;facs&quot;, &quot;region&quot;}</span>
+<span class="sd">        Landmark map, as in :func:`compute_expected_motion_ratio`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        One row per recording, sorted by subject, task and variant, with</span>
+<span class="sd">        columns ``Avatar``, ``Animation`` (as :func:`animation_label` names</span>
+<span class="sd">        it), ``mean_active``, ``mean_inactive`` and ``ratio``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        As :func:`animation_au_ids` and :func:`compute_expected_motion_ratio`.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">task</span><span class="p">,</span> <span class="n">variant</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">displacement_matrices</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">key</span><span class="p">:</span> <span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">key</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">)):</span>
+        <span class="n">matrix</span> <span class="o">=</span> <span class="n">displacement_matrices</span><span class="p">[(</span><span class="n">subject</span><span class="p">,</span> <span class="n">task</span><span class="p">,</span> <span class="n">variant</span><span class="p">)]</span>
+        <span class="n">ratio</span> <span class="o">=</span> <span class="n">compute_expected_motion_ratio</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">animation_au_ids</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">variant</span><span class="p">),</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;Avatar&quot;</span><span class="p">:</span> <span class="n">subject</span><span class="p">,</span> <span class="s2">&quot;Animation&quot;</span><span class="p">:</span> <span class="n">animation_label</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">variant</span><span class="p">),</span> <span class="o">**</span><span class="n">ratio</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Avatar&quot;</span><span class="p">,</span> <span class="s2">&quot;Animation&quot;</span><span class="p">,</span> <span class="s2">&quot;mean_active&quot;</span><span class="p">,</span> <span class="s2">&quot;mean_inactive&quot;</span><span class="p">,</span> <span class="s2">&quot;ratio&quot;</span><span class="p">])</span></div>
 
 
 

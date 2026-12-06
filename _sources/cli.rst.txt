@@ -42,11 +42,12 @@ prints its help and exits zero.
 Detection
 =========
 
-``facet detect`` runs one of the four detectors over a video, a list of
+``facet detect`` runs one of the five detectors over a video, a list of
 images, a BIDS dataset or a directory of videos. You pick the detector with
 ``--detector``: ``openface2``, which is the default, ``openface3``,
-``pyafar`` or ``pyfeat``. :ref:`detector_capabilities` lists the outputs of
-each one.
+``pyafar``, ``pyfeat`` or ``afar_matlab``. :ref:`detector_capabilities` lists
+the outputs of each one. For ``afar_matlab``, name the AFAR toolbox directory
+with ``--afar-toolbox``, as :ref:`afar_matlab` describes.
 
 Use ``--device`` to choose where py-feat, OpenFace 3.0 and PyAFAR run:
 ``cuda``, which is the default, ``cpu`` or ``mps``. If you ask for ``cuda``
@@ -60,6 +61,7 @@ set how many frames py-feat and PyAFAR process at once.
    alone, and their help below says how each one affects the speed or
    accuracy of a run. Pass one of them with another detector and the command
    stops with a usage error that names the flag, before detection runs.
+   ``--afar-toolbox`` works the same way for ``afar_matlab``.
 
 In the gallery, one example covers each detector:
 :ref:`sphx_glr_auto_examples_cli_plot_cli_openface2_extraction.py`,
@@ -312,6 +314,39 @@ Python equivalent: :ref:`dataset_creation`.
    :prog: facet
    :path: dataset convert
 
+Reference results
+-----------------
+
+``facet dataset reference`` fetches the reference results of the publication
+from GitHub, at the commit its results come from. To fetch them and write the
+rig ground truth into a dataset, run:
+
+.. code-block:: bash
+
+    facet dataset reference --output ./data/AU_detection_MH_project \
+        --bids-dir ./data/ds-facet
+
+Here's what's in this call:
+
+- ``--output`` is the directory the reference dataset goes to. It must be
+  empty or absent.
+- ``--bids-dir`` names a BIDS dataset. The command writes each clip's rig
+  ground truth into its ``derivatives/groundtruth``.
+
+The command checks every file against its git blob SHA-1 and writes nothing
+unless all of them pass. If ``derivatives/groundtruth`` already holds tables,
+the command ends with an error naming it.
+
+Python equivalent: :ref:`reproducing_publication`. The gallery example
+:ref:`sphx_glr_auto_examples_cli_plot_cli_reproduce_nizamoglu2026.py` runs it
+before the analyses of the publication.
+
+.. argparse::
+   :module: facet.cli
+   :func: build_parser
+   :prog: facet
+   :path: dataset reference
+
 Analyses
 ========
 
@@ -357,6 +392,11 @@ with ``n/a`` in those frames.
 For every recording, task and variant, the command saves one TSV. With
 ``--plot`` it adds the heatmap PNGs, and it always creates a
 ``group_summary.json``, whose ``n_clips`` is the number of clips analyzed.
+``expected_motion_ratios.tsv`` holds the expected-motion ratio of each
+recording over the AUs its animation moves. ``--mapping`` picks the landmark
+map: ``facs``, the default, or ``region``, the brow and mouth regions of the
+publication. A recording whose task names no AU set the map covers gets no
+row, and a warning names it.
 If displacement matrices of one animation differ in size, the command ends
 with an error naming the animation. A dataset with one subject fails at the
 summary step, after the TSVs are written, because a pairwise correlation
@@ -508,9 +548,9 @@ score OpenFace 2.x against the AU each clip animates, run:
     facet analyze metrics --bids-dir ./data/ds-facet --detector openface2 \
         --truth task-labels
 
-``--truth`` names the source of the ground truth. ``task-labels`` is the only
-source: the AU each clip animated, taken from its ``task`` entity, where the
-publication stimuli encode it. An eyebrow variant (``variant-brows``) adds
+``--truth`` names the source of the ground truth. ``task-labels`` is the AU
+each clip animated, taken from its ``task`` entity, where the publication
+stimuli encode it. An eyebrow variant (``variant-brows``) adds
 AU1, AU2 and AU4. A ``task-AUall`` clip counts as animating AU1, AU2 and AU4
 only.
 
@@ -539,12 +579,63 @@ presence of at least 0.5 for a clip to count as a positive prediction. Raise
 it when a few stray frames should not make a clip positive. A value below 1
 is a usage error naming it.
 
-Python equivalent: :ref:`au_metrics`. The gallery example
-:ref:`sphx_glr_auto_examples_cli_plot_cli_metrics.py` scores a detector
-against the animated AUs.
+To score every frame of each video against its rig activation, as the
+publication does, run:
+
+.. code-block:: bash
+
+    facet analyze metrics --bids-dir ./data/ds-facet --detector openface2 \
+        --truth rig --unit frame
+
+Here's what's in this call:
+
+- ``--truth rig`` takes the ground truth from ``derivatives/groundtruth``,
+  which ``facet dataset reference`` writes.
+- ``--unit frame`` makes each cell of a video's frames and AUs one
+  observation.
+- ``--truth-threshold`` and ``--prediction-threshold``, both 0.2 by default,
+  set where the rig and the rescaled intensity count as active.
+
+The command saves ``frame_metrics.tsv``, with each video's counts, TPR, FPR,
+F1 and AUC, and ``summary.json`` with their means. It scores the AUs the rig
+and every prediction report, and a warning names the rig AUs it leaves out.
+A clip without rig ground truth is left out with a warning. ``--truth rig``
+and ``--unit frame`` need each other, and the two thresholds apply to
+``--unit frame`` alone; any other combination is a usage error.
+
+Python equivalent: :ref:`au_metrics` and :ref:`reproducing_publication`. The
+gallery example :ref:`sphx_glr_auto_examples_cli_plot_cli_metrics.py` scores
+a detector against the animated AUs.
 
 .. argparse::
    :module: facet.cli
    :func: build_parser
    :prog: facet
    :path: analyze metrics
+
+Alignment with the ground truth
+-------------------------------
+
+``facet analyze alignment`` correlates each video's rescaled intensities with
+its rig activation from ``derivatives/groundtruth``, over the lags of the
+whole trace. To correlate OpenFace 2.x with the rig, run:
+
+.. code-block:: bash
+
+    facet analyze alignment --bids-dir ./data/ds-facet --detector openface2
+
+The command flattens both matrices column by column and saves
+``alignment.tsv``, with each video's zero-lag correlation, ``lag_profiles.tsv``
+with the correlation at every lag, and ``summary.json``. ``--max-lag`` sets the
+lag range, a quarter of the trace by default. A clip whose truth or prediction
+has no variance is left out with a warning.
+
+Python equivalent: :ref:`reproducing_publication`. The gallery example
+:ref:`sphx_glr_auto_examples_cli_plot_cli_reproduce_nizamoglu2026.py`
+correlates OpenFace 2.x with the rig.
+
+.. argparse::
+   :module: facet.cli
+   :func: build_parser
+   :prog: facet
+   :path: analyze alignment

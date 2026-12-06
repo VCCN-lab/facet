@@ -1,0 +1,6 @@
+﻿facet.data.reference.REFERENCE\_REPOSITORY
+==========================================
+
+.. currentmodule:: facet.data.reference
+
+.. autodata:: REFERENCE_REPOSITORY

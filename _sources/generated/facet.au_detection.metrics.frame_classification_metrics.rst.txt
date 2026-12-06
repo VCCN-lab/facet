@@ -1,0 +1,6 @@
+﻿facet.au\_detection.metrics.frame\_classification\_metrics
+==========================================================
+
+.. currentmodule:: facet.au_detection.metrics
+
+.. autofunction:: frame_classification_metrics

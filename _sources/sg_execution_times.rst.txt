@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.000** total execution time for 24 files **from all galleries**:
+**00:00.000** total execution time for 26 files **from all galleries**:
 
 .. container::
 
@@ -62,6 +62,9 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_cli_plot_cli_pyfeat_extraction.py` (``../../examples/cli/plot_cli_pyfeat_extraction.py``)
      - 00:00.000
      - 0.0
+   * - :ref:`sphx_glr_auto_examples_cli_plot_cli_reproduce_nizamoglu2026.py` (``../../examples/cli/plot_cli_reproduce_nizamoglu2026.py``)
+     - 00:00.000
+     - 0.0
    * - :ref:`sphx_glr_auto_examples_cli_plot_cli_temporal.py` (``../../examples/cli/plot_cli_temporal.py``)
      - 00:00.000
      - 0.0
@@ -96,6 +99,9 @@ Computation times
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_python_plot_pyfeat_au_extraction.py` (``../../examples/python/plot_pyfeat_au_extraction.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_python_plot_reproduce_nizamoglu2026.py` (``../../examples/python/plot_reproduce_nizamoglu2026.py``)
      - 00:00.000
      - 0.0
    * - :ref:`sphx_glr_auto_examples_python_plot_temporal_dynamics.py` (``../../examples/python/plot_temporal_dynamics.py``)

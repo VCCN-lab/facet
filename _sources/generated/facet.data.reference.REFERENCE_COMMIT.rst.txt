@@ -1,0 +1,6 @@
+﻿facet.data.reference.REFERENCE\_COMMIT
+======================================
+
+.. currentmodule:: facet.data.reference
+
+.. autodata:: REFERENCE_COMMIT

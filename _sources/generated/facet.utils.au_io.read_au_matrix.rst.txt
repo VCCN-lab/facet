@@ -1,0 +1,6 @@
+﻿facet.utils.au\_io.read\_au\_matrix
+===================================
+
+.. currentmodule:: facet.utils.au_io
+
+.. autofunction:: read_au_matrix

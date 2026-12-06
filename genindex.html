@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Index &mdash; facet 0.1.0 documentation</title>
+  <title>Index &mdash; facet 0.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -19,7 +19,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/documentation_options.js?v=a58bc63e"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -148,6 +148,16 @@
 <li class="toctree-l4"><a class="reference internal" href="usage/utilities.html#batch-video-processing">Batch video processing</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="usage/reproducing.html">Reproducing the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#reference-data">Reference data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#frame-wise-classification">Frame-wise classification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#temporal-alignment">Temporal alignment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#landmark-displacement">Landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#cross-avatar-consistency">Cross-avatar consistency</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#expected-motion-ratio">Expected-motion ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/reproducing.html#statistics">Statistics</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#examples-by-topic">Examples by topic</a></li>
@@ -163,7 +173,7 @@
 <li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#au-coverage">AU coverage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#id2">Detector selection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#installation-per-detector">Installation per detector</a></li>
-<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#further-detector-classes">Further detector classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#ensemble-detector">Ensemble detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#detector-licenses">Detector licenses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="detectors/overview.html#see-also">See also</a></li>
 </ul>
@@ -207,6 +217,14 @@
 <li class="toctree-l2"><a class="reference internal" href="detectors/pyafar.html#see-also">See also</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="detectors/afar_matlab.html">AFAR (MATLAB)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="detectors/afar_matlab.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/afar_matlab.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/afar_matlab.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/afar_matlab.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors/afar_matlab.html#citation-and-license">Citation and license</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
@@ -228,6 +246,7 @@
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_cross_detector_comparison.html">Analysis: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_au_metrics.html">Analysis: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_visualization.html">Visualization: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/python/plot_reproduce_nizamoglu2026.html">Reproducing the publication</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="auto_examples/cli/index.html">Command-line examples</a><ul>
@@ -243,6 +262,7 @@
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_compare.html">Command line: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_metrics.html">Command line: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_visualization.html">Command line: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/cli/plot_cli_reproduce_nizamoglu2026.html">Command line: reproducing the publication</a></li>
 </ul>
 </li>
 </ul>
@@ -280,6 +300,7 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.PYAFAR_INTENSITY_AUS.html">facet.au_detection.config.PYAFAR_INTENSITY_AUS</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.AU_NAMES.html">facet.au_detection.config.AU_NAMES</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.LANDMARK_REGIONS.html">facet.au_detection.config.LANDMARK_REGIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.config.NIZAMOGLU2026.html">facet.au_detection.config.NIZAMOGLU2026</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.temporal">Temporal analysis</a><ul>
@@ -287,6 +308,8 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.OnsetOffsetResult.html">facet.au_detection.temporal.OnsetOffsetResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.CorrelationResult.html">facet.au_detection.temporal.CorrelationResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.TemporalPattern.html">facet.au_detection.temporal.TemporalPattern</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.cross_correlation_with_truth.html">facet.au_detection.temporal.cross_correlation_with_truth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.temporal.zero_lag_correlation_with_truth.html">facet.au_detection.temporal.zero_lag_correlation_with_truth</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.landmarks">Landmark analysis</a><ul>
@@ -307,6 +330,8 @@
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.au_detection.metrics">Metrics and detector comparison</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.DetectorComparison.html">facet.au_detection.metrics.DetectorComparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.AUMetrics.html">facet.au_detection.metrics.AUMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.frame_classification_metrics.html">facet.au_detection.metrics.frame_classification_metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.normalize_detector_outputs.html">facet.au_detection.metrics.normalize_detector_outputs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.metrics.normalize_au_name_for_comparison.html">facet.au_detection.metrics.normalize_au_name_for_comparison</a></li>
 </ul>
 </li>
@@ -333,7 +358,10 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.compute_displacement_matrices.html">facet.au_detection.displacement_analysis.compute_displacement_matrices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html">facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.animation_label.html">facet.au_detection.displacement_analysis.animation_label</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.animation_au_ids.html">facet.au_detection.displacement_analysis.animation_au_ids</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratios.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING.html">facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives.html">facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives</a></li>
 </ul>
 </li>
@@ -365,6 +393,17 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.data.stimuli.ZENODO_RECORD_ID.html">facet.data.stimuli.ZENODO_RECORD_ID</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.data.reference">Reference results of the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.fetch_reference_analysis.html">facet.data.reference.fetch_reference_analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.load_reference_matrices.html">facet.data.reference.load_reference_matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.load_reference_displacements.html">facet.data.reference.load_reference_displacements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.convert_reference_to_bids.html">facet.data.reference.convert_reference_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.reference_entities.html">facet.data.reference.reference_entities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.reference_animation.html">facet.data.reference.reference_animation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.REFERENCE_REPOSITORY.html">facet.data.reference.REFERENCE_REPOSITORY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.data.reference.REFERENCE_COMMIT.html">facet.data.reference.REFERENCE_COMMIT</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.data.au_plots">AU coverage figures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.data.au_plots.plot_au_distribution.html">facet.data.au_plots.plot_au_distribution</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.data.au_plots.plot_au_frequency_scatter.html">facet.data.au_plots.plot_au_frequency_scatter</a></li>
@@ -382,6 +421,8 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.nan_to_none.html">facet.utils.au_io.nan_to_none</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.normalize_au_name.html">facet.utils.au_io.normalize_au_name</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.create_au_mat_files.html">facet.utils.au_io.create_au_mat_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.read_au_matrix.html">facet.utils.au_io.read_au_matrix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/facet.utils.au_io.read_landmark_mapping.html">facet.utils.au_io.read_landmark_mapping</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#module-facet.utils.video_utils">Video processing</a><ul>
@@ -435,6 +476,10 @@
 <li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#reference-results">Reference results</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="cli.html#analyses">Analyses</a><ul>
@@ -454,6 +499,10 @@
 <li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#alignment-with-the-ground-truth">Alignment with the ground truth</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -468,13 +517,20 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="release-history.html">Release history</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="release-history.html#version-0-1-0-unreleased">Version 0.1.0 (unreleased)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-history.html#version-0-1-1-2026-12-06">Version 0.1.1 (2026-12-06)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#reproducing-the-publication">Reproducing the publication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#detectors">Detectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#packaging-and-documentation">Packaging and documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="release-history.html#version-0-1-0-2026-12-06">Version 0.1.0 (2026-12-06)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#detection">Detection</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#missing-values">Missing values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#temporal-analysis">Temporal analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#metrics-and-comparison">Metrics and comparison</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#pipeline-api-and-command-line">Pipeline, API and command line</a></li>
-<li class="toctree-l3"><a class="reference internal" href="release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#id1">Command line</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#analysis">Analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#outputs">Outputs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#containers">Containers</a></li>
@@ -606,6 +662,8 @@
 </li>
       <li><a href="generated/facet.au_detection.api.analyze_temporal_dynamics.html#facet.au_detection.api.analyze_temporal_dynamics">analyze_temporal_dynamics() (in module facet.au_detection.api)</a>
 </li>
+      <li><a href="generated/facet.au_detection.displacement_analysis.animation_au_ids.html#facet.au_detection.displacement_analysis.animation_au_ids">animation_au_ids() (in module facet.au_detection.displacement_analysis)</a>
+</li>
       <li><a href="generated/facet.au_detection.displacement_analysis.animation_label.html#facet.au_detection.displacement_analysis.animation_label">animation_label() (in module facet.au_detection.displacement_analysis)</a>
 </li>
       <li><a href="generated/facet.au_detection.landmarks.AsymmetryMetrics.html#facet.au_detection.landmarks.AsymmetryMetrics">AsymmetryMetrics (class in facet.au_detection.landmarks)</a>
@@ -652,6 +710,8 @@
 </li>
       <li><a href="generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html#facet.au_detection.displacement_analysis.compute_expected_motion_ratio">compute_expected_motion_ratio() (in module facet.au_detection.displacement_analysis)</a>
 </li>
+      <li><a href="generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratios.html#facet.au_detection.displacement_analysis.compute_expected_motion_ratios">compute_expected_motion_ratios() (in module facet.au_detection.displacement_analysis)</a>
+</li>
       <li><a href="generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html#facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations">compute_pairwise_displacement_correlations() (in module facet.au_detection.displacement_analysis)</a>
 </li>
       <li><a href="generated/facet.au_detection.landmarks.compute_peak_frame_displacement.html#facet.au_detection.landmarks.compute_peak_frame_displacement">compute_peak_frame_displacement() (in module facet.au_detection.landmarks)</a>
@@ -662,10 +722,12 @@
 </li>
       <li><a href="generated/facet.data.bids_converter.convert_directory_to_bids.html#facet.data.bids_converter.convert_directory_to_bids">convert_directory_to_bids() (in module facet.data.bids_converter)</a>
 </li>
-      <li><a href="generated/facet.data.bids_converter.convert_to_bids.html#facet.data.bids_converter.convert_to_bids">convert_to_bids() (in module facet.data.bids_converter)</a>
+      <li><a href="generated/facet.data.reference.convert_reference_to_bids.html#facet.data.reference.convert_reference_to_bids">convert_reference_to_bids() (in module facet.data.reference)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="generated/facet.data.bids_converter.convert_to_bids.html#facet.data.bids_converter.convert_to_bids">convert_to_bids() (in module facet.data.bids_converter)</a>
+</li>
       <li><a href="generated/facet.au_detection.temporal.CorrelationResult.html#facet.au_detection.temporal.CorrelationResult">CorrelationResult (class in facet.au_detection.temporal)</a>
 </li>
       <li><a href="generated/facet.utils.au_io.create_au_mat_files.html#facet.utils.au_io.create_au_mat_files">create_au_mat_files() (in module facet.utils.au_io)</a>
@@ -683,6 +745,8 @@
       <li><a href="generated/facet.data.bids_converter.create_participants_file.html#facet.data.bids_converter.create_participants_file">create_participants_file() (in module facet.data.bids_converter)</a>
 </li>
       <li><a href="generated/facet.data.bids_converter.create_sidecar_json.html#facet.data.bids_converter.create_sidecar_json">create_sidecar_json() (in module facet.data.bids_converter)</a>
+</li>
+      <li><a href="generated/facet.au_detection.temporal.cross_correlation_with_truth.html#facet.au_detection.temporal.cross_correlation_with_truth">cross_correlation_with_truth() (in module facet.au_detection.temporal)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -797,8 +861,6 @@
         <li><a href="api_ref.html#module-facet.au_detection.temporal">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     facet.au_detection.visualization
 
@@ -806,6 +868,8 @@
         <li><a href="api_ref.html#module-facet.au_detection.visualization">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     facet.data
 
@@ -825,6 +889,13 @@
 
       <ul>
         <li><a href="api_ref.html#module-facet.data.bids_converter">module</a>
+</li>
+      </ul></li>
+      <li>
+    facet.data.reference
+
+      <ul>
+        <li><a href="api_ref.html#module-facet.data.reference">module</a>
 </li>
       </ul></li>
       <li>
@@ -857,9 +928,13 @@
       </ul></li>
       <li><a href="generated/facet.au_detection.landmarks.FACIAL_REGIONS.html#facet.au_detection.landmarks.FACIAL_REGIONS">FACIAL_REGIONS (in module facet.au_detection.landmarks)</a>
 </li>
+      <li><a href="generated/facet.data.reference.fetch_reference_analysis.html#facet.data.reference.fetch_reference_analysis">fetch_reference_analysis() (in module facet.data.reference)</a>
+</li>
       <li><a href="generated/facet.data.bids_converter.FILENAME_PARSERS.html#facet.data.bids_converter.FILENAME_PARSERS">FILENAME_PARSERS (in module facet.data.bids_converter)</a>
 </li>
       <li><a href="generated/facet.utils.au_io.format_for_path.html#facet.utils.au_io.format_for_path">format_for_path() (in module facet.utils.au_io)</a>
+</li>
+      <li><a href="generated/facet.au_detection.metrics.frame_classification_metrics.html#facet.au_detection.metrics.frame_classification_metrics">frame_classification_metrics() (in module facet.au_detection.metrics)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -901,13 +976,17 @@
 </li>
       <li><a href="generated/facet.au_detection.landmarks.LandmarkRegionAnalyzer.html#facet.au_detection.landmarks.LandmarkRegionAnalyzer">LandmarkRegionAnalyzer (class in facet.au_detection.landmarks)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/facet.au_detection.bids_processing.landmarks_3d_to_dataframe.html#facet.au_detection.bids_processing.landmarks_3d_to_dataframe">landmarks_3d_to_dataframe() (in module facet.au_detection.bids_processing)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/facet.au_detection.bids_processing.landmarks_to_dataframe.html#facet.au_detection.bids_processing.landmarks_to_dataframe">landmarks_to_dataframe() (in module facet.au_detection.bids_processing)</a>
 </li>
       <li><a href="generated/facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives.html#facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives">load_landmarks_3d_from_derivatives() (in module facet.au_detection.displacement_analysis)</a>
+</li>
+      <li><a href="generated/facet.data.reference.load_reference_displacements.html#facet.data.reference.load_reference_displacements">load_reference_displacements() (in module facet.data.reference)</a>
+</li>
+      <li><a href="generated/facet.data.reference.load_reference_matrices.html#facet.data.reference.load_reference_matrices">load_reference_matrices() (in module facet.data.reference)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -945,6 +1024,8 @@
 </li>
         <li><a href="api_ref.html#module-facet.data.bids_converter">facet.data.bids_converter</a>
 </li>
+        <li><a href="api_ref.html#module-facet.data.reference">facet.data.reference</a>
+</li>
         <li><a href="api_ref.html#module-facet.data.stimuli">facet.data.stimuli</a>
 </li>
         <li><a href="api_ref.html#module-facet.utils">facet.utils</a>
@@ -962,11 +1043,15 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/facet.utils.au_io.nan_to_none.html#facet.utils.au_io.nan_to_none">nan_to_none() (in module facet.utils.au_io)</a>
 </li>
+      <li><a href="generated/facet.au_detection.config.NIZAMOGLU2026.html#facet.au_detection.config.NIZAMOGLU2026">NIZAMOGLU2026 (in module facet.au_detection.config)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/facet.utils.au_io.normalize_au_name.html#facet.utils.au_io.normalize_au_name">normalize_au_name() (in module facet.utils.au_io)</a>
 </li>
       <li><a href="generated/facet.au_detection.metrics.normalize_au_name_for_comparison.html#facet.au_detection.metrics.normalize_au_name_for_comparison">normalize_au_name_for_comparison() (in module facet.au_detection.metrics)</a>
+</li>
+      <li><a href="generated/facet.au_detection.metrics.normalize_detector_outputs.html#facet.au_detection.metrics.normalize_detector_outputs">normalize_detector_outputs() (in module facet.au_detection.metrics)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1018,10 +1103,24 @@
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="generated/facet.au_detection.api.reports_intensity.html#facet.au_detection.api.reports_intensity">reports_intensity() (in module facet.au_detection.api)</a>
+      <li><a href="generated/facet.utils.au_io.read_au_matrix.html#facet.utils.au_io.read_au_matrix">read_au_matrix() (in module facet.utils.au_io)</a>
+</li>
+      <li><a href="generated/facet.utils.au_io.read_landmark_mapping.html#facet.utils.au_io.read_landmark_mapping">read_landmark_mapping() (in module facet.utils.au_io)</a>
+</li>
+      <li><a href="generated/facet.data.reference.reference_animation.html#facet.data.reference.reference_animation">reference_animation() (in module facet.data.reference)</a>
+</li>
+      <li><a href="generated/facet.data.reference.REFERENCE_COMMIT.html#facet.data.reference.REFERENCE_COMMIT">REFERENCE_COMMIT (in module facet.data.reference)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="generated/facet.data.reference.reference_entities.html#facet.data.reference.reference_entities">reference_entities() (in module facet.data.reference)</a>
+</li>
+      <li><a href="generated/facet.data.reference.REFERENCE_REPOSITORY.html#facet.data.reference.REFERENCE_REPOSITORY">REFERENCE_REPOSITORY (in module facet.data.reference)</a>
+</li>
+      <li><a href="generated/facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING.html#facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING">REGION_LANDMARK_MAPPING (in module facet.au_detection.displacement_analysis)</a>
+</li>
+      <li><a href="generated/facet.au_detection.api.reports_intensity.html#facet.au_detection.api.reports_intensity">reports_intensity() (in module facet.au_detection.api)</a>
+</li>
       <li><a href="generated/facet.au_detection.bids_processing.rescale_intensities.html#facet.au_detection.bids_processing.rescale_intensities">rescale_intensities() (in module facet.au_detection.bids_processing)</a>
 </li>
   </ul></td>
@@ -1081,6 +1180,10 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/facet.data.stimuli.ZENODO_RECORD_ID.html#facet.data.stimuli.ZENODO_RECORD_ID">ZENODO_RECORD_ID (in module facet.data.stimuli)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="generated/facet.au_detection.temporal.zero_lag_correlation_with_truth.html#facet.au_detection.temporal.zero_lag_correlation_with_truth">zero_lag_correlation_with_truth() (in module facet.au_detection.temporal)</a>
 </li>
   </ul></td>
 </tr></table>

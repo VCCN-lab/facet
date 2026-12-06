@@ -15,8 +15,8 @@ FACET: Facial Action Coding and Evaluation Toolbox
         :target: https://github.com/VCCN-lab/facet/actions/workflows/ci.yml
 
 Welcome to facet. The package extracts facial action units (AUs) from
-videos and images with four detectors, OpenFace 2.x, OpenFace 3.0, py-feat
-and PyAFAR, and analyzes them. It is made for researchers who measure facial
+videos and images with five detectors, OpenFace 2.x, OpenFace 3.0, py-feat,
+PyAFAR and the AFAR MATLAB toolbox, and analyzes them. It is made for researchers who measure facial
 expressions in videos and who need to know how far detectors agree with each
 other and with ground truth.
 
@@ -48,7 +48,7 @@ other and with ground truth.
         :class-card: sd-border-0
         :shadow: md
 
-        A page for each of OpenFace 2.x, OpenFace 3.0, py-feat and PyAFAR, with its
+        A page for each of OpenFace 2.x, OpenFace 3.0, py-feat, PyAFAR and AFAR, with its
         outputs, AU coverage and license.
 
     .. grid-item-card:: Examples
@@ -80,7 +80,7 @@ Key features
         :class-card: sd-border-0
         :shadow: sm
 
-        Run OpenFace 2.x, OpenFace 3.0, py-feat and PyAFAR through one interface.
+        Run OpenFace 2.x, OpenFace 3.0, py-feat, PyAFAR and AFAR through one interface.
 
     .. grid-item-card:: Temporal analysis
         :link: temporal_analysis
@@ -334,6 +334,7 @@ Support and contributing
    detectors/openface3
    detectors/pyfeat
    detectors/pyafar
+   detectors/afar_matlab
 
 .. toctree::
    :maxdepth: 2

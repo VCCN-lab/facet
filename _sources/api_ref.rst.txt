@@ -71,6 +71,10 @@ Configuration
    PYAFAR_INTENSITY_AUS
    AU_NAMES
    LANDMARK_REGIONS
+   NIZAMOGLU2026
+
+``NIZAMOGLU2026`` holds the settings of the publication's analyses, as
+:ref:`reproducing_publication` uses them.
 
 Each detector has a module-level :class:`DetectorConfig` preset:
 ``OPENFACE2_CONFIG``, ``OPENFACE3_CONFIG``, ``PYAFAR_CONFIG``,
@@ -90,6 +94,8 @@ Temporal analysis
    OnsetOffsetResult
    CorrelationResult
    TemporalPattern
+   cross_correlation_with_truth
+   zero_lag_correlation_with_truth
 
 Landmark analysis
 ~~~~~~~~~~~~~~~~~
@@ -122,6 +128,8 @@ Metrics and detector comparison
 
    DetectorComparison
    AUMetrics
+   frame_classification_metrics
+   normalize_detector_outputs
    normalize_au_name_for_comparison
 
 BIDS and directory processing
@@ -160,7 +168,10 @@ Displacement analysis
    compute_displacement_matrices
    compute_pairwise_displacement_correlations
    animation_label
+   animation_au_ids
    compute_expected_motion_ratio
+   compute_expected_motion_ratios
+   REGION_LANDMARK_MAPPING
    load_landmarks_3d_from_derivatives
 
 Visualization
@@ -181,7 +192,8 @@ Visualization
 .. module:: facet.data
 
 Use these functions to convert a dataset to BIDS, download the publication
-stimuli, and plot the AU coverage of a stimulus set.
+stimuli, fetch the publication's reference results, and plot the AU coverage
+of a stimulus set.
 
 BIDS integration
 ~~~~~~~~~~~~~~~~
@@ -215,6 +227,23 @@ Stimuli downloads
    download_publication_stimuli
    download_record
    ZENODO_RECORD_ID
+
+Reference results of the publication
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. module:: facet.data.reference
+
+.. autosummary::
+   :toctree: generated/
+
+   fetch_reference_analysis
+   load_reference_matrices
+   load_reference_displacements
+   convert_reference_to_bids
+   reference_entities
+   reference_animation
+   REFERENCE_REPOSITORY
+   REFERENCE_COMMIT
 
 AU coverage figures
 ~~~~~~~~~~~~~~~~~~~
@@ -253,6 +282,8 @@ I/O utilities
    nan_to_none
    normalize_au_name
    create_au_mat_files
+   read_au_matrix
+   read_landmark_mapping
 
 Video processing
 ~~~~~~~~~~~~~~~~

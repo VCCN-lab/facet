@@ -88,23 +88,29 @@ the options of the command.
 
     usage: facet analyze displacement [-h] --bids-dir PATH [--detector NAME]
                                       [--reference-frame N] [--no-mean-scale]
-                                      [--output PATH] [--plot] [--overwrite]
+                                      [--mapping {facs,region}] [--output PATH]
+                                      [--plot] [--overwrite]
 
     options:
-      -h, --help           show this help message and exit
-      --bids-dir PATH      Root directory of the BIDS dataset
-      --detector NAME      Detector whose derivatives to read: openface2 or
-                           openface3 (default: openface2). Only openface2 writes
-                           the 3D landmarks and 6-DoF pose the analysis reads;
-                           openface3 derivatives yield no matrices
-      --reference-frame N  Neutral reference frame index (default: 0)
-      --no-mean-scale      Skip dividing each clip's displacement matrix by its
-                           own mean
-      --output PATH        Output directory (default: <bids-
-                           dir>/derivatives/facet-displacement-<detector>)
-      --plot               Save a displacement heatmap PNG per clip
-      --overwrite          Overwrite existing output files (default: skip them
-                           with a warning)
+      -h, --help            show this help message and exit
+      --bids-dir PATH       Root directory of the BIDS dataset
+      --detector NAME       Detector whose derivatives to read: openface2 or
+                            openface3 (default: openface2). Only openface2 writes
+                            the 3D landmarks and 6-DoF pose the analysis reads;
+                            openface3 derivatives yield no matrices
+      --reference-frame N   Neutral reference frame index (default: 0)
+      --no-mean-scale       Skip dividing each clip's displacement matrix by its
+                            own mean
+      --mapping {facs,region}
+                            Landmark map of each recording's expected-motion
+                            ratio: 'facs', the landmarks each AU moves in FACS, or
+                            'region', the brow and mouth regions of the
+                            publication (default: facs)
+      --output PATH         Output directory (default: <bids-
+                            dir>/derivatives/facet-displacement-<detector>)
+      --plot                Save a displacement heatmap PNG per clip
+      --overwrite           Overwrite existing output files (default: skip them
+                            with a warning)
 
 
 
@@ -163,9 +169,11 @@ The matrices leave those action units out. For every option, see
     Saved 70 displacement matrices to /path/to/projects/facet/ds-MetaHumanAnimatedVideos/derivatives/facet-displacement-openface2
     Saved 70 heatmap plots to /path/to/projects/facet/ds-MetaHumanAnimatedVideos/derivatives/facet-displacement-openface2
     Group summary saved to /path/to/projects/facet/ds-MetaHumanAnimatedVideos/derivatives/facet-displacement-openface2/group_summary.json
-    /path/to/code/facet/facet/au_detection/displacement_analysis.py:608: UserWarning: 3 of the 6 landmarks mapped to AU17 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 3.
+    /path/to/code/facet/facet/au_detection/displacement_analysis.py:747: UserWarning: 3 of the 6 landmarks mapped to AU17 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 3.
       warnings.warn(
-    /path/to/code/facet/facet/au_detection/displacement_analysis.py:608: UserWarning: 7 of the 17 landmarks mapped to AU26 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 10.
+    /path/to/code/facet/facet/au_detection/displacement_analysis.py:747: UserWarning: 7 of the 17 landmarks mapped to AU26 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 10.
+      warnings.warn(
+    /path/to/code/facet/facet/au_detection/displacement_analysis.py:747: UserWarning: 3 of the 6 landmarks mapped to AU17 are face-contour points, which lie outside the within-face matrix; the ratio covers the remaining 3.
       warnings.warn(
 
 
@@ -200,6 +208,7 @@ summary.
 
     TSVs:     70
     heatmaps: 70
+    expected_motion_ratios.tsv
     group_summary.json
     sub-Ada
     sub-Cooper
@@ -299,7 +308,7 @@ memory and save no files.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.171 seconds)
+   **Total running time of the script:** (0 minutes 20.401 seconds)
 
 
 .. _sphx_glr_download_auto_examples_cli_plot_cli_displacement.py:

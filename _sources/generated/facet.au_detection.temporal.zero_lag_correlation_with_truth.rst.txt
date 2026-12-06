@@ -1,0 +1,6 @@
+﻿facet.au\_detection.temporal.zero\_lag\_correlation\_with\_truth
+================================================================
+
+.. currentmodule:: facet.au_detection.temporal
+
+.. autofunction:: zero_lag_correlation_with_truth

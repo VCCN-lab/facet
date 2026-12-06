@@ -1,0 +1,6 @@
+﻿facet.au\_detection.displacement\_analysis.animation\_au\_ids
+=============================================================
+
+.. currentmodule:: facet.au_detection.displacement_analysis
+
+.. autofunction:: animation_au_ids

@@ -1,0 +1,6 @@
+﻿facet.data.reference.load\_reference\_matrices
+==============================================
+
+.. currentmodule:: facet.data.reference
+
+.. autofunction:: load_reference_matrices

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>facet.utils.au_io &mdash; facet 0.1.0 documentation</title>
+  <title>facet.utils.au_io &mdash; facet 0.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -19,7 +19,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../_static/documentation_options.js?v=a58bc63e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -148,6 +148,16 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#batch-video-processing">Batch video processing</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/reproducing.html">Reproducing the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#reference-data">Reference data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#frame-wise-classification">Frame-wise classification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#temporal-alignment">Temporal alignment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#landmark-displacement">Landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#cross-avatar-consistency">Cross-avatar consistency</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#expected-motion-ratio">Expected-motion ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#statistics">Statistics</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../usage.html#examples-by-topic">Examples by topic</a></li>
@@ -163,7 +173,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#au-coverage">AU coverage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#id2">Detector selection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#installation-per-detector">Installation per detector</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#further-detector-classes">Further detector classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#ensemble-detector">Ensemble detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#detector-licenses">Detector licenses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#see-also">See also</a></li>
 </ul>
@@ -207,6 +217,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#see-also">See also</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/afar_matlab.html">AFAR (MATLAB)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#citation-and-license">Citation and license</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
@@ -228,6 +246,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_cross_detector_comparison.html">Analysis: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_au_metrics.html">Analysis: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_visualization.html">Visualization: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_reproduce_nizamoglu2026.html">Reproducing the publication</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/cli/index.html">Command-line examples</a><ul>
@@ -243,6 +262,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_compare.html">Command line: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_metrics.html">Command line: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_visualization.html">Command line: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_reproduce_nizamoglu2026.html">Command line: reproducing the publication</a></li>
 </ul>
 </li>
 </ul>
@@ -280,6 +300,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.PYAFAR_INTENSITY_AUS.html">facet.au_detection.config.PYAFAR_INTENSITY_AUS</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.AU_NAMES.html">facet.au_detection.config.AU_NAMES</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.LANDMARK_REGIONS.html">facet.au_detection.config.LANDMARK_REGIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.NIZAMOGLU2026.html">facet.au_detection.config.NIZAMOGLU2026</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.temporal">Temporal analysis</a><ul>
@@ -287,6 +308,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.OnsetOffsetResult.html">facet.au_detection.temporal.OnsetOffsetResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.CorrelationResult.html">facet.au_detection.temporal.CorrelationResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.TemporalPattern.html">facet.au_detection.temporal.TemporalPattern</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.cross_correlation_with_truth.html">facet.au_detection.temporal.cross_correlation_with_truth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.zero_lag_correlation_with_truth.html">facet.au_detection.temporal.zero_lag_correlation_with_truth</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.landmarks">Landmark analysis</a><ul>
@@ -307,6 +330,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.metrics">Metrics and detector comparison</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.DetectorComparison.html">facet.au_detection.metrics.DetectorComparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.AUMetrics.html">facet.au_detection.metrics.AUMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.frame_classification_metrics.html">facet.au_detection.metrics.frame_classification_metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.normalize_detector_outputs.html">facet.au_detection.metrics.normalize_detector_outputs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.normalize_au_name_for_comparison.html">facet.au_detection.metrics.normalize_au_name_for_comparison</a></li>
 </ul>
 </li>
@@ -333,7 +358,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_displacement_matrices.html">facet.au_detection.displacement_analysis.compute_displacement_matrices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html">facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.animation_label.html">facet.au_detection.displacement_analysis.animation_label</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.animation_au_ids.html">facet.au_detection.displacement_analysis.animation_au_ids</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratios.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING.html">facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives.html">facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives</a></li>
 </ul>
 </li>
@@ -365,6 +393,17 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.stimuli.ZENODO_RECORD_ID.html">facet.data.stimuli.ZENODO_RECORD_ID</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.reference">Reference results of the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.fetch_reference_analysis.html">facet.data.reference.fetch_reference_analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.load_reference_matrices.html">facet.data.reference.load_reference_matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.load_reference_displacements.html">facet.data.reference.load_reference_displacements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.convert_reference_to_bids.html">facet.data.reference.convert_reference_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.reference_entities.html">facet.data.reference.reference_entities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.reference_animation.html">facet.data.reference.reference_animation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.REFERENCE_REPOSITORY.html">facet.data.reference.REFERENCE_REPOSITORY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.REFERENCE_COMMIT.html">facet.data.reference.REFERENCE_COMMIT</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.au_plots">AU coverage figures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.au_plots.plot_au_distribution.html">facet.data.au_plots.plot_au_distribution</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.au_plots.plot_au_frequency_scatter.html">facet.data.au_plots.plot_au_frequency_scatter</a></li>
@@ -382,6 +421,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.nan_to_none.html">facet.utils.au_io.nan_to_none</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.normalize_au_name.html">facet.utils.au_io.normalize_au_name</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.create_au_mat_files.html">facet.utils.au_io.create_au_mat_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.read_au_matrix.html">facet.utils.au_io.read_au_matrix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.read_landmark_mapping.html">facet.utils.au_io.read_landmark_mapping</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.utils.video_utils">Video processing</a><ul>
@@ -435,6 +476,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#reference-results">Reference results</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../cli.html#analyses">Analyses</a><ul>
@@ -454,6 +499,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#alignment-with-the-ground-truth">Alignment with the ground truth</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -468,13 +517,20 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Release history</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-unreleased">Version 0.1.0 (unreleased)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-1-2026-12-06">Version 0.1.1 (2026-12-06)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#reproducing-the-publication">Reproducing the publication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#detectors">Detectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#packaging-and-documentation">Packaging and documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-2026-12-06">Version 0.1.0 (2026-12-06)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#detection">Detection</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#missing-values">Missing values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#temporal-analysis">Temporal analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#metrics-and-comparison">Metrics and comparison</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#pipeline-api-and-command-line">Pipeline, API and command line</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#id1">Command line</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#analysis">Analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#outputs">Outputs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#containers">Containers</a></li>
@@ -510,8 +566,8 @@
              
   <h1>Source code for facet.utils.au_io</h1><div class="highlight"><pre>
 <span></span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">Read OpenFace CSV and AFAR MAT output, and write AU results as CSV, JSON,</span>
-<span class="sd">HDF5 or MAT.</span>
+<span class="sd">Read OpenFace CSV and AFAR MAT output, frames x AUs matrices and landmark maps</span>
+<span class="sd">stored in MAT files, and write AU results as CSV, JSON, HDF5 or MAT.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
@@ -575,6 +631,27 @@
 <span class="n">TRACKING_COLUMNS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;confidence&quot;</span><span class="p">,</span> <span class="s2">&quot;success&quot;</span><span class="p">)</span>
 <span class="c1"># Columns OpenFace writes for every frame whether or not it found the face.</span>
 <span class="n">_FRAME_COLUMNS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;frame&quot;</span><span class="p">,</span> <span class="s2">&quot;face_id&quot;</span><span class="p">,</span> <span class="s2">&quot;timestamp&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="n">TRACKING_COLUMNS</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_feature_extraction_csv</span><span class="p">(</span><span class="n">csv_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a FeatureExtraction CSV, with a comma or a comma and a space between fields.</span>
+
+<span class="sd">    OpenFace 2.2.0 separates its header and values with &quot;, &quot;, and later</span>
+<span class="sd">    commits with &quot;,&quot;. Both read to the same column names and values.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    csv_path : Path</span>
+<span class="sd">        The FeatureExtraction table.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        The table, with column names stripped of surrounding spaces.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">csv_path</span><span class="p">,</span> <span class="n">skipinitialspace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">df</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_require_tracking_columns</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">csv_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
@@ -713,7 +790,9 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">csv_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CSV file not found: </span><span class="si">{</span><span class="n">csv_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">df</span> <span class="o">=</span> <span class="n">_mask_lost_frames</span><span class="p">(</span><span class="n">_require_tracking_columns</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">csv_path</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">csv_path</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">df</span> <span class="o">=</span> <span class="n">_mask_lost_frames</span><span class="p">(</span>
+            <span class="n">_require_tracking_columns</span><span class="p">(</span><span class="n">_read_feature_extraction_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">csv_path</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">csv_path</span><span class="p">)</span>
+        <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">num_frames</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">df</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_clip_arrays</span> <span class="o">=</span> <span class="kc">None</span></div>
 
@@ -1094,6 +1173,124 @@
             <span class="sa">f</span><span class="s2">&quot;of its </span><span class="si">{</span><span class="n">n_aus</span><span class="si">}</span><span class="s2"> AU names.&quot;</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">values</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_aus</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_mat_variable</span><span class="p">(</span><span class="n">mat_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span> <span class="n">variable</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Load one variable of a MATLAB .mat file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    mat_path : str or Path</span>
+<span class="sd">        The .mat file.</span>
+<span class="sd">    variable : str</span>
+<span class="sd">        Name of the variable to load.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        The variable as ``loadmat`` returns it.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    FileNotFoundError</span>
+<span class="sd">        If ``mat_path`` does not exist.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the file holds no variable of that name, naming the variables it</span>
+<span class="sd">        holds.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">Path</span><span class="p">(</span><span class="n">mat_path</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;MAT file not found: </span><span class="si">{</span><span class="n">mat_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">loadmat</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">mat_path</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">variable</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+        <span class="n">present</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">)]</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">mat_path</span><span class="si">}</span><span class="s2"> holds no variable </span><span class="si">{</span><span class="n">variable</span><span class="si">!r}</span><span class="s2">; it holds </span><span class="si">{</span><span class="n">present</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">data</span><span class="p">[</span><span class="n">variable</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="read_au_matrix">
+<a class="viewcode-back" href="../../../generated/facet.utils.au_io.read_au_matrix.html#facet.utils.au_io.read_au_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_au_matrix</span><span class="p">(</span><span class="n">mat_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span> <span class="n">variable</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">au_ids</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Read a frames x AUs matrix stored as one variable of a .mat file.</span>
+
+<span class="sd">    The study files of the publication store each clip&#39;s rig ground truth and</span>
+<span class="sd">    each detector&#39;s prediction this way, for example ``actual_mat`` or</span>
+<span class="sd">    ``normed_OF_pred``, with one column per AU and no AU names in the file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    mat_path : str or Path</span>
+<span class="sd">        The .mat file.</span>
+<span class="sd">    variable : str</span>
+<span class="sd">        Name of the matrix variable.</span>
+<span class="sd">    au_ids : list of int</span>
+<span class="sd">        The AU of each column, in column order.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        One row per frame, indexed from 0, and one column per AU, named</span>
+<span class="sd">        ``AU01`` and so on, in float64.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    FileNotFoundError</span>
+<span class="sd">        If ``mat_path`` does not exist.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the file holds no such variable, naming the variables it holds,</span>
+<span class="sd">        or if the variable is not a matrix with one column per AU id, naming</span>
+<span class="sd">        its shape and the number of ids.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">_mat_variable</span><span class="p">(</span><span class="n">mat_path</span><span class="p">,</span> <span class="n">variable</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">au_ids</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">variable</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">mat_path</span><span class="si">}</span><span class="s2"> has shape </span><span class="si">{</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, which does not give one column for each &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;of the </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">au_ids</span><span class="p">)</span><span class="si">}</span><span class="s2"> AU ids.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">normalize_au_name</span><span class="p">(</span><span class="n">au_id</span><span class="p">)</span> <span class="k">for</span> <span class="n">au_id</span> <span class="ow">in</span> <span class="n">au_ids</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="read_landmark_mapping">
+<a class="viewcode-back" href="../../../generated/facet.utils.au_io.read_landmark_mapping.html#facet.utils.au_io.read_landmark_mapping">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_landmark_mapping</span><span class="p">(</span><span class="n">mat_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span> <span class="n">variable</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;AU_landm_mapping&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Read a landmark map stored as a cell array of label, name and landmark indices.</span>
+
+<span class="sd">    The publication&#39;s ``AU_landm_mapping.mat`` holds one row per animation:</span>
+<span class="sd">    its label, such as ``AU01`` or ``browsAU12``, a description, and the</span>
+<span class="sd">    1-based indices of the within-face landmarks the animation is expected</span>
+<span class="sd">    to move.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    mat_path : str or Path</span>
+<span class="sd">        The .mat file.</span>
+<span class="sd">    variable : str</span>
+<span class="sd">        Name of the cell-array variable.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict of str to numpy.ndarray</span>
+<span class="sd">        Each label&#39;s landmark indices, 0-based, in file order.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    FileNotFoundError</span>
+<span class="sd">        If ``mat_path`` does not exist.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the file holds no such variable, naming the variables it holds,</span>
+<span class="sd">        or if the variable is not a cell array of three columns, naming its</span>
+<span class="sd">        shape.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">cells</span> <span class="o">=</span> <span class="n">_mat_variable</span><span class="p">(</span><span class="n">mat_path</span><span class="p">,</span> <span class="n">variable</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cells</span><span class="o">.</span><span class="n">dtype</span> <span class="o">!=</span> <span class="nb">object</span> <span class="ow">or</span> <span class="n">cells</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">cells</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">variable</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">mat_path</span><span class="si">}</span><span class="s2"> has shape </span><span class="si">{</span><span class="n">cells</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">; a landmark map is a cell array with &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;three columns: label, name and landmark indices.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">label</span><span class="p">)[</span><span class="mi">0</span><span class="p">]):</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">indices</span> <span class="ow">in</span> <span class="n">cells</span><span class="p">}</span></div>
+
 
 
 <div class="viewcode-block" id="nan_to_none">

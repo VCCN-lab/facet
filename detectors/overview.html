@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Detectors overview &mdash; facet 0.1.0 documentation</title>
+  <title>Detectors overview &mdash; facet 0.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -20,7 +20,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -30,7 +30,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="OpenFace 2.x" href="openface2.html" />
-    <link rel="prev" title="Utilities" href="../usage/utilities.html" /> 
+    <link rel="prev" title="Reproducing the publication" href="../usage/reproducing.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -151,6 +151,16 @@
 <li class="toctree-l4"><a class="reference internal" href="../usage/utilities.html#batch-video-processing">Batch video processing</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../usage/reproducing.html">Reproducing the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../usage/reproducing.html#reference-data">Reference data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../usage/reproducing.html#frame-wise-classification">Frame-wise classification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../usage/reproducing.html#temporal-alignment">Temporal alignment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../usage/reproducing.html#landmark-displacement">Landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../usage/reproducing.html#cross-avatar-consistency">Cross-avatar consistency</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../usage/reproducing.html#expected-motion-ratio">Expected-motion ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../usage/reproducing.html#statistics">Statistics</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../usage.html#examples-by-topic">Examples by topic</a></li>
@@ -166,7 +176,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#au-coverage">AU coverage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#id2">Detector selection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#installation-per-detector">Installation per detector</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#further-detector-classes">Further detector classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ensemble-detector">Ensemble detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#detector-licenses">Detector licenses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#see-also">See also</a></li>
 </ul>
@@ -210,6 +220,14 @@
 <li class="toctree-l2"><a class="reference internal" href="pyafar.html#see-also">See also</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="afar_matlab.html">AFAR (MATLAB)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="afar_matlab.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="afar_matlab.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="afar_matlab.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="afar_matlab.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="afar_matlab.html#citation-and-license">Citation and license</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
@@ -231,6 +249,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../auto_examples/python/plot_cross_detector_comparison.html">Analysis: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../auto_examples/python/plot_au_metrics.html">Analysis: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../auto_examples/python/plot_visualization.html">Visualization: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/python/plot_reproduce_nizamoglu2026.html">Reproducing the publication</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/cli/index.html">Command-line examples</a><ul>
@@ -246,6 +265,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../auto_examples/cli/plot_cli_compare.html">Command line: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../auto_examples/cli/plot_cli_metrics.html">Command line: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../auto_examples/cli/plot_cli_visualization.html">Command line: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/cli/plot_cli_reproduce_nizamoglu2026.html">Command line: reproducing the publication</a></li>
 </ul>
 </li>
 </ul>
@@ -283,6 +303,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.config.PYAFAR_INTENSITY_AUS.html">facet.au_detection.config.PYAFAR_INTENSITY_AUS</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.config.AU_NAMES.html">facet.au_detection.config.AU_NAMES</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.config.LANDMARK_REGIONS.html">facet.au_detection.config.LANDMARK_REGIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.config.NIZAMOGLU2026.html">facet.au_detection.config.NIZAMOGLU2026</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../api_ref.html#module-facet.au_detection.temporal">Temporal analysis</a><ul>
@@ -290,6 +311,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.temporal.OnsetOffsetResult.html">facet.au_detection.temporal.OnsetOffsetResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.temporal.CorrelationResult.html">facet.au_detection.temporal.CorrelationResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.temporal.TemporalPattern.html">facet.au_detection.temporal.TemporalPattern</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.temporal.cross_correlation_with_truth.html">facet.au_detection.temporal.cross_correlation_with_truth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.temporal.zero_lag_correlation_with_truth.html">facet.au_detection.temporal.zero_lag_correlation_with_truth</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../api_ref.html#module-facet.au_detection.landmarks">Landmark analysis</a><ul>
@@ -310,6 +333,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../api_ref.html#module-facet.au_detection.metrics">Metrics and detector comparison</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.metrics.DetectorComparison.html">facet.au_detection.metrics.DetectorComparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.metrics.AUMetrics.html">facet.au_detection.metrics.AUMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.metrics.frame_classification_metrics.html">facet.au_detection.metrics.frame_classification_metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.metrics.normalize_detector_outputs.html">facet.au_detection.metrics.normalize_detector_outputs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.metrics.normalize_au_name_for_comparison.html">facet.au_detection.metrics.normalize_au_name_for_comparison</a></li>
 </ul>
 </li>
@@ -336,7 +361,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.displacement_analysis.compute_displacement_matrices.html">facet.au_detection.displacement_analysis.compute_displacement_matrices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html">facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.displacement_analysis.animation_label.html">facet.au_detection.displacement_analysis.animation_label</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.displacement_analysis.animation_au_ids.html">facet.au_detection.displacement_analysis.animation_au_ids</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratios.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING.html">facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives.html">facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives</a></li>
 </ul>
 </li>
@@ -368,6 +396,17 @@
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.data.stimuli.ZENODO_RECORD_ID.html">facet.data.stimuli.ZENODO_RECORD_ID</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#module-facet.data.reference">Reference results of the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.data.reference.fetch_reference_analysis.html">facet.data.reference.fetch_reference_analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.data.reference.load_reference_matrices.html">facet.data.reference.load_reference_matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.data.reference.load_reference_displacements.html">facet.data.reference.load_reference_displacements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.data.reference.convert_reference_to_bids.html">facet.data.reference.convert_reference_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.data.reference.reference_entities.html">facet.data.reference.reference_entities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.data.reference.reference_animation.html">facet.data.reference.reference_animation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.data.reference.REFERENCE_REPOSITORY.html">facet.data.reference.REFERENCE_REPOSITORY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.data.reference.REFERENCE_COMMIT.html">facet.data.reference.REFERENCE_COMMIT</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="../api_ref.html#module-facet.data.au_plots">AU coverage figures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.data.au_plots.plot_au_distribution.html">facet.data.au_plots.plot_au_distribution</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.data.au_plots.plot_au_frequency_scatter.html">facet.data.au_plots.plot_au_frequency_scatter</a></li>
@@ -385,6 +424,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.utils.au_io.nan_to_none.html">facet.utils.au_io.nan_to_none</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.utils.au_io.normalize_au_name.html">facet.utils.au_io.normalize_au_name</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../generated/facet.utils.au_io.create_au_mat_files.html">facet.utils.au_io.create_au_mat_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.utils.au_io.read_au_matrix.html">facet.utils.au_io.read_au_matrix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/facet.utils.au_io.read_landmark_mapping.html">facet.utils.au_io.read_landmark_mapping</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../api_ref.html#module-facet.utils.video_utils">Video processing</a><ul>
@@ -438,6 +479,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../cli.html#reference-results">Reference results</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../cli.html#analyses">Analyses</a><ul>
@@ -457,6 +502,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../cli.html#alignment-with-the-ground-truth">Alignment with the ground truth</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -471,13 +520,20 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../release-history.html">Release history</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../release-history.html#version-0-1-0-unreleased">Version 0.1.0 (unreleased)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../release-history.html#version-0-1-1-2026-12-06">Version 0.1.1 (2026-12-06)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#reproducing-the-publication">Reproducing the publication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#detectors">Detectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#packaging-and-documentation">Packaging and documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../release-history.html#version-0-1-0-2026-12-06">Version 0.1.0 (2026-12-06)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#detection">Detection</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#missing-values">Missing values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#temporal-analysis">Temporal analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#metrics-and-comparison">Metrics and comparison</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#pipeline-api-and-command-line">Pipeline, API and command line</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#id1">Command line</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#analysis">Analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#outputs">Outputs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#containers">Containers</a></li>
@@ -506,7 +562,7 @@
               <a href="https://github.com/VCCN-lab/facet/blob/main/docs/source/detectors/overview.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
-        <a href="../usage/utilities.html" class="btn btn-neutral float-left" title="Utilities" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../usage/reproducing.html" class="btn btn-neutral float-left" title="Reproducing the publication" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="openface2.html" class="btn btn-neutral float-right" title="OpenFace 2.x" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
@@ -516,8 +572,9 @@
              
   <section id="detectors-overview">
 <span id="detector-selection"></span><h1>Detectors overview<a class="headerlink" href="#detectors-overview" title="Link to this heading"></a></h1>
-<p>facet runs four action unit (AU) detectors: OpenFace 2.x, OpenFace 3.0,
-py-feat and PyAFAR, and you name one of them for each detection run. Your
+<p>facet runs five action unit (AU) detectors: OpenFace 2.x, OpenFace 3.0,
+py-feat, PyAFAR and the AFAR MATLAB toolbox, and you name one of them for each
+detection run. Your
 choice decides which AUs you get, on which intensity scale, and which
 further derivatives come with them: landmarks, head pose and emotion. Pick
 the detector by the AUs and outputs your analysis needs. This page shows
@@ -525,7 +582,7 @@ you what each detector reports, which files it creates, how you select a
 detector, and the license each one comes under.</p>
 <section id="detector-comparison">
 <span id="detector-capabilities"></span><h2>Detector comparison<a class="headerlink" href="#detector-comparison" title="Link to this heading"></a></h2>
-<p>The table sets the four detectors side by side. Each of them also has its
+<p>The table sets the five detectors side by side. Each of them also has its
 own page, which covers installation, outputs, configuration and citation.</p>
 <table class="docutils align-default">
 <colgroup>
@@ -597,6 +654,17 @@ own page, which covers installation, outputs, configuration and citation.</p>
 <td><p>–</p></td>
 <td><p>experimental</p></td>
 <td><p>Pitt, Utrecht, Miami; noncommercial</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="afar_matlab.html"><span class="doc">AFAR (MATLAB)</span></a></p></td>
+<td><p>MATLAB toolbox through the MATLAB Engine API</p></td>
+<td><p>12</p></td>
+<td><p>0-1 (probability)</p></td>
+<td><p>0/1, probability above the threshold</p></td>
+<td><p>–</p></td>
+<td><p>–</p></td>
+<td><p>–</p></td>
+<td><p>experimental</p></td>
+<td><p>CMU, noncommercial</p></td>
 </tr>
 </tbody>
 </table>
@@ -881,7 +949,7 @@ detector does not report.</p>
 <section id="id2">
 <h2>Detector selection<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>To select a detector, you name it: <code class="docutils literal notranslate"><span class="pre">openface2</span></code>, <code class="docutils literal notranslate"><span class="pre">openface3</span></code>,
-<code class="docutils literal notranslate"><span class="pre">pyfeat</span></code> or <code class="docutils literal notranslate"><span class="pre">pyafar</span></code>. An unknown name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> in Python
+<code class="docutils literal notranslate"><span class="pre">pyfeat</span></code>, <code class="docutils literal notranslate"><span class="pre">pyafar</span></code> or <code class="docutils literal notranslate"><span class="pre">afar_matlab</span></code>. An unknown name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> in Python
 and ends the command with an error on the command line.</p>
 <p>To run py-feat over a BIDS dataset, pass its name:</p>
 <div class="sd-tab-set docutils">
@@ -949,26 +1017,19 @@ releases, TensorFlow, MediaPipe and dlib</p></li>
 <code class="docutils literal notranslate"><span class="pre">facet-install-detector</span></code> command that comes with the image.
 <a class="reference internal" href="../containers.html#detector-install-in-container"><span class="std std-ref">Detector installation in a container</span></a> shows you how.</p>
 </section>
-<section id="further-detector-classes">
-<h2>Further detector classes<a class="headerlink" href="#further-detector-classes" title="Link to this heading"></a></h2>
-<p>Two more classes in <a class="reference internal" href="../api_ref.html#module-facet.au_detection.detectors" title="facet.au_detection.detectors"><code class="xref py py-mod docutils literal notranslate"><span class="pre">facet.au_detection.detectors</span></code></a> have no
-<code class="docutils literal notranslate"><span class="pre">--detector</span></code> name. You use them from Python:</p>
+<section id="ensemble-detector">
+<h2>Ensemble detector<a class="headerlink" href="#ensemble-detector" title="Link to this heading"></a></h2>
+<p>One more class in <a class="reference internal" href="../api_ref.html#module-facet.au_detection.detectors" title="facet.au_detection.detectors"><code class="xref py py-mod docutils literal notranslate"><span class="pre">facet.au_detection.detectors</span></code></a> has no
+<code class="docutils literal notranslate"><span class="pre">--detector</span></code> name. You use it from Python:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">EnsembleDetector</span></code> combines the predictions of several detectors.
 Before it combines them, it divides each member’s intensities by the
 scale maximum of that member’s <code class="docutils literal notranslate"><span class="pre">config.model_name</span></code>. The combined
 intensity lies between 0 and 1.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">AFARMatlabDetector</span></code> runs the MATLAB AFAR toolbox through the MATLAB
-Engine API for Python. To use it, you need MATLAB, the toolbox and the
-Engine API. It runs the toolbox on a temporary directory that contains
-only a link to the video, and picks up the toolbox output named
-<code class="docutils literal notranslate"><span class="pre">&lt;stem&gt;_au_out.mat</span></code>. When facet puts a path into the MATLAB script,
-it doubles every single quote. A path with <code class="docutils literal notranslate"><span class="pre">'</span></code> in it arrives in MATLAB
-unchanged. Presence is its AU probability above
-<code class="docutils literal notranslate"><span class="pre">intensity_threshold</span></code>, which is 0.5 in <code class="docutils literal notranslate"><span class="pre">AFAR_MATLAB_CONFIG</span></code>. A
-threshold of 1.0 or more raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p></li>
 </ul>
-<p>The <a class="reference internal" href="../api_ref.html#api-ref"><span class="std std-ref">API reference</span></a> documents both.</p>
+<p>The <a class="reference internal" href="../api_ref.html#api-ref"><span class="std std-ref">API reference</span></a> documents it. When facet puts a path into the MATLAB
+script of <code class="docutils literal notranslate"><span class="pre">afar_matlab</span></code>, it doubles every single quote, and a path with
+<code class="docutils literal notranslate"><span class="pre">'</span></code> in it arrives in MATLAB unchanged.</p>
 </section>
 <section id="detector-licenses">
 <span id="id3"></span><h2>Detector licenses<a class="headerlink" href="#detector-licenses" title="Link to this heading"></a></h2>
@@ -986,7 +1047,7 @@ detector’s license and installs nothing before you accept it. Each
 acceptance is appended to <code class="docutils literal notranslate"><span class="pre">/opt/facet-detector-licenses.txt</span></code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>OpenFace 2.x, OpenFace 3.0 and PyAFAR are licensed for noncommercial
+<p>OpenFace 2.x, OpenFace 3.0, PyAFAR and AFAR are licensed for noncommercial
 research use only, and their licenses grant no right to distribute the
 detector. Check the terms before you share an image that contains one of
 them.</p>
@@ -1048,6 +1109,16 @@ own noncommercial internal research, with no right to distribute,
 copy or sublicense. Derivatives become owned by the Licensor.
 <a class="reference external" href="https://github.com/AffectAnalysisGroup/PyAFAR/blob/main/LICENSE">Full text</a></p></td>
 </tr>
+<tr class="row-even"><td><p>AFAR (MATLAB)</p></td>
+<td><p>Carnegie Mellon University, academic/non-profit noncommercial
+research use only</p></td>
+<td><p>Covers the licensee’s own noncommercial internal research, with no
+right to distribute, copy, sublicense or give third parties access.
+Derivatives become owned by the Licensor. Publications must cite the
+three works the license lists. No facet image contains it, and you
+install it with MATLAB on your host.
+<a class="reference external" href="https://github.com/AffectAnalysisGroup/AFARtoolbox/blob/master/LICENSE">Full text</a></p></td>
+</tr>
 </tbody>
 </table>
 <p><a class="reference internal" href="../containers.html#containers"><span class="std std-ref">Container images</span></a> describes which images you can build and share.</p>
@@ -1067,7 +1138,7 @@ copy or sublicense. Derivatives become owned by the Licensor.
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../usage/utilities.html" class="btn btn-neutral float-left" title="Utilities" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../usage/reproducing.html" class="btn btn-neutral float-left" title="Reproducing the publication" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="openface2.html" class="btn btn-neutral float-right" title="OpenFace 2.x" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

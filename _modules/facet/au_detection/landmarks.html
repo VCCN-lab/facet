@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>facet.au_detection.landmarks &mdash; facet 0.1.0 documentation</title>
+  <title>facet.au_detection.landmarks &mdash; facet 0.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -19,7 +19,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../_static/documentation_options.js?v=a58bc63e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -148,6 +148,16 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../usage/utilities.html#batch-video-processing">Batch video processing</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/reproducing.html">Reproducing the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#reference-data">Reference data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#frame-wise-classification">Frame-wise classification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#temporal-alignment">Temporal alignment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#landmark-displacement">Landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#cross-avatar-consistency">Cross-avatar consistency</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#expected-motion-ratio">Expected-motion ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/reproducing.html#statistics">Statistics</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../usage.html#examples-by-topic">Examples by topic</a></li>
@@ -163,7 +173,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#au-coverage">AU coverage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#id2">Detector selection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#installation-per-detector">Installation per detector</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#further-detector-classes">Further detector classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#ensemble-detector">Ensemble detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#detector-licenses">Detector licenses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/overview.html#see-also">See also</a></li>
 </ul>
@@ -207,6 +217,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../detectors/pyafar.html#see-also">See also</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../detectors/afar_matlab.html">AFAR (MATLAB)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../detectors/afar_matlab.html#citation-and-license">Citation and license</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
@@ -228,6 +246,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_cross_detector_comparison.html">Analysis: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_au_metrics.html">Analysis: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_visualization.html">Visualization: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/python/plot_reproduce_nizamoglu2026.html">Reproducing the publication</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/cli/index.html">Command-line examples</a><ul>
@@ -243,6 +262,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_compare.html">Command line: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_metrics.html">Command line: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_visualization.html">Command line: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/cli/plot_cli_reproduce_nizamoglu2026.html">Command line: reproducing the publication</a></li>
 </ul>
 </li>
 </ul>
@@ -280,6 +300,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.PYAFAR_INTENSITY_AUS.html">facet.au_detection.config.PYAFAR_INTENSITY_AUS</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.AU_NAMES.html">facet.au_detection.config.AU_NAMES</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.LANDMARK_REGIONS.html">facet.au_detection.config.LANDMARK_REGIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.config.NIZAMOGLU2026.html">facet.au_detection.config.NIZAMOGLU2026</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.temporal">Temporal analysis</a><ul>
@@ -287,6 +308,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.OnsetOffsetResult.html">facet.au_detection.temporal.OnsetOffsetResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.CorrelationResult.html">facet.au_detection.temporal.CorrelationResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.TemporalPattern.html">facet.au_detection.temporal.TemporalPattern</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.cross_correlation_with_truth.html">facet.au_detection.temporal.cross_correlation_with_truth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.temporal.zero_lag_correlation_with_truth.html">facet.au_detection.temporal.zero_lag_correlation_with_truth</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.landmarks">Landmark analysis</a><ul>
@@ -307,6 +330,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.au_detection.metrics">Metrics and detector comparison</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.DetectorComparison.html">facet.au_detection.metrics.DetectorComparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.AUMetrics.html">facet.au_detection.metrics.AUMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.frame_classification_metrics.html">facet.au_detection.metrics.frame_classification_metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.normalize_detector_outputs.html">facet.au_detection.metrics.normalize_detector_outputs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.metrics.normalize_au_name_for_comparison.html">facet.au_detection.metrics.normalize_au_name_for_comparison</a></li>
 </ul>
 </li>
@@ -333,7 +358,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_displacement_matrices.html">facet.au_detection.displacement_analysis.compute_displacement_matrices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html">facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.animation_label.html">facet.au_detection.displacement_analysis.animation_label</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.animation_au_ids.html">facet.au_detection.displacement_analysis.animation_au_ids</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratios.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING.html">facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives.html">facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives</a></li>
 </ul>
 </li>
@@ -365,6 +393,17 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.stimuli.ZENODO_RECORD_ID.html">facet.data.stimuli.ZENODO_RECORD_ID</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.reference">Reference results of the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.fetch_reference_analysis.html">facet.data.reference.fetch_reference_analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.load_reference_matrices.html">facet.data.reference.load_reference_matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.load_reference_displacements.html">facet.data.reference.load_reference_displacements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.convert_reference_to_bids.html">facet.data.reference.convert_reference_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.reference_entities.html">facet.data.reference.reference_entities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.reference_animation.html">facet.data.reference.reference_animation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.REFERENCE_REPOSITORY.html">facet.data.reference.REFERENCE_REPOSITORY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.reference.REFERENCE_COMMIT.html">facet.data.reference.REFERENCE_COMMIT</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.data.au_plots">AU coverage figures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.au_plots.plot_au_distribution.html">facet.data.au_plots.plot_au_distribution</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.data.au_plots.plot_au_frequency_scatter.html">facet.data.au_plots.plot_au_frequency_scatter</a></li>
@@ -382,6 +421,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.nan_to_none.html">facet.utils.au_io.nan_to_none</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.normalize_au_name.html">facet.utils.au_io.normalize_au_name</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.create_au_mat_files.html">facet.utils.au_io.create_au_mat_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.read_au_matrix.html">facet.utils.au_io.read_au_matrix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../generated/facet.utils.au_io.read_landmark_mapping.html">facet.utils.au_io.read_landmark_mapping</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#module-facet.utils.video_utils">Video processing</a><ul>
@@ -435,6 +476,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#reference-results">Reference results</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../cli.html#analyses">Analyses</a><ul>
@@ -454,6 +499,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#alignment-with-the-ground-truth">Alignment with the ground truth</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -468,13 +517,20 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Release history</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-unreleased">Version 0.1.0 (unreleased)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-1-2026-12-06">Version 0.1.1 (2026-12-06)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#reproducing-the-publication">Reproducing the publication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#detectors">Detectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#packaging-and-documentation">Packaging and documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-2026-12-06">Version 0.1.0 (2026-12-06)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#detection">Detection</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#missing-values">Missing values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#temporal-analysis">Temporal analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#metrics-and-comparison">Metrics and comparison</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#pipeline-api-and-command-line">Pipeline, API and command line</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#id1">Command line</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#analysis">Analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#outputs">Outputs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#containers">Containers</a></li>
@@ -544,7 +600,10 @@
 <span class="sd">    ``matlab/rigid_inverse_affine_transformation.m`` in the study&#39;s analysis</span>
 <span class="sd">    code, https://github.com/VCCN-lab/AU_detection_MH_project. The</span>
 <span class="sd">    transformation removes head rotation and translation and returns</span>
-<span class="sd">    pose-normalized landmark coordinates.</span>
+<span class="sd">    pose-normalized landmark coordinates. The rotation is built from the</span>
+<span class="sd">    Euler angles as OpenFace builds it from its head pose,</span>
+<span class="sd">    ``R = Rx @ Ry @ Rz``, and each frame&#39;s landmarks ``x`` map to</span>
+<span class="sd">    ``R.T @ (x - t)``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -637,8 +696,8 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_inverse_affine_cpu</span><span class="p">(</span><span class="n">landmarks</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">rotation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">translation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove rigid head motion from 3D landmarks using NumPy (CPU).</span>
 
-<span class="sd">    Constructs per-frame rotation matrices from Euler angles using the</span>
-<span class="sd">    Tait-Bryan ZYX convention (Rz @ Ry @ Rx), then applies the inverse</span>
+<span class="sd">    Constructs per-frame rotation matrices from Euler angles in OpenFace&#39;s</span>
+<span class="sd">    XYZ convention (Rx @ Ry @ Rz), then applies the inverse</span>
 <span class="sd">    rigid transformation: first undo translation, then undo rotation</span>
 <span class="sd">    via the transposed rotation matrix (R^T = R^-1 for orthogonal R).</span>
 
@@ -671,8 +730,8 @@
 
         <span class="n">Rz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">psi</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">psi</span><span class="p">),</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">psi</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">psi</span><span class="p">),</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
 
-        <span class="c1"># Composite rotation: Tait-Bryan ZYX convention (extrinsic XYZ)</span>
-        <span class="n">R</span> <span class="o">=</span> <span class="n">Rz</span> <span class="o">@</span> <span class="n">Ry</span> <span class="o">@</span> <span class="n">Rx</span>
+        <span class="c1"># Composite rotation: OpenFace&#39;s XYZ convention, as in its Euler2RotationMatrix</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="n">Rx</span> <span class="o">@</span> <span class="n">Ry</span> <span class="o">@</span> <span class="n">Rz</span>
 
         <span class="c1"># Rotation matrices are orthogonal, so R^-1 = R^T</span>
         <span class="n">R_inv</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">T</span>
@@ -707,7 +766,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_rotation_matrices</span><span class="p">(</span><span class="n">rotation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the per-frame rotation matrices of the inverse affine transform.</span>
 
-<span class="sd">    Uses the Tait-Bryan ZYX convention (Rz @ Ry @ Rx) of</span>
+<span class="sd">    Uses OpenFace&#39;s XYZ convention (Rx @ Ry @ Rz) of</span>
 <span class="sd">    ``_inverse_affine_cpu``, in float64.</span>
 
 <span class="sd">    Parameters</span>
@@ -727,13 +786,13 @@
     <span class="n">rx</span> <span class="o">=</span> <span class="n">_stack_matrices</span><span class="p">([[</span><span class="n">ones</span><span class="p">,</span> <span class="n">zeros</span><span class="p">,</span> <span class="n">zeros</span><span class="p">],</span> <span class="p">[</span><span class="n">zeros</span><span class="p">,</span> <span class="n">cos</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="n">sin</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]],</span> <span class="p">[</span><span class="n">zeros</span><span class="p">,</span> <span class="n">sin</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">cos</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]]])</span>
     <span class="n">ry</span> <span class="o">=</span> <span class="n">_stack_matrices</span><span class="p">([[</span><span class="n">cos</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">zeros</span><span class="p">,</span> <span class="n">sin</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]],</span> <span class="p">[</span><span class="n">zeros</span><span class="p">,</span> <span class="n">ones</span><span class="p">,</span> <span class="n">zeros</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">sin</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">zeros</span><span class="p">,</span> <span class="n">cos</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]]])</span>
     <span class="n">rz</span> <span class="o">=</span> <span class="n">_stack_matrices</span><span class="p">([[</span><span class="n">cos</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span> <span class="o">-</span><span class="n">sin</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">zeros</span><span class="p">],</span> <span class="p">[</span><span class="n">sin</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">cos</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">zeros</span><span class="p">],</span> <span class="p">[</span><span class="n">zeros</span><span class="p">,</span> <span class="n">zeros</span><span class="p">,</span> <span class="n">ones</span><span class="p">]])</span>
-    <span class="k">return</span> <span class="n">rz</span> <span class="o">@</span> <span class="n">ry</span> <span class="o">@</span> <span class="n">rx</span>
+    <span class="k">return</span> <span class="n">rx</span> <span class="o">@</span> <span class="n">ry</span> <span class="o">@</span> <span class="n">rz</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_inverse_affine_torch</span><span class="p">(</span><span class="n">landmarks</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">rotation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">translation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove rigid head motion from 3D landmarks using PyTorch.</span>
 
-<span class="sd">    Same Tait-Bryan ZYX inverse transformation as the CPU version, in</span>
+<span class="sd">    Same inverse transformation, in OpenFace&#39;s XYZ convention, as the CPU version, in</span>
 <span class="sd">    float64. Runs on the GPU when CUDA is available and on the CPU</span>
 <span class="sd">    otherwise; all landmarks of all frames are transformed in one batched</span>
 <span class="sd">    matrix multiply.</span>
@@ -779,7 +838,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_inverse_affine_cupy</span><span class="p">(</span><span class="n">landmarks</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">rotation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">translation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove rigid head motion from 3D landmarks using CuPy (GPU).</span>
 
-<span class="sd">    Applies the Tait-Bryan ZYX inverse transformation of the CPU version to</span>
+<span class="sd">    Applies the inverse transformation of the CPU version, in OpenFace&#39;s XYZ convention, to</span>
 <span class="sd">    CuPy arrays on the GPU.</span>
 
 <span class="sd">    Parameters</span>
@@ -817,7 +876,7 @@
 
         <span class="n">Rz</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">cp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">psi</span><span class="p">),</span> <span class="o">-</span><span class="n">cp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">psi</span><span class="p">),</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">cp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">psi</span><span class="p">),</span> <span class="n">cp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">psi</span><span class="p">),</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
 
-        <span class="n">R</span> <span class="o">=</span> <span class="n">Rz</span> <span class="o">@</span> <span class="n">Ry</span> <span class="o">@</span> <span class="n">Rx</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="n">Rx</span> <span class="o">@</span> <span class="n">Ry</span> <span class="o">@</span> <span class="n">Rz</span>
         <span class="n">R_inv</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">T</span>
         <span class="n">t</span> <span class="o">=</span> <span class="n">translation_c</span><span class="p">[</span><span class="n">frame_idx</span><span class="p">]</span>
 

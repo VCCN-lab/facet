@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Command line: py-feat AU detection &mdash; facet 0.1.0 documentation</title>
+  <title>Command line: py-feat AU detection &mdash; facet 0.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -20,7 +20,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/documentation_options.js?v=a58bc63e"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -151,6 +151,16 @@
 <li class="toctree-l4"><a class="reference internal" href="../../usage/utilities.html#batch-video-processing">Batch video processing</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/reproducing.html">Reproducing the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/reproducing.html#reference-data">Reference data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/reproducing.html#frame-wise-classification">Frame-wise classification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/reproducing.html#temporal-alignment">Temporal alignment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/reproducing.html#landmark-displacement">Landmark displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/reproducing.html#cross-avatar-consistency">Cross-avatar consistency</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/reproducing.html#expected-motion-ratio">Expected-motion ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/reproducing.html#statistics">Statistics</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../usage.html#examples-by-topic">Examples by topic</a></li>
@@ -166,7 +176,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../detectors/overview.html#au-coverage">AU coverage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../detectors/overview.html#id2">Detector selection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../detectors/overview.html#installation-per-detector">Installation per detector</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../detectors/overview.html#further-detector-classes">Further detector classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../detectors/overview.html#ensemble-detector">Ensemble detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../detectors/overview.html#detector-licenses">Detector licenses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../detectors/overview.html#see-also">See also</a></li>
 </ul>
@@ -210,6 +220,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../../detectors/pyafar.html#see-also">See also</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../detectors/afar_matlab.html">AFAR (MATLAB)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../detectors/afar_matlab.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../detectors/afar_matlab.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../detectors/afar_matlab.html#outputs">Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../detectors/afar_matlab.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../detectors/afar_matlab.html#citation-and-license">Citation and license</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul class="current">
@@ -231,6 +249,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../python/plot_cross_detector_comparison.html">Analysis: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../python/plot_au_metrics.html">Analysis: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../python/plot_visualization.html">Visualization: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../python/plot_reproduce_nizamoglu2026.html">Reproducing the publication</a></li>
 </ul>
 </li>
 <li class="toctree-l3 current"><a class="reference internal" href="index.html">Command-line examples</a><ul class="current">
@@ -246,6 +265,7 @@
 <li class="toctree-l4"><a class="reference internal" href="plot_cli_compare.html">Command line: cross-detector comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="plot_cli_metrics.html">Command line: ground-truth scoring</a></li>
 <li class="toctree-l4"><a class="reference internal" href="plot_cli_visualization.html">Command line: AU figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="plot_cli_reproduce_nizamoglu2026.html">Command line: reproducing the publication</a></li>
 </ul>
 </li>
 </ul>
@@ -283,6 +303,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.config.PYAFAR_INTENSITY_AUS.html">facet.au_detection.config.PYAFAR_INTENSITY_AUS</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.config.AU_NAMES.html">facet.au_detection.config.AU_NAMES</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.config.LANDMARK_REGIONS.html">facet.au_detection.config.LANDMARK_REGIONS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.config.NIZAMOGLU2026.html">facet.au_detection.config.NIZAMOGLU2026</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#module-facet.au_detection.temporal">Temporal analysis</a><ul>
@@ -290,6 +311,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.temporal.OnsetOffsetResult.html">facet.au_detection.temporal.OnsetOffsetResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.temporal.CorrelationResult.html">facet.au_detection.temporal.CorrelationResult</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.temporal.TemporalPattern.html">facet.au_detection.temporal.TemporalPattern</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.temporal.cross_correlation_with_truth.html">facet.au_detection.temporal.cross_correlation_with_truth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.temporal.zero_lag_correlation_with_truth.html">facet.au_detection.temporal.zero_lag_correlation_with_truth</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#module-facet.au_detection.landmarks">Landmark analysis</a><ul>
@@ -310,6 +333,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#module-facet.au_detection.metrics">Metrics and detector comparison</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.metrics.DetectorComparison.html">facet.au_detection.metrics.DetectorComparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.metrics.AUMetrics.html">facet.au_detection.metrics.AUMetrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.metrics.frame_classification_metrics.html">facet.au_detection.metrics.frame_classification_metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.metrics.normalize_detector_outputs.html">facet.au_detection.metrics.normalize_detector_outputs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.metrics.normalize_au_name_for_comparison.html">facet.au_detection.metrics.normalize_au_name_for_comparison</a></li>
 </ul>
 </li>
@@ -336,7 +361,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.displacement_analysis.compute_displacement_matrices.html">facet.au_detection.displacement_analysis.compute_displacement_matrices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations.html">facet.au_detection.displacement_analysis.compute_pairwise_displacement_correlations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.displacement_analysis.animation_label.html">facet.au_detection.displacement_analysis.animation_label</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.displacement_analysis.animation_au_ids.html">facet.au_detection.displacement_analysis.animation_au_ids</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratio.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.displacement_analysis.compute_expected_motion_ratios.html">facet.au_detection.displacement_analysis.compute_expected_motion_ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING.html">facet.au_detection.displacement_analysis.REGION_LANDMARK_MAPPING</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives.html">facet.au_detection.displacement_analysis.load_landmarks_3d_from_derivatives</a></li>
 </ul>
 </li>
@@ -368,6 +396,17 @@
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.data.stimuli.ZENODO_RECORD_ID.html">facet.data.stimuli.ZENODO_RECORD_ID</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#module-facet.data.reference">Reference results of the publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.data.reference.fetch_reference_analysis.html">facet.data.reference.fetch_reference_analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.data.reference.load_reference_matrices.html">facet.data.reference.load_reference_matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.data.reference.load_reference_displacements.html">facet.data.reference.load_reference_displacements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.data.reference.convert_reference_to_bids.html">facet.data.reference.convert_reference_to_bids</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.data.reference.reference_entities.html">facet.data.reference.reference_entities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.data.reference.reference_animation.html">facet.data.reference.reference_animation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.data.reference.REFERENCE_REPOSITORY.html">facet.data.reference.REFERENCE_REPOSITORY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.data.reference.REFERENCE_COMMIT.html">facet.data.reference.REFERENCE_COMMIT</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#module-facet.data.au_plots">AU coverage figures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.data.au_plots.plot_au_distribution.html">facet.data.au_plots.plot_au_distribution</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.data.au_plots.plot_au_frequency_scatter.html">facet.data.au_plots.plot_au_frequency_scatter</a></li>
@@ -385,6 +424,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.utils.au_io.nan_to_none.html">facet.utils.au_io.nan_to_none</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.utils.au_io.normalize_au_name.html">facet.utils.au_io.normalize_au_name</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../generated/facet.utils.au_io.create_au_mat_files.html">facet.utils.au_io.create_au_mat_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.utils.au_io.read_au_matrix.html">facet.utils.au_io.read_au_matrix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/facet.utils.au_io.read_landmark_mapping.html">facet.utils.au_io.read_landmark_mapping</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#module-facet.utils.video_utils">Video processing</a><ul>
@@ -438,6 +479,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../cli.html#reference-results">Reference results</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../cli.html#analyses">Analyses</a><ul>
@@ -457,6 +502,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../../cli.html#alignment-with-the-ground-truth">Alignment with the ground truth</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../cli.html#facet.cli-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -471,13 +520,20 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../release-history.html">Release history</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0-unreleased">Version 0.1.0 (unreleased)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-1-2026-12-06">Version 0.1.1 (2026-12-06)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#reproducing-the-publication">Reproducing the publication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#detectors">Detectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#packaging-and-documentation">Packaging and documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0-2026-12-06">Version 0.1.0 (2026-12-06)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#detection">Detection</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#missing-values">Missing values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#temporal-analysis">Temporal analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#metrics-and-comparison">Metrics and comparison</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#pipeline-api-and-command-line">Pipeline, API and command line</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#id1">Command line</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#analysis">Analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#outputs">Outputs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#containers">Containers</a></li>
@@ -600,115 +656,115 @@ Processing: sub-Ada_task-AU23_recording-video_variant-brows_beh.avi
 Processing: sub-Ada_task-AUall_recording-video_variant-brows_beh.avi
 Processed 17 videos for 1 subjects.
 Output files: 102
-/path/to/code/facet/.venv/lib/python3.11/site-packages/feat/face_detectors/Retinaface/Retinaface_test.py:70: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don&#39;t have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+/path/to/venvs/facet/lib/python3.11/site-packages/feat/face_detectors/Retinaface/Retinaface_test.py:70: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don&#39;t have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
   pretrained_dict = torch.load(
-/path/to/code/facet/.venv/lib/python3.11/site-packages/feat/detector.py:224: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don&#39;t have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+/path/to/venvs/facet/lib/python3.11/site-packages/feat/detector.py:224: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don&#39;t have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
   checkpoint = torch.load(
-/path/to/code/facet/.venv/lib/python3.11/site-packages/feat/facepose_detectors/img2pose/img2pose_test.py:105: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don&#39;t have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+/path/to/venvs/facet/lib/python3.11/site-packages/feat/facepose_detectors/img2pose/img2pose_test.py:105: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don&#39;t have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
   checkpoint = torch.load(model_path, map_location=self.device)
-/path/to/code/facet/.venv/lib/python3.11/site-packages/feat/emo_detectors/ResMaskNet/resmasknet_test.py:718: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don&#39;t have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+/path/to/venvs/facet/lib/python3.11/site-packages/feat/emo_detectors/ResMaskNet/resmasknet_test.py:718: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don&#39;t have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
   torch.load(
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:13&lt;00:13, 13.21s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.41s/it]
-100%|██████████| 2/2 [00:20&lt;00:00, 10.00s/it]
+ 50%|█████     | 1/2 [00:13&lt;00:13, 13.46s/it]
+100%|██████████| 2/2 [00:25&lt;00:00, 12.40s/it]
+100%|██████████| 2/2 [00:25&lt;00:00, 12.60s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU02_recording-video_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:11&lt;00:11, 11.12s/it]
-100%|██████████| 2/2 [00:21&lt;00:00, 10.71s/it]
-100%|██████████| 2/2 [00:21&lt;00:00, 10.81s/it]
+ 50%|█████     | 1/2 [00:14&lt;00:14, 14.82s/it]
+100%|██████████| 2/2 [00:22&lt;00:00, 10.57s/it]
+100%|██████████| 2/2 [00:22&lt;00:00, 11.27s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU04_recording-video_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:11&lt;00:11, 11.61s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.42s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.79s/it]
+ 50%|█████     | 1/2 [00:14&lt;00:14, 14.70s/it]
+100%|██████████| 2/2 [00:22&lt;00:00, 10.53s/it]
+100%|██████████| 2/2 [00:22&lt;00:00, 11.19s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU06_recording-video_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:10&lt;00:10, 10.93s/it]
-100%|██████████| 2/2 [00:18&lt;00:00,  8.77s/it]
-100%|██████████| 2/2 [00:18&lt;00:00,  9.12s/it]
+ 50%|█████     | 1/2 [00:11&lt;00:11, 11.12s/it]
+100%|██████████| 2/2 [00:19&lt;00:00,  9.76s/it]
+100%|██████████| 2/2 [00:20&lt;00:00, 10.01s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU07_recording-video_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:11&lt;00:11, 11.21s/it]
-100%|██████████| 2/2 [00:18&lt;00:00,  8.84s/it]
-100%|██████████| 2/2 [00:18&lt;00:00,  9.23s/it]
+ 50%|█████     | 1/2 [00:11&lt;00:11, 11.59s/it]
+100%|██████████| 2/2 [00:20&lt;00:00,  9.74s/it]
+100%|██████████| 2/2 [00:20&lt;00:00, 10.06s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU10_recording-video_variant-brows_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:11&lt;00:11, 11.80s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.28s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.70s/it]
+ 50%|█████     | 1/2 [00:10&lt;00:10, 10.80s/it]
+100%|██████████| 2/2 [00:17&lt;00:00,  8.40s/it]
+100%|██████████| 2/2 [00:17&lt;00:00,  8.80s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU12_recording-video_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:11&lt;00:11, 11.37s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.39s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.73s/it]
+ 50%|█████     | 1/2 [00:12&lt;00:12, 12.29s/it]
+100%|██████████| 2/2 [00:18&lt;00:00,  8.99s/it]
+100%|██████████| 2/2 [00:19&lt;00:00,  9.53s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU12_recording-video_variant-brows_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:11&lt;00:11, 11.17s/it]
+ 50%|█████     | 1/2 [00:11&lt;00:11, 11.07s/it]
 100%|██████████| 2/2 [00:18&lt;00:00,  8.92s/it]
-100%|██████████| 2/2 [00:18&lt;00:00,  9.31s/it]
+100%|██████████| 2/2 [00:18&lt;00:00,  9.28s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU14_recording-video_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:12&lt;00:12, 12.29s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.54s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.99s/it]
+ 50%|█████     | 1/2 [00:10&lt;00:10, 10.94s/it]
+100%|██████████| 2/2 [00:18&lt;00:00,  8.82s/it]
+100%|██████████| 2/2 [00:18&lt;00:00,  9.18s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU14_recording-video_variant-brows_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:10&lt;00:10, 10.29s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.72s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.84s/it]
+ 50%|█████     | 1/2 [00:11&lt;00:11, 11.86s/it]
+100%|██████████| 2/2 [00:19&lt;00:00,  9.35s/it]
+100%|██████████| 2/2 [00:19&lt;00:00,  9.77s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU15_recording-video_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:11&lt;00:11, 11.32s/it]
-100%|██████████| 2/2 [00:18&lt;00:00,  8.95s/it]
-100%|██████████| 2/2 [00:18&lt;00:00,  9.36s/it]
+ 50%|█████     | 1/2 [00:13&lt;00:13, 13.54s/it]
+100%|██████████| 2/2 [00:21&lt;00:00, 10.12s/it]
+100%|██████████| 2/2 [00:21&lt;00:00, 10.67s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU15_recording-video_variant-brows_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:11&lt;00:11, 11.93s/it]
-100%|██████████| 2/2 [00:20&lt;00:00,  9.93s/it]
-100%|██████████| 2/2 [00:20&lt;00:00, 10.28s/it]
+ 50%|█████     | 1/2 [00:11&lt;00:11, 11.40s/it]
+100%|██████████| 2/2 [00:19&lt;00:00,  9.57s/it]
+100%|██████████| 2/2 [00:19&lt;00:00,  9.89s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU17_recording-video_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:10&lt;00:10, 10.98s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.52s/it]
-100%|██████████| 2/2 [00:19&lt;00:00,  9.78s/it]
+ 50%|█████     | 1/2 [00:10&lt;00:10, 10.81s/it]
+100%|██████████| 2/2 [00:18&lt;00:00,  8.95s/it]
+100%|██████████| 2/2 [00:18&lt;00:00,  9.27s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU17_recording-video_variant-brows_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:10&lt;00:10, 10.83s/it]
-100%|██████████| 2/2 [00:22&lt;00:00, 11.08s/it]
-100%|██████████| 2/2 [00:22&lt;00:00, 11.08s/it]
+ 50%|█████     | 1/2 [00:11&lt;00:11, 11.25s/it]
+100%|██████████| 2/2 [00:19&lt;00:00,  9.48s/it]
+100%|██████████| 2/2 [00:19&lt;00:00,  9.78s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU23_recording-video_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:11&lt;00:11, 11.30s/it]
-100%|██████████| 2/2 [00:20&lt;00:00, 10.33s/it]
-100%|██████████| 2/2 [00:21&lt;00:00, 10.52s/it]
+ 50%|█████     | 1/2 [00:11&lt;00:11, 11.27s/it]
+100%|██████████| 2/2 [00:18&lt;00:00,  9.14s/it]
+100%|██████████| 2/2 [00:18&lt;00:00,  9.49s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AU23_recording-video_variant-brows_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:11&lt;00:11, 11.06s/it]
-100%|██████████| 2/2 [00:20&lt;00:00, 10.08s/it]
-100%|██████████| 2/2 [00:20&lt;00:00, 10.29s/it]
+ 50%|█████     | 1/2 [00:10&lt;00:10, 10.86s/it]
+100%|██████████| 2/2 [00:19&lt;00:00,  9.28s/it]
+100%|██████████| 2/2 [00:19&lt;00:00,  9.56s/it]
 INFO:facet.au_detection.bids_processing:Processing: sub-Ada_task-AUall_recording-video_variant-brows_beh.avi
 
   0%|          | 0/2 [00:00&lt;?, ?it/s]
- 50%|█████     | 1/2 [00:10&lt;00:10, 10.92s/it]
-100%|██████████| 2/2 [00:18&lt;00:00,  8.91s/it]
-100%|██████████| 2/2 [00:18&lt;00:00,  9.25s/it]
+ 50%|█████     | 1/2 [00:16&lt;00:16, 16.48s/it]
+100%|██████████| 2/2 [00:31&lt;00:00, 15.34s/it]
+100%|██████████| 2/2 [00:31&lt;00:00, 15.58s/it]
 </pre></div>
 </div>
 </section>
@@ -814,7 +870,7 @@ frame_id        AU01    AU02    AU04    AU05    AU06    AU07    AU09    AU10    
 <p><a class="reference internal" href="../python/plot_pyfeat_au_extraction.html#sphx-glr-auto-examples-python-plot-pyfeat-au-extraction-py"><span class="std std-ref">py-feat: AU detection</span></a> runs the
 same detection over all four subjects and lists the py-feat models you can
 configure.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (5 minutes 48.098 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (6 minutes 3.922 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-cli-plot-cli-pyfeat-extraction-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/37b525e0ce65d1325006f96f54b6d281/plot_cli_pyfeat_extraction.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_cli_pyfeat_extraction.ipynb</span></code></a></p>

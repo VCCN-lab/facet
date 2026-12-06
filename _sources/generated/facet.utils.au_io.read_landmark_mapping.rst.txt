@@ -1,0 +1,6 @@
+﻿facet.utils.au\_io.read\_landmark\_mapping
+==========================================
+
+.. currentmodule:: facet.utils.au_io
+
+.. autofunction:: read_landmark_mapping

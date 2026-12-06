@@ -1,0 +1,6 @@
+﻿facet.data.reference.fetch\_reference\_analysis
+===============================================
+
+.. currentmodule:: facet.data.reference
+
+.. autofunction:: fetch_reference_analysis

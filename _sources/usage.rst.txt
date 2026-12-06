@@ -171,6 +171,13 @@ Guide pages
       Load OpenFace 2.x and AFAR output files, write results to files,
       extract frames and write videos.
 
+   .. grid-item-card:: Reproducing the publication
+      :link: usage/reproducing
+      :link-type: doc
+
+      Reproduce the analyses of Nizamoğlu, Herholz and Dobs (2026) and
+      compare them with the study's results.
+
    .. grid-item-card:: Detectors
       :link: detectors/overview
       :link-type: doc
@@ -190,6 +197,7 @@ Guide pages
    usage/metrics
    usage/visualization
    usage/utilities
+   usage/reproducing
 
 Examples by topic
 -----------------

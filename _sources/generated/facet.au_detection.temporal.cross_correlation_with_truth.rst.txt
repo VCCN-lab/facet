@@ -1,0 +1,6 @@
+﻿facet.au\_detection.temporal.cross\_correlation\_with\_truth
+============================================================
+
+.. currentmodule:: facet.au_detection.temporal
+
+.. autofunction:: cross_correlation_with_truth

@@ -95,8 +95,9 @@ describes them.
 
     usage: facet analyze metrics [-h] --bids-dir PATH [--detector NAME]
                                  [--subjects LABEL [LABEL ...]]
-                                 [--truth {task-labels}] [--min-frames N]
-                                 [--output DIR] [--overwrite]
+                                 [--truth {task-labels,rig}] [--unit {clip,frame}]
+                                 [--truth-threshold X] [--prediction-threshold X]
+                                 [--min-frames N] [--output DIR] [--overwrite]
 
     options:
       -h, --help            show this help message and exit
@@ -106,11 +107,22 @@ describes them.
       --subjects LABEL [LABEL ...]
                             Subject labels to score, without the 'sub-' prefix
                             (default: all)
-      --truth {task-labels}
+      --truth {task-labels,rig}
                             Source of the ground truth; 'task-labels' reads the
                             AUs each clip animated from its task entity, plus AU1,
                             AU2 and AU4 for variant-brows, as the publication
-                            clips encode them (default: task-labels)
+                            clips encode them; 'rig' reads each frame's rig
+                            activation from derivatives/groundtruth and needs
+                            --unit frame (default: task-labels)
+      --unit {clip,frame}   What one observation is: 'clip' scores each AU over
+                            the clips; 'frame' scores each video over all its
+                            frames and AUs, as the publication does, and needs
+                            --truth rig (default: clip)
+      --truth-threshold X   Rig activation above which a cell counts as active;
+                            --unit frame only (default: 0.2)
+      --prediction-threshold X
+                            Rescaled intensity above which a cell counts as
+                            detected; --unit frame only (default: 0.2)
       --min-frames N        Frames with presence of at least 0.5 an AU needs for a
                             positive prediction in a clip (default: 1)
       --output DIR          Output directory (default: <bids-
@@ -300,7 +312,7 @@ confusion counts and the agreement between two detectors.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.161 seconds)
+   **Total running time of the script:** (0 minutes 2.214 seconds)
 
 
 .. _sphx_glr_download_auto_examples_cli_plot_cli_metrics.py:
