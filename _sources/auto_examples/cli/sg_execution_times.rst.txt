@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**87:47.082** total execution time for 13 files **from auto_examples/cli**:
+**54:38.374** total execution time for 13 files **from auto_examples/cli**:
 
 .. container::
 
@@ -33,7 +33,7 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_cli_plot_cli_reproduce_nizamoglu2026.py` (``plot_cli_reproduce_nizamoglu2026.py``)
-     - 61:47.053
+     - 28:38.345
      - 0.0
    * - :ref:`sphx_glr_auto_examples_cli_plot_cli_batch_processing.py` (``plot_cli_batch_processing.py``)
      - 07:24.803
