@@ -1,4 +1,13 @@
 {
+ "NIZAMOGLU2026": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "facet.au_detection.config",
+   "module_short": "facet.au_detection.config",
+   "name": "NIZAMOGLU2026"
+  }
+ ],
  "Path": [
   {
    "is_class": false,
@@ -17,6 +26,42 @@
    "name": "loads"
   }
  ],
+ "np.nan": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "nan"
+  }
+ ],
+ "np.where": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "where"
+  }
+ ],
+ "pd.DataFrame": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pandas",
+   "module_short": "pandas",
+   "name": "DataFrame"
+  }
+ ],
+ "pd.concat": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pandas",
+   "module_short": "pandas",
+   "name": "concat"
+  }
+ ],
  "pd.read_csv": [
   {
    "is_class": false,
@@ -26,6 +71,24 @@
    "name": "read_csv"
   }
  ],
+ "pg.friedman": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pingouin",
+   "module_short": "pingouin",
+   "name": "friedman"
+  }
+ ],
+ "pg.ttest": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pingouin",
+   "module_short": "pingouin",
+   "name": "ttest"
+  }
+ ],
  "plt.subplots": [
   {
    "is_class": false,
@@ -33,6 +96,24 @@
    "module": "matplotlib.pyplot",
    "module_short": "matplotlib.pyplot",
    "name": "subplots"
+  }
+ ],
+ "sns.barplot": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "seaborn",
+   "module_short": "seaborn",
+   "name": "barplot"
+  }
+ ],
+ "sns.heatmap": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "seaborn",
+   "module_short": "seaborn",
+   "name": "heatmap"
   }
  ],
  "subprocess.run": [

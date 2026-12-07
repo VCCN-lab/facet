@@ -21,9 +21,10 @@
 Command line: reproducing the publication
 =========================================
 
-This example reproduces the analyses of Nizamoğlu, Herholz and Dobs (2026)
-from the videos on: it downloads the publication stimuli, runs the detectors,
-fetches the rig ground truth, and sets the results next to the paper's.
+This example reproduces the analyses, statistics and figures of Nizamoğlu,
+Herholz and Dobs (2026) from the videos on: it downloads the publication
+stimuli, runs the detectors, fetches the rig ground truth, and sets each result
+next to the paper's.
 
 ``facet dataset download`` fetches the 70 clips of the Zenodo deposit described
 in :ref:`examples_data`, and ``facet detect bids`` runs OpenFace 2.x from its
@@ -31,11 +32,14 @@ image and py-feat on the host. ``facet dataset reference`` writes the study's
 rig ground truth into the dataset, and ``facet analyze metrics``,
 ``facet analyze alignment`` and ``facet analyze displacement`` run the paper's
 analyses. The paper ran OpenFace 2.2.0 and AFAR on Windows over 72 clips, and
-the numbers here come close to the paper's without matching them exactly.
+the numbers here come close to the paper's without matching them exactly. AFAR
+runs in MATLAB, which this example leaves out, together with the paper's
+comparisons of OpenFace and AFAR.
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-26
+.. GENERATED FROM PYTHON SOURCE LINES 20-39
 
 .. code-block:: Python
+
 
 
     import json
@@ -44,7 +48,16 @@ the numbers here come close to the paper's without matching them exactly.
     from pathlib import Path
 
     import matplotlib.pyplot as plt
+    import numpy as np
     import pandas as pd
+    import pingouin as pg
+    import seaborn as sns
+
+    from facet.au_detection.config import NIZAMOGLU2026
+
+    AVATARS = NIZAMOGLU2026["avatars"]
+    ANIMATIONS = NIZAMOGLU2026["animations"]
+    AUS = [f"AU{au:02d}" for au in NIZAMOGLU2026["aus"]]
 
 
 
@@ -53,7 +66,7 @@ the numbers here come close to the paper's without matching them exactly.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-37
+.. GENERATED FROM PYTHON SOURCE LINES 41-52
 
 Stimuli
 -------
@@ -63,16 +76,18 @@ dataset, about 147 MB.
 .. note::
 
    You need the ``facet-openface2.sif`` image, which examples/README.rst
-   shows you how to build, and a GPU for py-feat. Without a GPU, py-feat runs
-   on the CPU and takes longer.
+   shows you how to build, a GPU for py-feat, and pingouin from the
+   ``paper`` extra for the tests. Without a GPU, py-feat runs on the CPU and
+   takes longer.
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-58
+.. GENERATED FROM PYTHON SOURCE LINES 52-74
 
 .. code-block:: Python
 
 
     WORKSPACE = Path(tempfile.mkdtemp(prefix="facet-cli-paper-"))
     BIDS = WORKSPACE / "ds-facet"
+    DERIVATIVES = BIDS / "derivatives"
 
     # The first path that exists holds the image; examples/README.rst shows how to build it.
     _IMAGE_CANDIDATES = (
@@ -123,7 +138,7 @@ dataset, about 147 MB.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-64
+.. GENERATED FROM PYTHON SOURCE LINES 75-80
 
 Detection
 ---------
@@ -131,7 +146,7 @@ Run OpenFace 2.x over every clip from its image, with the workspace mounted
 at ``/data``. Each command prints a line per clip, and the last lines give
 the counts of videos and files written.
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-87
+.. GENERATED FROM PYTHON SOURCE LINES 80-103
 
 .. code-block:: Python
 
@@ -172,11 +187,11 @@ the counts of videos and files written.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 88-89
+.. GENERATED FROM PYTHON SOURCE LINES 104-105
 
 Then run py-feat on the host, the third detector of the paper.
 
-.. GENERATED FROM PYTHON SOURCE LINES 89-98
+.. GENERATED FROM PYTHON SOURCE LINES 105-114
 
 .. code-block:: Python
 
@@ -203,7 +218,7 @@ Then run py-feat on the host, the third detector of the paper.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-104
+.. GENERATED FROM PYTHON SOURCE LINES 115-120
 
 Rig ground truth
 ----------------
@@ -211,7 +226,7 @@ The rig values of each clip come with the study's reference results, which
 ``facet dataset reference`` fetches from GitHub. With ``--bids-dir``, it
 writes them under ``derivatives/groundtruth`` of the dataset.
 
-.. GENERATED FROM PYTHON SOURCE LINES 104-113
+.. GENERATED FROM PYTHON SOURCE LINES 120-129
 
 .. code-block:: Python
 
@@ -239,7 +254,50 @@ writes them under ``derivatives/groundtruth`` of the dataset.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 114-122
+.. GENERATED FROM PYTHON SOURCE LINES 130-135
+
+Rig and detector output
+-----------------------
+Each clip holds 60 frames of the 11 AUs, on 0-1. Here you see Ada's AU12 and
+browsAU10 clips as the rig drives them and as OpenFace reports them in
+``desc-intensityRescaled``, the panels of Fig. 1B and 1D.
+
+.. GENERATED FROM PYTHON SOURCE LINES 135-154
+
+.. code-block:: Python
+
+
+    stems = {
+        "AU12": "sub-Ada_task-AU12_recording-video",
+        "browsAU10": "sub-Ada_task-AU10_recording-video_variant-brows",
+    }
+    tables = {"rig": ("groundtruth", "desc-rig"), "OpenFace": ("facet-openface2", "desc-intensityRescaled")}
+    figure, axes = plt.subplots(2, 2, figsize=(9, 5), sharex=True, sharey=True)
+    for row, (source, (directory, desc)) in enumerate(tables.items()):
+        for column, (title, stem) in enumerate(stems.items()):
+            table = pd.read_csv(DERIVATIVES / directory / "sub-Ada" / "beh" / f"{stem}_{desc}_beh.tsv", sep="\t")
+            image = axes[row, column].imshow(
+                table[AUS].T, aspect="auto", cmap="viridis", vmin=0, vmax=1, interpolation="nearest"
+            )
+            axes[row, column].set_title(f"{source}, {title}", fontsize=10)
+            axes[row, column].set_yticks(range(len(AUS)), AUS, fontsize=7)
+    for axis in axes[-1]:
+        axis.set_xlabel("frame")
+    colorbar = figure.colorbar(image, ax=axes, label="intensity (0-1)", shrink=0.6)
+
+
+
+
+.. image-sg:: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_001.png
+   :alt: rig, AU12, rig, browsAU10, OpenFace, AU12, OpenFace, browsAU10
+   :srcset: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 155-163
 
 Frame-wise classification
 -------------------------
@@ -250,7 +308,7 @@ Score each video over its frames and AUs, both thresholds at 0.2:
 - ``--truth-threshold`` and ``--prediction-threshold`` set where each side
   counts as active.
 
-.. GENERATED FROM PYTHON SOURCE LINES 122-148
+.. GENERATED FROM PYTHON SOURCE LINES 163-189
 
 .. code-block:: Python
 
@@ -296,24 +354,26 @@ Score each video over its frames and AUs, both thresholds at 0.2:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 149-152
+.. GENERATED FROM PYTHON SOURCE LINES 190-193
 
-The summaries hold the means over the videos. The paper reports OpenFace at
-an AUC of 0.71, a TPR of 0.30 and an FPR of 0.06, and py-feat with both rates
-above 0.5.
+Load both ``frame_metrics.tsv`` tables, with each clip named by its avatar and
+animation as in the paper. The paper reports OpenFace at an AUC of 0.71
+(0.19), a TPR of 0.30 (0.29) and an FPR of 0.06 (0.07).
 
-.. GENERATED FROM PYTHON SOURCE LINES 152-161
+.. GENERATED FROM PYTHON SOURCE LINES 193-204
 
 .. code-block:: Python
 
 
+    frames = []
     for detector in ("openface2", "pyfeat"):
-        summary = json.loads((BIDS / "derivatives" / f"facet-metrics-{detector}" / "summary.json").read_text())
-        means = {key: round(summary[f"mean_{key}"], 2) for key in ("AUC", "TPR", "FPR")}
-        print(f"{detector}: {summary['n_clips']} clips over {', '.join(summary['aus'])}: {means}")
-
-    openface = pd.read_csv(BIDS / "derivatives" / "facet-metrics-openface2" / "frame_metrics.tsv", sep="\t")
-    openface[["clip", "TP", "FP", "TN", "FN", "TPR", "FPR", "AUC"]].head()
+        table = pd.read_csv(DERIVATIVES / f"facet-metrics-{detector}" / "frame_metrics.tsv", sep="\t")
+        frames.append(table.assign(model=detector))
+    classification = pd.concat(frames, ignore_index=True)
+    brows = np.where(classification["task"] == "AUall", "browsAll", "brows" + classification["task"])
+    classification["animation"] = np.where(classification["variant"].isna(), classification["task"], brows)
+    classification["avatar"] = classification["subject"]
+    print(classification.groupby("model")[["AUC", "TPR", "FPR"]].agg(["mean", "std"]).round(2))
 
 
 
@@ -323,113 +383,179 @@ above 0.5.
 
  .. code-block:: none
 
-    openface2: 70 clips over AU01, AU02, AU04, AU06, AU07, AU10, AU12, AU14, AU15, AU17, AU23: {'AUC': 0.7, 'TPR': 0.29, 'FPR': 0.06}
-    pyfeat: 70 clips over AU01, AU02, AU04, AU06, AU07, AU10, AU12, AU14, AU15, AU17, AU23: {'AUC': 0.67, 'TPR': 0.7, 'FPR': 0.52}
+                AUC         TPR         FPR      
+               mean   std  mean   std  mean   std
+    model                                        
+    openface2  0.70  0.19  0.29  0.29  0.06  0.07
+    pyfeat     0.67  0.24  0.70  0.33  0.52  0.11
 
 
-.. raw:: html
 
-    <div class="output_subarea output_html rendered_html output_result">
-    <div>
-    <style scoped>
-        .dataframe tbody tr th:only-of-type {
-            vertical-align: middle;
-        }
 
-        .dataframe tbody tr th {
-            vertical-align: top;
-        }
+.. GENERATED FROM PYTHON SOURCE LINES 205-210
 
-        .dataframe thead th {
-            text-align: right;
-        }
-    </style>
-    <table border="1" class="dataframe">
-      <thead>
-        <tr style="text-align: right;">
-          <th></th>
-          <th>clip</th>
-          <th>TP</th>
-          <th>FP</th>
-          <th>TN</th>
-          <th>FN</th>
-          <th>TPR</th>
-          <th>FPR</th>
-          <th>AUC</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th>0</th>
-          <td>sub-Ada_task-AU01_recording-video</td>
-          <td>6</td>
-          <td>0</td>
-          <td>617</td>
-          <td>37</td>
-          <td>0.139535</td>
-          <td>0.000000</td>
-          <td>0.760638</td>
-        </tr>
-        <tr>
-          <th>1</th>
-          <td>sub-Ada_task-AU02_recording-video</td>
-          <td>0</td>
-          <td>0</td>
-          <td>617</td>
-          <td>43</td>
-          <td>0.000000</td>
-          <td>0.000000</td>
-          <td>0.584976</td>
-        </tr>
-        <tr>
-          <th>2</th>
-          <td>sub-Ada_task-AU04_recording-video</td>
-          <td>0</td>
-          <td>0</td>
-          <td>617</td>
-          <td>43</td>
-          <td>0.000000</td>
-          <td>0.000000</td>
-          <td>0.419227</td>
-        </tr>
-        <tr>
-          <th>3</th>
-          <td>sub-Ada_task-AU06_recording-video</td>
-          <td>0</td>
-          <td>19</td>
-          <td>598</td>
-          <td>43</td>
-          <td>0.000000</td>
-          <td>0.030794</td>
-          <td>0.243112</td>
-        </tr>
-        <tr>
-          <th>4</th>
-          <td>sub-Ada_task-AU07_recording-video</td>
-          <td>28</td>
-          <td>0</td>
-          <td>617</td>
-          <td>15</td>
-          <td>0.651163</td>
-          <td>0.000000</td>
-          <td>0.987844</td>
-        </tr>
-      </tbody>
-    </table>
-    </div>
-    </div>
-    <br />
-    <br />
+Run the paper's tests on OpenFace: the AUC against chance, and each rate
+across avatars and animations. The paper pooled OpenFace and AFAR for these
+tests and reports t(143) = 11.3 for the AUC. The deposit lacks Ada's AU10 and
+Cooper's AU04 clips. Every Friedman test here runs over the 16 animations all
+four avatars have.
 
-.. GENERATED FROM PYTHON SOURCE LINES 162-167
+.. GENERATED FROM PYTHON SOURCE LINES 210-222
+
+.. code-block:: Python
+
+
+    openface = classification[classification["model"] == "openface2"]
+    avatars_per_animation = openface.groupby("animation")["avatar"].nunique()
+    SHARED = [name for name in ANIMATIONS if avatars_per_animation.get(name, 0) == len(AVATARS)]
+    print(f"{len(SHARED)} shared animations; left out: {[name for name in ANIMATIONS if name not in SHARED]}")
+    print(pg.ttest(openface["AUC"].to_numpy(), 0.5)[["T", "dof", "p-val", "cohen-d"]].round(3))
+    shared = openface[openface["animation"].isin(SHARED)]
+    for rate in ("TPR", "FPR"):
+        for within, subject in (("avatar", "animation"), ("animation", "avatar")):
+            test = pg.friedman(data=shared, dv=rate, within=within, subject=subject)
+            print(f"{rate} across {within}s:", test.loc["Friedman", ["ddof1", "Q", "p-unc", "W"]].round(3).to_dict())
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    16 shared animations; left out: ['AU04', 'AU10']
+                T  dof  p-val  cohen-d
+    T-test  8.915   69    0.0    1.066
+    TPR across avatars: {'ddof1': 3, 'Q': 24.735294117647058, 'p-unc': 1.7538669858789643e-05, 'W': 0.5153186274509803}
+    TPR across animations: {'ddof1': 15, 'Q': 58.01411674933232, 'p-unc': 5.517160256320899e-07, 'W': 0.9669019458222052}
+    FPR across avatars: {'ddof1': 3, 'Q': 35.019230769230774, 'p-unc': 1.2069058448641937e-07, 'W': 0.7295673076923077}
+    FPR across animations: {'ddof1': 15, 'Q': 45.57446808510639, 'p-unc': 6.21185082296514e-05, 'W': 0.7595744680851064}
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 223-226
+
+Fig. 2A shows each video's AUC, Fig. 2B the two rates per avatar and Fig. 2C
+per animation, with 95% confidence intervals. The combinations sit below or
+right of the dashed line.
+
+.. GENERATED FROM PYTHON SOURCE LINES 226-251
+
+.. code-block:: Python
+
+
+    table = openface.pivot(index="animation", columns="avatar", values="AUC").reindex(
+        index=ANIMATIONS, columns=AVATARS
+    )
+    figure, axis = plt.subplots(figsize=(5, 5))
+    image = axis.imshow(table, cmap="cividis", aspect="auto", vmin=0.2, vmax=1)
+    axis.axhline(10.5, color="white", linestyle="--")
+    axis.set_xticks(range(len(AVATARS)), AVATARS)
+    axis.set_yticks(range(len(ANIMATIONS)), ANIMATIONS)
+    axis.set_title("OpenFace: AUC")
+    colorbar = figure.colorbar(image, ax=axis, label="AUC")
+
+    rates = openface.melt(id_vars=["avatar", "animation"], value_vars=["TPR", "FPR"], var_name="Score")
+    figure, axis = plt.subplots(figsize=(8, 4))
+    sns.barplot(data=rates, x="avatar", y="value", hue="Score", order=AVATARS, errorbar=("ci", 95), ax=axis)
+    axis.set_ylabel("score")
+
+    figure, axes = plt.subplots(2, 1, figsize=(14, 7), sharex=True)
+    for axis, rate in zip(axes, ("TPR", "FPR")):
+        sns.barplot(
+            data=openface, x="animation", y=rate, order=ANIMATIONS, errorbar=("ci", 95), color="#4c72b0", ax=axis
+        )
+        axis.axvline(10.5, color="black", linestyle="--")
+    axes[-1].tick_params(axis="x", rotation=45)
+
+
+
+
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_002.png
+         :alt: OpenFace: AUC
+         :srcset: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_002.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_003.png
+         :alt: plot cli reproduce nizamoglu2026
+         :srcset: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_003.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_004.png
+         :alt: plot cli reproduce nizamoglu2026
+         :srcset: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_004.png
+         :class: sphx-glr-multi-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    /path/to/venvs/facet/lib/python3.11/site-packages/seaborn/_base.py:949: FutureWarning: When grouping with a length-1 list-like, you will need to pass a length-1 tuple to get_group in a future version of pandas. Pass `(name,)` instead of `name` to silence this warning.
+      data_subset = grouped_data.get_group(pd_key)
+    /path/to/venvs/facet/lib/python3.11/site-packages/seaborn/_base.py:949: FutureWarning: When grouping with a length-1 list-like, you will need to pass a length-1 tuple to get_group in a future version of pandas. Pass `(name,)` instead of `name` to silence this warning.
+      data_subset = grouped_data.get_group(pd_key)
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 252-254
+
+Supplementary Fig. 1 sets py-feat next to OpenFace, as the median of each
+measure. The paper reports py-feat with both rates above 0.5.
+
+.. GENERATED FROM PYTHON SOURCE LINES 254-261
+
+.. code-block:: Python
+
+
+    figure, axes = plt.subplots(1, 3, figsize=(10, 4), sharey=True)
+    for axis, measure in zip(axes, ("AUC", "TPR", "FPR")):
+        sns.barplot(data=classification, x="model", y=measure, estimator="median", errorbar=("ci", 95), ax=axis)
+        axis.set_ylim(0, 1)
+    print(classification.groupby("model")[["AUC", "TPR", "FPR"]].median().round(2))
+
+
+
+
+.. image-sg:: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_005.png
+   :alt: plot cli reproduce nizamoglu2026
+   :srcset: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_005.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+                AUC   TPR   FPR
+    model                      
+    openface2  0.70  0.21  0.05
+    pyfeat     0.75  0.75  0.50
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 262-267
 
 Temporal alignment
 ------------------
 Correlate each video's OpenFace output with its rig trace. ``alignment.tsv``
 holds the zero-lag r of each video, and ``lag_profiles.tsv`` every lag up to
-a quarter of the trace. The paper reports a mean r of 0.36 for OpenFace.
+a quarter of the trace.
 
-.. GENERATED FROM PYTHON SOURCE LINES 167-191
+.. GENERATED FROM PYTHON SOURCE LINES 267-276
 
 .. code-block:: Python
 
@@ -442,28 +568,8 @@ a quarter of the trace. The paper reports a mean r of 0.36 for OpenFace.
     )
     print(completed.stdout + completed.stderr)
 
-    alignment_dir = BIDS / "derivatives" / "facet-alignment-openface2"
-    summary = json.loads((alignment_dir / "summary.json").read_text())
-    print(f"mean r {summary['mean_r']:.2f}, median r {summary['median_r']:.2f} over {summary['n_clips']} clips")
-
-    profiles = pd.read_csv(alignment_dir / "lag_profiles.tsv", sep="\t")
-    clip = profiles["clip"].iloc[0]
-    profile = profiles[profiles["clip"] == clip]
-    figure, axis = plt.subplots(figsize=(8, 3.5))
-    axis.plot(profile["lag"], profile["correlation"], color="#4c72b0")
-    axis.axvline(0, color="black", linestyle="--")
-    axis.set_xlabel("lag (cells of the trace)")
-    axis.set_ylabel("correlation")
-    axis.set_title(clip, fontsize=10)
-    figure.tight_layout()
 
 
-
-
-.. image-sg:: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_001.png
-   :alt: sub-Ada_task-AU01_recording-video
-   :srcset: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_001.png
-   :class: sphx-glr-single-img
 
 
 .. rst-class:: sphx-glr-script-out
@@ -472,20 +578,88 @@ a quarter of the trace. The paper reports a mean r of 0.36 for OpenFace.
 
     Correlated openface2 with the rig over 70 clips; results in /tmp/facet-cli-paper-XXXXXXXX/ds-facet/derivatives/facet-alignment-openface2
 
-    mean r 0.36, median r 0.39 over 70 clips
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 192-197
+.. GENERATED FROM PYTHON SOURCE LINES 277-279
 
-Expected-motion ratio
+The paper reports OpenFace at 0.36 (0.29), median 0.41, with χ²(3) = 12 and
+W = 0.22 across avatars, and χ²(17) = 49.84 and W = 0.73 across animations.
+
+.. GENERATED FROM PYTHON SOURCE LINES 279-290
+
+.. code-block:: Python
+
+
+    alignment = pd.read_csv(DERIVATIVES / "facet-alignment-openface2" / "alignment.tsv", sep="\t")
+    brows = np.where(alignment["task"] == "AUall", "browsAll", "brows" + alignment["task"])
+    alignment["Animation"] = np.where(alignment["variant"].isna(), alignment["task"], brows)
+    alignment["Avatar"] = alignment["subject"]
+    print(alignment["r"].agg(["mean", "std", "median"]).round(2).to_dict())
+    shared = alignment[alignment["Animation"].isin(SHARED)]
+    for within, subject in (("Avatar", "Animation"), ("Animation", "Avatar")):
+        test = pg.friedman(data=shared, dv="r", within=within, subject=subject)
+        print(f"r across {within}s:", test.loc["Friedman", ["ddof1", "Q", "p-unc", "W"]].round(3).to_dict())
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    {'mean': 0.36, 'std': 0.29, 'median': 0.39}
+    r across Avatars: {'ddof1': 3, 'Q': 13.950000000000001, 'p-unc': 0.0029740073678775473, 'W': 0.290625}
+    r across Animations: {'ddof1': 15, 'Q': 47.4485294117647, 'p-unc': 3.119796536874383e-05, 'W': 0.7908088235294117}
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 291-293
+
+Fig. 3 shows each video's value and the means per avatar and per animation,
+with standard errors.
+
+.. GENERATED FROM PYTHON SOURCE LINES 293-306
+
+.. code-block:: Python
+
+
+    table = alignment.pivot(index="Animation", columns="Avatar", values="r").reindex(index=ANIMATIONS, columns=AVATARS)
+    figure, axes = plt.subplots(1, 3, figsize=(16, 5), gridspec_kw={"width_ratios": [1, 1, 3]})
+    image = axes[0].imshow(table, cmap="cividis", aspect="auto", vmin=0, vmax=1)
+    axes[0].axhline(10.5, color="white", linestyle="--")
+    axes[0].set_xticks(range(len(AVATARS)), AVATARS)
+    axes[0].set_yticks(range(len(ANIMATIONS)), ANIMATIONS)
+    axes[0].set_title("OpenFace: zero-lag r")
+    sns.barplot(data=alignment, x="Avatar", y="r", order=AVATARS, errorbar="se", color="#c9a227", ax=axes[1])
+    sns.barplot(data=alignment, x="Animation", y="r", order=ANIMATIONS, errorbar="se", color="#c9a227", ax=axes[2])
+    axes[2].tick_params(axis="x", rotation=45)
+    figure.tight_layout()
+
+
+
+
+.. image-sg:: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_006.png
+   :alt: OpenFace: zero-lag r
+   :srcset: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_006.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 307-312
+
+Landmark displacement
 ---------------------
 Measure the displacement of each recording with ``--mapping region``, the
-paper's landmark map. ``expected_motion_ratios.tsv`` holds the ratio of each
-recording over the AUs its animation moves.
+paper's landmark map. ``group_summary.json`` holds the correlation of every
+avatar pair, and ``expected_motion_ratios.tsv`` the ratio of each recording.
 
-.. GENERATED FROM PYTHON SOURCE LINES 197-211
+.. GENERATED FROM PYTHON SOURCE LINES 312-321
 
 .. code-block:: Python
 
@@ -497,11 +671,6 @@ recording over the AUs its animation moves.
         check=True,
     )
     print(completed.stdout + completed.stderr)
-
-    ratios = pd.read_csv(
-        BIDS / "derivatives" / "facet-displacement-openface2" / "expected_motion_ratios.tsv", sep="\t"
-    )
-    by_animation = ratios.groupby("Animation")["ratio"].mean()
 
 
 
@@ -523,42 +692,152 @@ recording over the AUs its animation moves.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 212-214
+.. GENERATED FROM PYTHON SOURCE LINES 322-326
 
-The single-AU ratios come close to the paper's: AU02 at 3.72, AU01 at 2.92
-and AU06 at 1.48.
+Cross-avatar consistency
+------------------------
+The paper reports a mean correlation of 0.87 (0.13) over the avatar pairs,
+and χ²(17) = 94.41 with W = 0.93 across animations.
 
-.. GENERATED FROM PYTHON SOURCE LINES 214-223
+.. GENERATED FROM PYTHON SOURCE LINES 326-340
 
 .. code-block:: Python
 
 
-    print(by_animation.loc[["AU02", "AU01", "AU06"]].round(2))
+    summary = json.loads((DERIVATIVES / "facet-displacement-openface2" / "group_summary.json").read_text())
+    pairs = pd.DataFrame(summary["pairwise_displacement_correlations"])
+    pairs["Animation"] = (
+        pairs["Animation"]
+        .str.replace(r"^AUall_variant-brows$", "browsAll", regex=True)
+        .str.replace(r"^(AU\d+)_variant-brows$", r"brows\1", regex=True)
+    )
+    print(f"{len(pairs)} avatar pairs, r = {pairs['pearsonr'].mean():.2f} ({pairs['pearsonr'].std():.2f})")
+    shared = pairs[pairs["Animation"].isin(SHARED)]
+    for within, subject in (("Pairs", "Animation"), ("Animation", "Pairs")):
+        test = pg.friedman(data=shared, dv="pearsonr", within=within, subject=subject)
+        print(f"r across {within}:", test.loc["Friedman", ["ddof1", "Q", "p-unc", "W"]].round(3).to_dict())
 
-    figure, axis = plt.subplots(figsize=(12, 4))
-    axis.bar(by_animation.index, by_animation.values, color="#4c72b0")
-    axis.axhline(1, color="red", linestyle="--")
-    axis.set_ylabel("expected-motion ratio")
-    axis.tick_params(axis="x", rotation=60)
-    figure.tight_layout()
 
 
-
-.. image-sg:: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_002.png
-   :alt: plot cli reproduce nizamoglu2026
-   :srcset: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_002.png
-   :class: sphx-glr-single-img
 
 
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
 
+    102 avatar pairs, r = 0.87 (0.13)
+    r across Pairs: {'ddof1': 5, 'Q': 38.714285714285715, 'p-unc': 2.7109753585748157e-07, 'W': 0.48392857142857143}
+    r across Animation: {'ddof1': 15, 'Q': 83.25, 'p-unc': 1.769116950929786e-11, 'W': 0.925}
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 341-343
+
+Fig. 4B shows the mean correlation of each avatar pair, and Fig. 4C the mean
+over the pairs for each animation.
+
+.. GENERATED FROM PYTHON SOURCE LINES 343-358
+
+.. code-block:: Python
+
+
+    pair_means = {frozenset(pair): r for pair, r in pairs.groupby(["Avatar_0", "Avatar_1"])["pearsonr"].mean().items()}
+    grid = pd.DataFrame(np.nan, index=["Ada", "Pia", "Cooper"], columns=["Garry", "Cooper", "Pia"])
+    for row, column in (("Ada", "Garry"), ("Ada", "Cooper"), ("Ada", "Pia"), ("Pia", "Garry"), ("Pia", "Cooper")):
+        grid.loc[row, column] = pair_means[frozenset((row, column))]
+    grid.loc["Cooper", "Garry"] = pair_means[frozenset(("Cooper", "Garry"))]
+    figure, axes = plt.subplots(1, 2, figsize=(14, 4), gridspec_kw={"width_ratios": [1, 3]})
+    sns.heatmap(grid, cmap="Blues", vmin=0.5, vmax=1, square=True, annot=True, fmt=".2f", ax=axes[0])
+    axes[0].set_title("between-avatar motion similarity")
+    sns.barplot(
+        data=pairs, x="Animation", y="pearsonr", order=ANIMATIONS, errorbar=("ci", 95), color="#4c72b0", ax=axes[1]
+    )
+    axes[1].axvline(10.5, color="black", linestyle="--")
+    axes[1].tick_params(axis="x", rotation=45)
+
+
+
+
+.. image-sg:: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_007.png
+   :alt: between-avatar motion similarity
+   :srcset: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_007.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 359-364
+
+Expected-motion ratio
+---------------------
+The paper reports a ratio of 1.94 (0.70) over its recordings, with AU02 at
+3.72, AU01 at 2.92 and AU06 at 1.48, and χ²(17) = 58.47 with W = 0.86 across
+animations.
+
+.. GENERATED FROM PYTHON SOURCE LINES 364-378
+
+.. code-block:: Python
+
+
+    ratios = pd.read_csv(DERIVATIVES / "facet-displacement-openface2" / "expected_motion_ratios.tsv", sep="\t")
+    ratios["Animation"] = (
+        ratios["Animation"]
+        .str.replace(r"^AUall_variant-brows$", "browsAll", regex=True)
+        .str.replace(r"^(AU\d+)_variant-brows$", r"brows\1", regex=True)
+    )
+    print(f"ratio = {ratios['ratio'].mean():.2f} ({ratios['ratio'].std():.2f}) over {len(ratios)} recordings")
+    print(ratios.groupby("Animation")["ratio"].mean().loc[["AU02", "AU01", "AU06"]].round(2))
+    shared = ratios[ratios["Animation"].isin(SHARED)]
+    for within, subject in (("Avatar", "Animation"), ("Animation", "Avatar")):
+        test = pg.friedman(data=shared, dv="ratio", within=within, subject=subject)
+        print(f"ratio across {within}s:", test.loc["Friedman", ["ddof1", "Q", "p-unc", "W"]].round(3).to_dict())
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    ratio = 2.08 (0.71) over 70 recordings
     Animation
     AU02    3.72
     AU01    2.95
     AU06    1.50
     Name: ratio, dtype: float64
+    ratio across Avatars: {'ddof1': 3, 'Q': 4.275, 'p-unc': 0.2332594132607209, 'W': 0.0890625}
+    ratio across Animations: {'ddof1': 15, 'Q': 47.977941176470594, 'p-unc': 2.5639595215330182e-05, 'W': 0.7996323529411765}
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 379-381
+
+Fig. 4D shows the ratio per animation, with 95% confidence intervals and the
+ratio of 1 as a red line.
+
+.. GENERATED FROM PYTHON SOURCE LINES 381-388
+
+.. code-block:: Python
+
+
+    figure, axis = plt.subplots(figsize=(14, 4))
+    sns.barplot(data=ratios, x="Animation", y="ratio", order=ANIMATIONS, errorbar=("ci", 95), color="#4c72b0", ax=axis)
+    axis.axhline(1, color="red", linestyle="--")
+    axis.axvline(10.5, color="black", linestyle="--")
+    axis.tick_params(axis="x", rotation=45)
+    figure.tight_layout()
+
+
+
+.. image-sg:: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_008.png
+   :alt: plot cli reproduce nizamoglu2026
+   :srcset: /auto_examples/cli/images/sphx_glr_plot_cli_reproduce_nizamoglu2026_008.png
+   :class: sphx-glr-single-img
+
 
 
 
@@ -566,7 +845,7 @@ and AU06 at 1.48.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (61 minutes 47.053 seconds)
+   **Total running time of the script:** (28 minutes 38.345 seconds)
 
 
 .. _sphx_glr_download_auto_examples_cli_plot_cli_reproduce_nizamoglu2026.py:
